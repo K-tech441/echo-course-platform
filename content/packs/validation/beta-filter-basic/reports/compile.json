@@ -1,0 +1,71 @@
+{
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+  "files": {
+    "proof_loop/lean/All.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\All.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build All.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [483/489] Replayed Part1\nwarning: Part1.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [484/489] Replayed Part2\nwarning: Part2.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [485/489] Replayed Part3\nwarning: Part3.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Part3.lean:124:51: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:136:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:142:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:148:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:10: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:28: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [486/489] Replayed Part4\nwarning: Part4.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [487/489] Replayed Part5\nwarning: Part5.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [488/489] Replayed Part6\nwarning: Part6.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (489 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part1.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part1.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part1.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part1\nwarning: Part1.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part2.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part2.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part2.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part2\nwarning: Part2.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part3.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part3.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part3.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part3\nwarning: Part3.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Part3.lean:124:51: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:136:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:142:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:148:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:10: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:28: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part4.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part4.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part4.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part4\nwarning: Part4.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part5.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part5.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part5.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part5\nwarning: Part5.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Part6.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\proof_loop\\lean\\Part6.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Part6.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [483/483] Replayed Part6\nwarning: Part6.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (483 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    }
+  },
+  "all_exit_zero": true,
+  "forbidden_hits": {}
+}

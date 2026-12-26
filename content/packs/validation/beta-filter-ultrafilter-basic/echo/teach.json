@@ -1,0 +1,5 @@
+{
+  "schema": "echo-teach/v1",
+  "base": "base.json",
+  "comments": []
+}

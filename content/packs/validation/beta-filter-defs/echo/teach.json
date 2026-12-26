@@ -1,0 +1,13 @@
+{
+  "schema": "echo-teach/v1",
+  "base": "base.json",
+  "comments": [
+    {
+      "id": "T1",
+      "target": "U001",
+      "placement": "before",
+      "kind": "why",
+      "body": "由 beta facts pack 转换；MNL 与证明脚本的对应关系保留在结构化证据中。"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.MeasureTheory.Measure.Dirac.Def</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#fff; --ink:#202124; --muted:#6b7280;
+  --line:#e5e1d8; --accent:#8b5e34; --accent2:#2563eb;
+  --def:#2563eb; --thm:#059669; --lem:#7c3aed; --proof:#6b7280;
+  --warn:#dc2626; --why:#2563eb; --ex:#9333ea; --aside:#6b7280;
+  --ex-bg:#faf5ff; --warn-bg:#fef2f2; --why-bg:#eff6ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  line-height:1.85;font-size:17px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+header.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+header.top h1{font-size:1.7rem;margin:0;line-height:1.3}
+.back{border:1px solid var(--line);background:var(--paper);color:var(--accent2);border-radius:8px;
+  padding:5px 10px;cursor:pointer;font:inherit;font-size:.84rem}
+header.top .meta{color:var(--muted);font-size:.86rem;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px}
+nav.toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);
+  overflow:auto;border-left:1px solid var(--line);padding-left:16px;font-size:.86rem}
+nav.toc h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav.toc ul{list-style:none;padding:0;margin:0}
+nav.toc li{margin:.28rem 0}
+nav.toc .sub{padding-left:12px;color:var(--muted)}
+main{min-width:0}
+section.chapter{margin:48px 0 16px;border-top:1px solid var(--line);padding-top:18px}
+section.chapter>h2{font-size:1.25rem;margin:0 0 14px;color:var(--accent)}
+section.sub{margin:26px 0 8px}
+section.sub>h3{font-size:1.05rem;margin:0 0 10px;color:#374151}
+article.block{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:18px 20px;margin:16px 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+article.block>header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.badge{font-size:.75rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:999px;
+  background:#f3f4f6;color:#374151}
+.block-definition .badge{background:#eff6ff;color:var(--def)}
+.block-theorem .badge{background:#ecfdf5;color:var(--thm)}
+.block-lemma .badge{background:#f5f3ff;color:var(--lem)}
+.block-proposition .badge{background:#ecfdf5;color:var(--thm)}
+.block-corollary .badge{background:#ecfdf5;color:var(--thm)}
+.block-example .badge{background:var(--ex-bg);color:var(--ex)}
+.block-counterexample .badge{background:var(--warn-bg);color:var(--warn)}
+.block-note .badge{background:#f9fafb;color:var(--muted)}
+.block h4{margin:0;font-size:1.02rem;line-height:1.45}
+.block .anchor{margin-left:auto;color:#9ca3af;font-size:.8rem}
+.setup,.declarations{font-size:.92rem;color:#374151;background:#faf9f6;border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;margin:10px 0}
+.setup b,.declarations b{color:var(--accent)}
+.statement{margin:10px 0}
+.formal{border-left:4px solid #d1d5db;background:#fcfcfb;padding:8px 14px;margin:12px 0;font-size:.93rem}
+.formal .label{font-weight:700;color:#4b5563;margin-bottom:4px}
+.formal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+.formal dt{font-weight:600;color:#4b5563}
+.formal dd{margin:0}
+.formal ol.quant{margin:0;padding-left:1.2em}
+.body{margin:10px 0}
+.steps{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.step{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:6px;align-items:baseline;
+  border-bottom:1px dotted #e5e7eb;padding:5px 2px;font-size:.94rem}
+.step:last-child{border-bottom:none}
+.step-no{color:#9ca3af;font-size:.74rem;text-align:right;font-variant-numeric:tabular-nums}
+.step-kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#6b7280}
+.step-body{min-width:0}
+.step-declare .step-body,.step-define .step-body{font-family:"Latin Modern Math","Cambria Math",serif}
+.step-assume{background:#fafafa}
+.step-assume .hlabel{display:inline-block;font-weight:700;color:#374151;margin-right:6px}
+.step-infer{background:#f8fafc;border-left:3px solid #94a3b8;padding-left:8px}
+.step-infer .premises{display:inline-flex;gap:5px;flex-wrap:wrap;margin-right:6px}
+.premise{background:#e2e8f0;border-radius:999px;padding:0 7px;font-size:.76rem;color:#334155}
+.turnstile{color:#475569;margin-right:6px}
+.step-infer .rule{float:right;color:#64748b;font-size:.76rem;margin-left:8px}
+.step-compute{background:#fcfcfb}
+.step-compute .just{color:#64748b;font-size:.78rem;margin-left:8px}
+.step .sep{color:#6b7280;margin:0 6px}
+.step .role{color:#6b7280;font-size:.76rem;margin-left:6px}
+.step .math{font-family:"Latin Modern Math","Cambria Math",serif}
+details.proof{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0;background:#fcfcfb}
+details.proof summary{cursor:pointer;font-weight:600;color:var(--proof)}
+.prov{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.proof-body{margin-top:8px}
+.steps{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.steps th,.steps td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}
+.steps th{color:var(--muted);font-weight:600}
+aside.commentary{border-left:3px solid var(--why);background:var(--why-bg);padding:8px 12px;
+  margin:10px 0;font-size:.9rem;border-radius:0 8px 8px 0}
+aside.commentary.kind-warning{border-color:var(--warn);background:var(--warn-bg)}
+aside.commentary.kind-example{border-color:var(--ex);background:var(--ex-bg)}
+aside.commentary.kind-aside{border-color:var(--aside);background:#f9fafb}
+aside.commentary .tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:2px}
+table.notation,table.dropped{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+table.notation th,table.notation td,table.dropped th,table.dropped td{
+  border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.module-note{border:1px solid #fde68a;background:#fffbeb;padding:10px 14px;border-radius:8px;margin:14px 0}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){
+  .layout{display:block}
+  nav.toc{position:static;max-height:none;border-left:none;border-top:1px solid var(--line);
+    padding:12px 0 0;margin-top:24px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  nav.toc,header.top .meta{display:none}
+  .layout{display:block}
+  article.block{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  details.proof{break-inside:avoid}
+  aside.commentary{break-inside:avoid;background:#fff;border-left:2px solid #999}
+  a{color:inherit}
+}
+</style></head><body data-pack="beta-dirac-def"><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<header class="top"><div><h1>Mathlib.MeasureTheory.Measure.Dirac.Def</h1><div class="meta">由 base.json + teach.json 生成的语义讲义；数学由 KaTeX 渲染。</div></div></header>
+<div class="layout"><main>
+<aside class="commentary kind-why" id="T1"><span class="tag">why · T1</span><p>由 beta facts pack 转换；MNL 与证明脚本的对应关系保留在结构化证据中。<br></p></aside>
+<section class="chapter" id="sec:S1"><h2>Dirac 测度的定义与 PUnit 实例</h2>
+<article class="block block-definition" id="U001" data-source="dirac L30">
+<header><span class="badge">定义 1.1</span><h4>Dirac 测度的定义</h4><a class="anchor" href="#U001">#U001</a></header>
+<div class="statement"><p>设 α 为类型，α 上给定可测空间结构，其可测集族记为 $\mathcal{M}$；a 为 α 中的点。<br>令 $\delta_a^{\mathrm{out}}$ 为 α 上的 Dirac 外测度：对 α 的任意子集 t，当 a ∈ t 时 $\delta_a^{\mathrm{out}}(t)$ = 1，当 a ∉ t 时 $\delta_a^{\mathrm{out}}(t)$ = 0。<br>Dirac 测度 $\delta_a$ 定义为 $\delta_a^{\mathrm{out}}$ 沿 $\mathcal{M}$ 的诱导测度；构造所需条件——$\mathcal{M}$ 中每个集合都满足 $\delta_a^{\mathrm{out}}$ 的卡拉泰奥多里判据——自动成立。<br>于是 $\delta_a$ 是 α 上关于 $\mathcal{M}$ 的测度，且对每个 $\mathcal{M}$-可测集 u 有 $\delta_a(u)$ = $\delta_a^{\mathrm{out}}(u)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是定义，无须证明。<br>构造的合法性来自卡拉泰奥多里判据：任取 α 的子集 t 与 α 的任意子集 u。<br>若 a ∈ t，则 t ∩ u 与 t ∖ u 中恰有一个含 a，故 $\delta_a^{\mathrm{out}}(t ∩ u)$ + $\delta_a^{\mathrm{out}}(t ∖ u)$ = 1 = $\delta_a^{\mathrm{out}}(t)$；若 a ∉ t，则 t ∩ u 与 t ∖ u 都不含 a，故两者外测度都是 0，和仍为 0 = $\delta_a^{\mathrm{out}}(t)$。<br>所以 $\delta_a^{\mathrm{out}}(t)$ = $\delta_a^{\mathrm{out}}(t ∩ u)$ + $\delta_a^{\mathrm{out}}(t ∖ u)$ 对一切 t 成立，每个集合 u 都满足判据；特别地 $\mathcal{M}$ 中每个集合都满足判据，诱导测度可以构造。<br>对 $\mathcal{M}$-可测集 u，诱导测度取原外测度的值，故 $\delta_a(u)$ = $\delta_a^{\mathrm{out}}(u)$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>noncomputable def MeasureTheory.Measure.dirac {α : Type*} [inst : MeasurableSpace α] (a : α) : MeasureTheory.Measure α := (MeasureTheory.OuterMeasure.dirac a).toMeasure (by simp)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U002" data-source="instMeasureSpacePUnit L32">
+<header><span class="badge">定理 1.2</span><h4>PUnit 上的规范测度空间实例</h4><a class="anchor" href="#U002">#U002</a></header>
+<div class="statement"><p>在单元素类型 PUnit 上，沿用其已有的可测空间结构，并以 Dirac 测度 $\delta_{\mathrm{PUnit.unit}}$ 作为测度，得到 PUnit 上的测度空间结构；这是 PUnit 的规范测度空间实例。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度空间结构由可测空间结构与一个测度组成。<br>这里可测空间结构沿用 PUnit 上已有的结构，测度部分填入 $\delta_{\mathrm{PUnit.unit}}$；$\delta_{\mathrm{PUnit.unit}}$ 已在前一单元中构造为 PUnit 上关于该可测空间结构的测度。<br>因此填入后所得结构满足测度空间的定义，给出 PUnit 的规范实例。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance MeasureTheory.Measure.instMeasureSpacePUnit : MeasureTheory.MeasureSpace PUnit := ⟨MeasureTheory.Measure.dirac PUnit.unit⟩</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S2"><h2>可测集上的取值与 0–1 律</h2>
+<article class="block block-theorem" id="U003" data-source="le_dirac_apply L35">
+<header><span class="badge">定理 2.1</span><h4>指示函数不超过 Dirac 测度</h4><a class="anchor" href="#U003">#U003</a></header>
+<div class="statement"><p>设 s 为 α 的子集，a 为 α 中的点。<br>记 $\mathbf{1}_s$ 为 s 的指示函数：在 s 上取 1，在 s 外取 0。<br>则 $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由外测度的 Dirac 公式，$\delta_a^{\mathrm{out}}(s)$ = $\mathbf{1}_s$(a)。<br>另一方面，$\delta_a$ 是 $\delta_a^{\mathrm{out}}$ 沿 $\mathcal{M}$ 作诱导测度所得；对任意子集 t，原外测度在 t 上的值不超过诱导测度在 t 上的值，即 $\delta_a^{\mathrm{out}}(t)$ ≤ $\delta_a(t)$。<br>取 t = s，并把 $\delta_a^{\mathrm{out}}(s)$ 换写为 $\mathbf{1}_s$(a)，即得 $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.le_dirac_apply {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : s.indicator 1 a ≤ (MeasureTheory.Measure.dirac a) s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U004" data-source="dirac_apply' L39">
+<header><span class="badge">定理 2.2</span><h4>可测集上的 Dirac 测度取值</h4><a class="anchor" href="#U004">#U004</a></header>
+<div class="statement"><p>设 s 为 α 中 $\mathcal{M}$-可测的集合，a 为 α 中的点。<br>则 $\delta_a(s)$ = $\mathbf{1}_s$(a)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>因为 s 可测，由诱导测度在可测集上取原外测度之值，得 $\delta_a(s)$ = $\delta_a^{\mathrm{out}}(s)$。<br>再由外测度的 Dirac 公式，$\delta_a^{\mathrm{out}}(s)$ = $\mathbf{1}_s$(a)。<br>两步合起来，$\delta_a(s)$ = $\mathbf{1}_s$(a)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply' {α : Type*} [inst : MeasurableSpace α] {s : Set α} (a : α) (hs : MeasurableSet s) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U005" data-source="dirac_apply_eq_zero_or_one L42">
+<header><span class="badge">定理 2.3</span><h4>Dirac 测度在任意集合上只取 0 或 1</h4><a class="anchor" href="#U005">#U005</a></header>
+<div class="statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ = 0 或 $\delta_a(s)$ = 1；这里不要求 s 可测。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>取 s 关于 $\delta_a$ 的一个可测包 t：t 为 $\mathcal{M}$-可测集，且 $\delta_a(s)$ = $\delta_a(t)$。<br>因为 t 可测，由 U004 得 $\delta_a(t)$ = $\mathbf{1}_t$(a)；指示函数在一点处的值只能是 0 或 1，故 $\delta_a(t)$ = 0 或 $\delta_a(t)$ = 1。<br>由 $\delta_a(s)$ = $\delta_a(t)$，$\delta_a(s)$ 也只能取 0 或 1。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply_eq_zero_or_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s = 0 ∨ (MeasureTheory.Measure.dirac a) s = 1</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U006" data-source="dirac_apply_ne_zero_iff_eq_one L50">
+<header><span class="badge">定理 2.4</span><h4>Dirac 测度非零当且仅当取值等于 1</h4><a class="anchor" href="#U006">#U006</a></header>
+<div class="statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ ≠ 0 当且仅当 $\delta_a(s)$ = 1。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U005，$\delta_a(s)$ 只能是 0 或 1。<br>若 $\delta_a(s)$ ≠ 0，则在二分中只能取 $\delta_a(s)$ = 1；反之，若 $\delta_a(s)$ = 1，则因 0 ≠ 1，有 $\delta_a(s)$ ≠ 0。<br>两个方向合起来得到等价。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 0 ↔ (MeasureTheory.Measure.dirac a) s = 1</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U007" data-source="dirac_apply_ne_one_iff_eq_zero L56">
+<header><span class="badge">定理 2.5</span><h4>Dirac 测度不等于 1 当且仅当取值等于 0</h4><a class="anchor" href="#U007">#U007</a></header>
+<div class="statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ ≠ 1 当且仅当 $\delta_a(s)$ = 0。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U005，$\delta_a(s)$ 只能是 0 或 1。<br>若 $\delta_a(s)$ ≠ 1，则在二分中只能取 $\delta_a(s)$ = 0；反之，若 $\delta_a(s)$ = 0，则因 0 ≠ 1，有 $\delta_a(s)$ ≠ 1。<br>两个方向合起来得到等价。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 1 ↔ (MeasureTheory.Measure.dirac a) s = 0</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S3"><h2>成员集合、实数取值与全局刻画</h2>
+<article class="block block-theorem" id="U008" data-source="dirac_apply_of_mem L62">
+<header><span class="badge">定理 3.1</span><h4>含量点 a 的集合的 Dirac 测度等于 1</h4><a class="anchor" href="#U008">#U008</a></header>
+<div class="statement"><p>设 s 为 α 的子集，a 为 α 中的点。<br>若 a ∈ s，则 $\delta_a(s)$ = 1。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>分两个方向证 $\delta_a(s)$ = 1。<br>下界：因 a ∈ s，指示函数 $\mathbf{1}_s$(a) = 1；由 U003 得 1 = $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br>上界：整集 α 可测，由 U004 得 $\delta_a(α)$ = $\mathbf{1}_\alpha$(a) = 1；又 s ⊆ α，测度的单调性给出 $\delta_a(s)$ ≤ $\delta_a(α)$ = 1。<br>两方向合起来，$\delta_a(s)$ = 1。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a) s = 1</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U009" data-source="dirac_real_apply_of_mem L69">
+<header><span class="badge">定理 3.2</span><h4>含量点 a 的集合的实值 Dirac 测度等于 1</h4><a class="anchor" href="#U009">#U009</a></header>
+<div class="statement"><p>设 s 为 α 的子集，a 为 α 中的点，$\delta_a^{\mathbb{R}}$ 表示 $\delta_a$ 的实值版本。<br>若 a ∈ s，则 $\delta_a^{\mathbb{R}}$(s) = 1。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U008，$\delta_a(s)$ = 1。<br>实值版本在 s 上的取值等于 $\delta_a(s)$ 的实数值化；把 $\delta_a(s)$ = 1 代入，得到 $\delta_a^{\mathbb{R}}$(s) = 1。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_real_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a).real s = 1</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U010" data-source="dirac_apply L73">
+<header><span class="badge">定理 3.3</span><h4>单点可测时 Dirac 测度等于指示函数</h4><a class="anchor" href="#U010">#U010</a></header>
+<div class="statement"><p>设 α 上每个单点集都是 $\mathcal{M}$-可测集。<br>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ = $\mathbf{1}_s$(a)：s 含 a 时取值为 1，不含 a 时取值为 0。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>分两种情况。<br>若 a ∈ s，由 U008 得 $\delta_a(s)$ = 1，而 $\mathbf{1}_s$(a) = 1，等式成立。<br>若 a ∉ s，则单点集 {a} 可测，{a} 的补集也可测；由 U004，$\delta_a({a} 的补集)$ = 0，因为 a ∉ {a} 的补集。<br>又因 a ∉ s，s 包含于 {a} 的补集，测度的单调性给出 $\delta_a(s)$ ≤ $\delta_a({a} 的补集)$ = 0，故 $\delta_a(s)$ = 0；而 $\mathbf{1}_s$(a) = 0。<br>等式成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U011" data-source="dirac_real_apply L82">
+<header><span class="badge">定理 3.4</span><h4>单点可测时实值 Dirac 测度等于指示函数</h4><a class="anchor" href="#U011">#U011</a></header>
+<div class="statement"><p>设 α 上每个单点集都是 $\mathcal{M}$-可测集，$\delta_a^{\mathbb{R}}$ 表示 $\delta_a$ 的实值版本。<br>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a^{\mathbb{R}}$(s) = $\mathbf{1}_s$(a)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U010，$\delta_a(s)$ = $\mathbf{1}_s$(a)，右边取值是 0 或 1。<br>实值版本保存这个取值：$\delta_a(s)$ 既然等于 0 或 1，其实值化仍为 0 或 1，并且与 $\delta_a(s)$ 相等。<br>于是 $\delta_a^{\mathbb{R}}$(s) = $\mathbf{1}_s$(a)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.Measure.dirac_real_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a).real s = s.indicator 1 a</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S4"><h2>非零性</h2>
+<article class="block block-lemma" id="U012" data-source="dirac_ne_zero L87">
+<header><span class="badge">引理 4.1</span><h4>Dirac 测度非零</h4><a class="anchor" href="#U012">#U012</a></header>
+<div class="statement"><p>设 a 为 α 中的点。<br>则 $\delta_a$ 不是零测度，即 $\delta_a$ ≠ 0；这里 0 表示 α 上恒取 0 的零测度。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>反设 $\delta_a$ = 0。<br>取整集 α：因 a ∈ α，由 U008 得 $\delta_a(α)$ = 1；但零测度在 α 上取值 0，于是 1 = 0，矛盾。<br>故 $\delta_a$ ≠ 0。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>lemma MeasureTheory.Measure.dirac_ne_zero {α : Type*} [inst : MeasurableSpace α] {a : α} : MeasureTheory.Measure.dirac a ≠ 0</code></pre></div></details>
+</article>
+</section>
+</main><nav class="toc"><h2>目录</h2><ul>
+<li><a href="#sec:S1">Dirac 测度的定义与 PUnit 实例</a></li>
+<li><a href="#sec:S2">可测集上的取值与 0–1 律</a></li>
+<li><a href="#sec:S3">成员集合、实数取值与全局刻画</a></li>
+<li><a href="#sec:S4">非零性</a></li>
+</ul></nav></div>
+<footer>Generated from IR. Micro-typography: semantic HTML + KaTeX; Markdown remains a fallback view.</footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+<script src="/plugins/echo/selection-ask.js"></script>
+</div></body></html>

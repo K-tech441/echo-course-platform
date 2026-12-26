@@ -1,0 +1,42 @@
+{
+  "schema": "echo-lecture/v1",
+  "module": "Mathlib.MeasureTheory.Measure.OuterMeasure",
+  "items": [
+    {
+      "kind": "commentary",
+      "ref": "T1"
+    },
+    {
+      "kind": "base",
+      "ref": "U001"
+    },
+    {
+      "kind": "base",
+      "ref": "U002"
+    },
+    {
+      "kind": "base",
+      "ref": "U003"
+    },
+    {
+      "kind": "base",
+      "ref": "U004"
+    },
+    {
+      "kind": "base",
+      "ref": "U005"
+    },
+    {
+      "kind": "base",
+      "ref": "U006"
+    },
+    {
+      "kind": "base",
+      "ref": "U007"
+    },
+    {
+      "kind": "base",
+      "ref": "U008"
+    }
+  ]
+}

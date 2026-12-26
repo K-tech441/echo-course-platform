@@ -1,0 +1,327 @@
+{
+  "schema_version": "beta-catalog/v1",
+  "modules": [
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+      "pack": "packs/validation/beta-dirac-def",
+      "declarations": 12,
+      "stages": {
+        "inventory": true,
+        "architecture": true,
+        "proof_loop": true,
+        "audit": true,
+        "preview": true,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": true,
+        "compile_all_exit_zero": true,
+        "type_check_all_exit_zero": true,
+        "reader_issues": [],
+        "all_checks_ok": true
+      },
+      "preview": "packs/validation/beta-dirac-def/preview.html"
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Basic",
+      "pack": "packs/validation/beta-filter-attopbot-basic",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Defs",
+      "pack": "packs/validation/beta-filter-attopbot-defs",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Bases.Basic",
+      "pack": "packs/validation/beta-filter-bases-basic",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Basic",
+      "pack": "packs/validation/beta-filter-basic",
+      "declarations": 350,
+      "stages": {
+        "inventory": true,
+        "architecture": false,
+        "proof_loop": true,
+        "audit": true,
+        "preview": true,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": true,
+        "compile_all_exit_zero": true,
+        "type_check_all_exit_zero": true,
+        "reader_issues": [],
+        "all_checks_ok": true
+      },
+      "preview": "packs/validation/beta-filter-basic/preview.html"
+    },
+    {
+      "module": "Mathlib.Order.Filter.Defs",
+      "pack": "packs/validation/beta-filter-defs",
+      "declarations": 66,
+      "stages": {
+        "inventory": true,
+        "architecture": false,
+        "proof_loop": true,
+        "audit": true,
+        "preview": true,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": true,
+        "compile_all_exit_zero": true,
+        "type_check_all_exit_zero": true,
+        "reader_issues": [],
+        "all_checks_ok": true
+      },
+      "preview": "packs/validation/beta-filter-defs/preview.html"
+    },
+    {
+      "module": "Mathlib.Order.Filter.Map",
+      "pack": "packs/validation/beta-filter-map",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Pi",
+      "pack": "packs/validation/beta-filter-pi",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Prod",
+      "pack": "packs/validation/beta-filter-prod",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Tendsto",
+      "pack": "packs/validation/beta-filter-tendsto",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+      "pack": "packs/validation/beta-filter-ultrafilter-basic",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "pack": "packs/validation/beta-filter-ultrafilter-defs",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.Order.LiminfLimsup",
+      "pack": "packs/validation/beta-liminf-limsup",
+      "declarations": 0,
+      "stages": {
+        "inventory": false,
+        "architecture": false,
+        "proof_loop": false,
+        "audit": false,
+        "preview": false,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": null,
+        "compile_all_exit_zero": null,
+        "type_check_all_exit_zero": null,
+        "reader_issues": [],
+        "all_checks_ok": null
+      },
+      "preview": null
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.OuterMeasure",
+      "pack": "packs/validation/beta-outermeasure",
+      "declarations": 8,
+      "stages": {
+        "inventory": true,
+        "architecture": true,
+        "proof_loop": true,
+        "audit": true,
+        "preview": true,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": true,
+        "compile_all_exit_zero": true,
+        "type_check_all_exit_zero": true,
+        "reader_issues": [],
+        "all_checks_ok": true
+      },
+      "preview": "packs/validation/beta-outermeasure/preview.html"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Trim",
+      "pack": "packs/validation/beta-trim",
+      "declarations": 26,
+      "stages": {
+        "inventory": true,
+        "architecture": true,
+        "proof_loop": true,
+        "audit": true,
+        "preview": true,
+        "echo": true
+      },
+      "audit": {
+        "coverage_ok": true,
+        "compile_all_exit_zero": true,
+        "type_check_all_exit_zero": true,
+        "reader_issues": [],
+        "all_checks_ok": true
+      },
+      "preview": "packs/validation/beta-trim/preview.html"
+    }
+  ],
+  "summary": {
+    "module_count": 15,
+    "audit_ok": 5,
+    "preview": 5,
+    "echo": 15,
+    "declarations": 462
+  }
+}

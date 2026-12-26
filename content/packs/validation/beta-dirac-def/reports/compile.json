@@ -1,0 +1,35 @@
+{
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+  "files": {
+    "proof_loop/lean/DiracBasic.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\proof_loop\\lean\\DiracBasic.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build DiracBasic.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\nBuild completed successfully (1740 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/DiracAPI.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\proof_loop\\lean\\DiracAPI.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build DiracAPI.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Build completed successfully (1741 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/All.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\proof_loop\\lean\\All.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build All.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Build completed successfully (1742 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    }
+  },
+  "all_exit_zero": true,
+  "forbidden_hits": {}
+}

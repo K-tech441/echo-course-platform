@@ -1,0 +1,14 @@
+{
+  "module": "Mathlib.Order.Filter.Map",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Map.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.Order.Filter.Map",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json",
+  "status": "planned",
+  "description": "map / comap / bimap 等滤子变换"
+}

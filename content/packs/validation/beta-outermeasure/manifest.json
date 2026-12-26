@@ -1,0 +1,12 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.OuterMeasure",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\OuterMeasure.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.MeasureTheory.Measure.OuterMeasure",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json"
+}

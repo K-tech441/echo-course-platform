@@ -1,0 +1,71 @@
+{
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+  "files": {
+    "proof_loop/lean/AE.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\AE.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build AE.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [1753/1753] Replayed AE\nwarning: AE.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/AbsoluteContinuity.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\AbsoluteContinuity.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build AbsoluteContinuity.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed AbsoluteContinuity\nwarning: AbsoluteContinuity.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/All.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\All.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build All.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed All\nwarning: All.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Basic.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\Basic.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Basic.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed Basic\nwarning: Basic.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Finite.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\Finite.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Finite.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed Finite\nwarning: Finite.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/MapComap.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\MapComap.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build MapComap.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed MapComap\nwarning: MapComap.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    },
+    "proof_loop/lean/Restrict.lean": {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\proof_loop\\lean\\Restrict.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Restrict.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "⚠ [1753/1753] Replayed Restrict\nwarning: Restrict.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1753 jobs).\n",
+      "stderr": "",
+      "forbidden_hits": []
+    }
+  },
+  "all_exit_zero": true,
+  "forbidden_hits": {}
+}

@@ -1,0 +1,58 @@
+{
+  "pairs": [
+    {
+      "id": "U001",
+      "source": "MeasureTheory.OuterMeasure.toMeasure",
+      "local": "BetaOuterMeasure.toMeasure"
+    },
+    {
+      "id": "U002",
+      "source": "MeasureTheory.le_toOuterMeasure_caratheodory",
+      "local": "BetaOuterMeasure.le_toOuterMeasure_caratheodory"
+    },
+    {
+      "id": "U003",
+      "source": "MeasureTheory.toMeasure_toOuterMeasure",
+      "local": "BetaOuterMeasure.toMeasure_toOuterMeasure"
+    },
+    {
+      "id": "U004",
+      "source": "MeasureTheory.toMeasure_apply",
+      "local": "BetaOuterMeasure.toMeasure_apply"
+    },
+    {
+      "id": "U005",
+      "source": "MeasureTheory.le_toMeasure_apply",
+      "local": "BetaOuterMeasure.le_toMeasure_apply"
+    },
+    {
+      "id": "U006",
+      "source": "MeasureTheory.toMeasure_apply₀",
+      "local": "BetaOuterMeasure.toMeasure_apply₀"
+    },
+    {
+      "id": "U007",
+      "source": "MeasureTheory.toOuterMeasure_toMeasure",
+      "local": "BetaOuterMeasure.toOuterMeasure_toMeasure"
+    },
+    {
+      "id": "U008",
+      "source": "MeasureTheory.boundedBy_measure",
+      "local": "BetaOuterMeasure.boundedBy_measure"
+    }
+  ],
+  "skipped": [],
+  "file": "D:\\AI4math teaching\\packs\\validation\\beta-outermeasure\\reports\\lake_check\\Check.lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-outermeasure\\reports\\lake_check",
+  "runs": [
+    {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-outermeasure\\reports\\lake_check\\Check.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Check.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-outermeasure\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [1738/1739] Replayed All\nwarning: All.lean: imports `Mathlib.MeasureTheory.Measure.OuterMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1739/1739] Replayed Check\nwarning: Check.lean: imports `Mathlib.MeasureTheory.Measure.OuterMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.OuterMeasure.toMeasure vs BetaOuterMeasure.toMeasure\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.le_toOuterMeasure_caratheodory vs BetaOuterMeasure.le_toOuterMeasure_caratheodory\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.toMeasure_toOuterMeasure vs BetaOuterMeasure.toMeasure_toOuterMeasure\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.toMeasure_apply vs BetaOuterMeasure.toMeasure_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.le_toMeasure_apply vs BetaOuterMeasure.le_toMeasure_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.toMeasure_apply₀ vs BetaOuterMeasure.toMeasure_apply₀\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.toOuterMeasure_toMeasure vs BetaOuterMeasure.toOuterMeasure_toMeasure\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.boundedBy_measure vs BetaOuterMeasure.boundedBy_measure\ninfo: Check.lean:7:0: TYPE_CHECK_OK: 8 pairs, skipped=0\nBuild completed successfully (1739 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n"
+    }
+  ],
+  "all_exit_zero": true
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo · Module</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111a2b;--line:#22314d;--fg:#e6edf7;--dim:#8aa0c0;--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.dim{color:var(--dim)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:24px 22px 60px}.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.hero h2{font-size:25px;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 10px}.summary{color:#cbd5e1}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stat{border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-width:110px}.stat b{display:block;font-size:18px}.stat span{color:var(--dim);font-size:11px}
+.units{margin-top:18px}.unit{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0}.unit:hover{border-color:var(--accent)}.unit h3{font-size:16px;margin:0 0 3px}.unit .id{color:var(--dim);font-size:12px}.unit .meta{color:var(--dim);font-size:12px;margin-top:4px}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-size:11px;color:var(--dim);margin-left:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px}.muted{color:var(--dim)}.ok{color:#34d399}.bad{color:#f87171}
+</style>
+</head>
+<body>
+<header>
+  <a href="/plugins/echo/">← 课程</a>
+  <h1>Echo · Module</h1>
+  <span style="flex:1"></span>
+  <a href="/plugins/echo/beta.html">全部模块</a>
+</header>
+<main><div id="module" class="muted">加载中…</div></main>
+<script>
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const params = new URLSearchParams(location.search);
+async function load() {
+  const root = document.getElementById('module');
+  try {
+    const courseId = params.get('course') || 'measure-theory';
+    const moduleId = params.get('module') || '';
+    const course = await (await fetch('/plugins/echo/api/course?course=' + encodeURIComponent(courseId))).json();
+    const m = (course.modules || []).find((x) => x.id === moduleId);
+    if (!m) { root.innerHTML = `<span class="bad">module not found: ${esc(moduleId)}</span>`; return; }
+    const units = await (await fetch('/plugins/echo/beta/' + encodeURIComponent(m.pack) + '/units.json')).json();
+    const list = units.units || [];
+    root.innerHTML = `<section class="hero">
+      <div class="sub">${esc(course.title || courseId)} · module ${esc(m.order)}</div>
+      <h2>${esc(m.title || m.id)}</h2>
+      <p class="summary">${esc(m.summary || '')}</p>
+      <div class="row">
+        <a href="/plugins/echo/beta/${encodeURIComponent(m.pack)}/preview.html">preview（卡片快查）</a>
+        <a href="/plugins/echo/beta/${encodeURIComponent(m.pack)}/echo/lecture.html?course=${encodeURIComponent(courseId)}">Echo lecture（语义讲义）</a>
+        <a href="/plugins/echo/beta/${encodeURIComponent(m.pack)}/units.json">units.json</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${list.length}</b><span>units</span></div>
+        <div class="stat"><b>${esc(m.status || 'unknown')}</b><span>module status</span></div>
+        <div class="stat"><b>${esc(m.pack)}</b><span>pack</span></div>
+      </div>
+    </section>
+    <section class="units"><h2 class="dim">单元列表</h2>
+      ${list.map((u) => `<a class="unit" href="/plugins/echo/lesson.html?source=beta&course=${encodeURIComponent(courseId)}&pack=${encodeURIComponent(m.pack)}&unit=${encodeURIComponent(u.id)}">
+        <div class="id">${esc(u.id)} · ${esc(u.source_name || '')} · L${esc(u.line || '')}</div>
+        <h3>${esc(u.title_nl || u.source_name || u.id)}<span class="badge">${esc(u.role || '')}</span></h3>
+        <div class="meta">点击进入单卡阅读 →（KaTeX + 框选提问）</div>
+      </a>`).join('')}
+    </section>`;
+  } catch (e) { root.innerHTML = `<span class="bad">${esc(e.message || e)}</span>`; }
+}
+load();
+</script>
+</body>
+</html>

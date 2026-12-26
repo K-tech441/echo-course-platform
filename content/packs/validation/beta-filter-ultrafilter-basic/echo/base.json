@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+  "pack": "beta-filter-ultrafilter-basic",
+  "sections": [],
+  "blocks": []
+}

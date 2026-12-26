@@ -1,0 +1,217 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+  "pack": "beta-dirac-def",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Dirac 测度的定义与 PUnit 实例"
+    },
+    {
+      "id": "S2",
+      "title": "可测集上的取值与 0–1 律"
+    },
+    {
+      "id": "S3",
+      "title": "成员集合、实数取值与全局刻画"
+    },
+    {
+      "id": "S4",
+      "title": "非零性"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "U001",
+      "kind": "definition",
+      "title": "Dirac 测度的定义",
+      "section": "S1",
+      "statement": "设 α 为类型，α 上给定可测空间结构，其可测集族记为 $\\mathcal{M}$；a 为 α 中的点。令 $\\delta_a^{\\mathrm{out}}$ 为 α 上的 Dirac 外测度：对 α 的任意子集 t，当 a ∈ t 时 $\\delta_a^{\\mathrm{out}}(t)$ = 1，当 a ∉ t 时 $\\delta_a^{\\mathrm{out}}(t)$ = 0。Dirac 测度 $\\delta_a$ 定义为 $\\delta_a^{\\mathrm{out}}$ 沿 $\\mathcal{M}$ 的诱导测度；构造所需条件——$\\mathcal{M}$ 中每个集合都满足 $\\delta_a^{\\mathrm{out}}$ 的卡拉泰奥多里判据——自动成立。于是 $\\delta_a$ 是 α 上关于 $\\mathcal{M}$ 的测度，且对每个 $\\mathcal{M}$-可测集 u 有 $\\delta_a(u)$ = $\\delta_a^{\\mathrm{out}}(u)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是定义，无须证明。构造的合法性来自卡拉泰奥多里判据：任取 α 的子集 t 与 α 的任意子集 u。若 a ∈ t，则 t ∩ u 与 t ∖ u 中恰有一个含 a，故 $\\delta_a^{\\mathrm{out}}(t ∩ u)$ + $\\delta_a^{\\mathrm{out}}(t ∖ u)$ = 1 = $\\delta_a^{\\mathrm{out}}(t)$；若 a ∉ t，则 t ∩ u 与 t ∖ u 都不含 a，故两者外测度都是 0，和仍为 0 = $\\delta_a^{\\mathrm{out}}(t)$。所以 $\\delta_a^{\\mathrm{out}}(t)$ = $\\delta_a^{\\mathrm{out}}(t ∩ u)$ + $\\delta_a^{\\mathrm{out}}(t ∖ u)$ 对一切 t 成立，每个集合 u 都满足判据；特别地 $\\mathcal{M}$ 中每个集合都满足判据，诱导测度可以构造。对 $\\mathcal{M}$-可测集 u，诱导测度取原外测度的值，故 $\\delta_a(u)$ = $\\delta_a^{\\mathrm{out}}(u)$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "noncomputable def MeasureTheory.Measure.dirac {α : Type*} [inst : MeasurableSpace α] (a : α) : MeasureTheory.Measure α := (MeasureTheory.OuterMeasure.dirac a).toMeasure (by simp)"
+      },
+      "source": "dirac L30"
+    },
+    {
+      "id": "U002",
+      "kind": "theorem",
+      "title": "PUnit 上的规范测度空间实例",
+      "section": "S1",
+      "statement": "在单元素类型 PUnit 上，沿用其已有的可测空间结构，并以 Dirac 测度 $\\delta_{\\mathrm{PUnit.unit}}$ 作为测度，得到 PUnit 上的测度空间结构；这是 PUnit 的规范测度空间实例。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度空间结构由可测空间结构与一个测度组成。这里可测空间结构沿用 PUnit 上已有的结构，测度部分填入 $\\delta_{\\mathrm{PUnit.unit}}$；$\\delta_{\\mathrm{PUnit.unit}}$ 已在前一单元中构造为 PUnit 上关于该可测空间结构的测度。因此填入后所得结构满足测度空间的定义，给出 PUnit 的规范实例。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance MeasureTheory.Measure.instMeasureSpacePUnit : MeasureTheory.MeasureSpace PUnit := ⟨MeasureTheory.Measure.dirac PUnit.unit⟩"
+      },
+      "source": "instMeasureSpacePUnit L32"
+    },
+    {
+      "id": "U003",
+      "kind": "theorem",
+      "title": "指示函数不超过 Dirac 测度",
+      "section": "S2",
+      "statement": "设 s 为 α 的子集，a 为 α 中的点。记 $\\mathbf{1}_s$ 为 s 的指示函数：在 s 上取 1，在 s 外取 0。则 $\\mathbf{1}_s$(a) ≤ $\\delta_a(s)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由外测度的 Dirac 公式，$\\delta_a^{\\mathrm{out}}(s)$ = $\\mathbf{1}_s$(a)。另一方面，$\\delta_a$ 是 $\\delta_a^{\\mathrm{out}}$ 沿 $\\mathcal{M}$ 作诱导测度所得；对任意子集 t，原外测度在 t 上的值不超过诱导测度在 t 上的值，即 $\\delta_a^{\\mathrm{out}}(t)$ ≤ $\\delta_a(t)$。取 t = s，并把 $\\delta_a^{\\mathrm{out}}(s)$ 换写为 $\\mathbf{1}_s$(a)，即得 $\\mathbf{1}_s$(a) ≤ $\\delta_a(s)$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.le_dirac_apply {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : s.indicator 1 a ≤ (MeasureTheory.Measure.dirac a) s"
+      },
+      "source": "le_dirac_apply L35"
+    },
+    {
+      "id": "U004",
+      "kind": "theorem",
+      "title": "可测集上的 Dirac 测度取值",
+      "section": "S2",
+      "statement": "设 s 为 α 中 $\\mathcal{M}$-可测的集合，a 为 α 中的点。则 $\\delta_a(s)$ = $\\mathbf{1}_s$(a)。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "因为 s 可测，由诱导测度在可测集上取原外测度之值，得 $\\delta_a(s)$ = $\\delta_a^{\\mathrm{out}}(s)$。再由外测度的 Dirac 公式，$\\delta_a^{\\mathrm{out}}(s)$ = $\\mathbf{1}_s$(a)。两步合起来，$\\delta_a(s)$ = $\\mathbf{1}_s$(a)。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply' {α : Type*} [inst : MeasurableSpace α] {s : Set α} (a : α) (hs : MeasurableSet s) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a"
+      },
+      "source": "dirac_apply' L39"
+    },
+    {
+      "id": "U005",
+      "kind": "theorem",
+      "title": "Dirac 测度在任意集合上只取 0 或 1",
+      "section": "S2",
+      "statement": "设 s 为 α 的任意子集，a 为 α 中的点。则 $\\delta_a(s)$ = 0 或 $\\delta_a(s)$ = 1；这里不要求 s 可测。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "取 s 关于 $\\delta_a$ 的一个可测包 t：t 为 $\\mathcal{M}$-可测集，且 $\\delta_a(s)$ = $\\delta_a(t)$。因为 t 可测，由 U004 得 $\\delta_a(t)$ = $\\mathbf{1}_t$(a)；指示函数在一点处的值只能是 0 或 1，故 $\\delta_a(t)$ = 0 或 $\\delta_a(t)$ = 1。由 $\\delta_a(s)$ = $\\delta_a(t)$，$\\delta_a(s)$ 也只能取 0 或 1。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply_eq_zero_or_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s = 0 ∨ (MeasureTheory.Measure.dirac a) s = 1"
+      },
+      "source": "dirac_apply_eq_zero_or_one L42"
+    },
+    {
+      "id": "U006",
+      "kind": "theorem",
+      "title": "Dirac 测度非零当且仅当取值等于 1",
+      "section": "S2",
+      "statement": "设 s 为 α 的任意子集，a 为 α 中的点。则 $\\delta_a(s)$ ≠ 0 当且仅当 $\\delta_a(s)$ = 1。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U005，$\\delta_a(s)$ 只能是 0 或 1。若 $\\delta_a(s)$ ≠ 0，则在二分中只能取 $\\delta_a(s)$ = 1；反之，若 $\\delta_a(s)$ = 1，则因 0 ≠ 1，有 $\\delta_a(s)$ ≠ 0。两个方向合起来得到等价。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 0 ↔ (MeasureTheory.Measure.dirac a) s = 1"
+      },
+      "source": "dirac_apply_ne_zero_iff_eq_one L50"
+    },
+    {
+      "id": "U007",
+      "kind": "theorem",
+      "title": "Dirac 测度不等于 1 当且仅当取值等于 0",
+      "section": "S2",
+      "statement": "设 s 为 α 的任意子集，a 为 α 中的点。则 $\\delta_a(s)$ ≠ 1 当且仅当 $\\delta_a(s)$ = 0。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U005，$\\delta_a(s)$ 只能是 0 或 1。若 $\\delta_a(s)$ ≠ 1，则在二分中只能取 $\\delta_a(s)$ = 0；反之，若 $\\delta_a(s)$ = 0，则因 0 ≠ 1，有 $\\delta_a(s)$ ≠ 1。两个方向合起来得到等价。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 1 ↔ (MeasureTheory.Measure.dirac a) s = 0"
+      },
+      "source": "dirac_apply_ne_one_iff_eq_zero L56"
+    },
+    {
+      "id": "U008",
+      "kind": "theorem",
+      "title": "含量点 a 的集合的 Dirac 测度等于 1",
+      "section": "S3",
+      "statement": "设 s 为 α 的子集，a 为 α 中的点。若 a ∈ s，则 $\\delta_a(s)$ = 1。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "分两个方向证 $\\delta_a(s)$ = 1。下界：因 a ∈ s，指示函数 $\\mathbf{1}_s$(a) = 1；由 U003 得 1 = $\\mathbf{1}_s$(a) ≤ $\\delta_a(s)$。上界：整集 α 可测，由 U004 得 $\\delta_a(α)$ = $\\mathbf{1}_\\alpha$(a) = 1；又 s ⊆ α，测度的单调性给出 $\\delta_a(s)$ ≤ $\\delta_a(α)$ = 1。两方向合起来，$\\delta_a(s)$ = 1。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a) s = 1"
+      },
+      "source": "dirac_apply_of_mem L62"
+    },
+    {
+      "id": "U009",
+      "kind": "theorem",
+      "title": "含量点 a 的集合的实值 Dirac 测度等于 1",
+      "section": "S3",
+      "statement": "设 s 为 α 的子集，a 为 α 中的点，$\\delta_a^{\\mathbb{R}}$ 表示 $\\delta_a$ 的实值版本。若 a ∈ s，则 $\\delta_a^{\\mathbb{R}}$(s) = 1。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U008，$\\delta_a(s)$ = 1。实值版本在 s 上的取值等于 $\\delta_a(s)$ 的实数值化；把 $\\delta_a(s)$ = 1 代入，得到 $\\delta_a^{\\mathbb{R}}$(s) = 1。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_real_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a).real s = 1"
+      },
+      "source": "dirac_real_apply_of_mem L69"
+    },
+    {
+      "id": "U010",
+      "kind": "theorem",
+      "title": "单点可测时 Dirac 测度等于指示函数",
+      "section": "S3",
+      "statement": "设 α 上每个单点集都是 $\\mathcal{M}$-可测集。设 s 为 α 的任意子集，a 为 α 中的点。则 $\\delta_a(s)$ = $\\mathbf{1}_s$(a)：s 含 a 时取值为 1，不含 a 时取值为 0。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "分两种情况。若 a ∈ s，由 U008 得 $\\delta_a(s)$ = 1，而 $\\mathbf{1}_s$(a) = 1，等式成立。若 a ∉ s，则单点集 {a} 可测，{a} 的补集也可测；由 U004，$\\delta_a({a} 的补集)$ = 0，因为 a ∉ {a} 的补集。又因 a ∉ s，s 包含于 {a} 的补集，测度的单调性给出 $\\delta_a(s)$ ≤ $\\delta_a({a} 的补集)$ = 0，故 $\\delta_a(s)$ = 0；而 $\\mathbf{1}_s$(a) = 0。等式成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a"
+      },
+      "source": "dirac_apply L73"
+    },
+    {
+      "id": "U011",
+      "kind": "theorem",
+      "title": "单点可测时实值 Dirac 测度等于指示函数",
+      "section": "S3",
+      "statement": "设 α 上每个单点集都是 $\\mathcal{M}$-可测集，$\\delta_a^{\\mathbb{R}}$ 表示 $\\delta_a$ 的实值版本。设 s 为 α 的任意子集，a 为 α 中的点。则 $\\delta_a^{\\mathbb{R}}$(s) = $\\mathbf{1}_s$(a)。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U010，$\\delta_a(s)$ = $\\mathbf{1}_s$(a)，右边取值是 0 或 1。实值版本保存这个取值：$\\delta_a(s)$ 既然等于 0 或 1，其实值化仍为 0 或 1，并且与 $\\delta_a(s)$ 相等。于是 $\\delta_a^{\\mathbb{R}}$(s) = $\\mathbf{1}_s$(a)。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem MeasureTheory.Measure.dirac_real_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a).real s = s.indicator 1 a"
+      },
+      "source": "dirac_real_apply L82"
+    },
+    {
+      "id": "U012",
+      "kind": "lemma",
+      "title": "Dirac 测度非零",
+      "section": "S4",
+      "statement": "设 a 为 α 中的点。则 $\\delta_a$ 不是零测度，即 $\\delta_a$ ≠ 0；这里 0 表示 α 上恒取 0 的零测度。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "反设 $\\delta_a$ = 0。取整集 α：因 a ∈ α，由 U008 得 $\\delta_a(α)$ = 1；但零测度在 α 上取值 0，于是 1 = 0，矛盾。故 $\\delta_a$ ≠ 0。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "lemma MeasureTheory.Measure.dirac_ne_zero {α : Type*} [inst : MeasurableSpace α] {a : α} : MeasureTheory.Measure.dirac a ≠ 0"
+      },
+      "source": "dirac_ne_zero L87"
+    }
+  ]
+}

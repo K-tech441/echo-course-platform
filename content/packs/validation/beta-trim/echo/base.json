@@ -1,0 +1,429 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.MeasureTheory.Measure.Trim",
+  "pack": "beta-trim",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "MeasureTheory"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "U001",
+      "kind": "definition",
+      "title": "测度到子 σ-代数的限制",
+      "section": "S1",
+      "statement": "设 α 为集合，$\\mathcal{M}$⊆$\\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。μ 到 $\\mathcal{M}$ 的限制测度 $\\mu\\upharpoonright\\mathcal{M}$ 定义为：把 μ 的外测度 $\\mu^{\\mathrm{out}}$ 限制到 $\\mathcal{M}$ 后，按 Carathéodory 方式构造出的测度。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "设 α 为集合，$\\mathcal{M}$⊆$\\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。记 $\\mu^{\\mathrm{out}}$ 为 μ 诱导的外测度。由于 $\\mathcal{M}$⊆$\\mathcal{M}_0$，而 $\\mathcal{M}_0$ 包含于 $\\mu^{\\mathrm{out}}$ 的 Carathéodory σ-代数，故 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}$ 上满足 Carathéodory 可测性条件。于是把 $\\mu^{\\mathrm{out}}$ 限制到 $\\mathcal{M}$ 后可构造一个测度，记为 $\\mu\\upharpoonright\\mathcal{M}$；这就是本单元定义的 μ 到 $\\mathcal{M}$ 的限制测度。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "{α : Type*} → {m m0 : MeasurableSpace α} → @Measure α m0 → m ≤ m0 → @Measure α m"
+      },
+      "source": "Measure.trim L36"
+    },
+    {
+      "id": "U002",
+      "kind": "theorem",
+      "title": "限制到原 σ-代数等于自身",
+      "section": "S1",
+      "statement": "设 α 为集合，$\\mathcal{M}_0$ 为 α 上的 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。则 μ 到 $\\mathcal{M}_0$ 的限制测度就是 μ 本身：$\\mu\\upharpoonright\\mathcal{M}_0$=μ。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由其在可测集上的取值决定，故只需对 $\\mathcal{M}_0$-可测集 s 验证 $\\mu\\upharpoonright\\mathcal{M}_0$ 与 μ 的取值相等。由定义，$\\mu\\upharpoonright\\mathcal{M}_0$ 是外测度 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}_0$ 上构造的测度；由可测集上的取值公式，s 可测时 ($\\mu\\upharpoonright\\mathcal{M}_0$)(s)=$\\mu^{\\mathrm{out}}$(s)。而 μ(s)=$\\mu^{\\mathrm{out}}$(s)。因此 $\\mu\\upharpoonright\\mathcal{M}_0$=μ。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} [MeasurableSpace α] {μ : Measure α}, μ.trim le_rfl = μ"
+      },
+      "source": "trim_eq_self L40"
+    },
+    {
+      "id": "U003",
+      "kind": "theorem",
+      "title": "限制测度的外测度等于外测度的限制",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。$\\mu\\upharpoonright\\mathcal{M}$ 所对应的外测度等于 μ 的外测度限制到 $\\mathcal{M}$： $(\\mu\\upharpoonright\\mathcal{M})^{\\mathrm{out}}$=$(\\mu^{\\mathrm{out}})\\upharpoonright\\mathcal{M}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义：它是由外测度 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}$ 上构造的测度。按构造，该测度所对应的外测度等于原外测度限制到 $\\mathcal{M}$，即 $(\\mu\\upharpoonright\\mathcal{M})^{\\mathrm{out}}$=$(\\mu^{\\mathrm{out}})\\upharpoonright\\mathcal{M}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0), @Measure.toOuterMeasure α m (μ.trim hm) = @OuterMeasure.trim α m μ.toOuterMeasure"
+      },
+      "source": "toOuterMeasure_trim_eq_trim_toOuterMeasure L45"
+    },
+    {
+      "id": "U004",
+      "kind": "theorem",
+      "title": "零测度的限制",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。零测度限制到 $\\mathcal{M}$ 仍为零测度：0↾$\\mathcal{M}$=0。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义。零测度的外测度是零外测度；零外测度在任意 σ-代数上构造出的测度仍为零测度。因此 0↾$\\mathcal{M}$=0。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0), (0 : @Measure α m0).trim hm = (0 : @Measure α m)"
+      },
+      "source": "zero_trim L50"
+    },
+    {
+      "id": "U005",
+      "kind": "theorem",
+      "title": "限制测度在可测集上的取值",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 是 $\\mathcal{M}$-可测集。则 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "设 s 是 $\\mathcal{M}$-可测集。展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义，并用可测集上的取值公式，得 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=$\\mu^{\\mathrm{out}}$(s)。又由 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 也是 $\\mathcal{M}_0$-可测集，故 $\\mu^{\\mathrm{out}}$(s)=μ(s)。因此 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), @MeasurableSet α m s → μ.trim hm s = μ s"
+      },
+      "source": "trim_measurableSet_eq L53"
+    },
+    {
+      "id": "U006",
+      "kind": "theorem",
+      "title": "原测度不超过限制测度",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 任意。则 μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义。对任意外测度 m 与任意子集 s，由外测度构造测度时，可测集上取原值，其余集合取可测超集的下确界；每个可测超集 t⊇s 都满足 m(t)≥m(s)（单调性），故 m(s) 不超过该下确界。取 m=$\\mu^{\\mathrm{out}}$，得 μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ s ≤ μ.trim hm s"
+      },
+      "source": "le_trim L56"
+    },
+    {
+      "id": "U007",
+      "kind": "theorem",
+      "title": "限制测度是恒等映射的推前",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。$\\mu\\upharpoonright\\mathcal{M}$ 等于把 μ 沿恒等映射 id:(α,$\\mathcal{M}_0$)→(α,$\\mathcal{M}$) 推前所得的测度：$\\mu\\upharpoonright\\mathcal{M}$=$\\mathrm{id}_*\\mu$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 s 验证。由 U005，左边 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。另一方面，恒等映射 id:(α,$\\mathcal{M}_0$)→(α,$\\mathcal{M}$) 可测；由推前公式，右边 $\\mathrm{id}_*\\mu$ 在 s 上取值 μ($\\mathrm{id}^{-1}$s)=μ(s)。两边相等。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0), μ.trim hm = @Measure.map α α m0 m id μ"
+      },
+      "source": "trim_eq_map L60"
+    },
+    {
+      "id": "U008",
+      "kind": "lemma",
+      "title": "推前与拉回 σ-代数上的限制可交换",
+      "section": "S1",
+      "statement": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，记 $f^{-1}\\mathcal{N}$ 为 f 的拉回 σ-代数。则 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由可测集上的取值决定，故只需对 $\\mathcal{N}$-可测集 s 验证。记 $f^{-1}\\mathcal{N}$ 为 f 的拉回 σ-代数。由拉回的定义，$f^{-1}s$∈$f^{-1}\\mathcal{N}$；又 f 关于 $\\mathcal{M}_0$ 可测，故 f 也是从 (α,$f^{-1}\\mathcal{N}$) 到 (β,$\\mathcal{N}$) 的可测映射。由推前公式，左边 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$ 在 s 上取值 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)；由 U005，该值等于 μ($f^{-1}s$)。右边 ($f_*$μ)(s) 同样由推前公式等于 μ($f^{-1}s$)。故两边相等。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β}, Measurable[m0, mβ] f → @Measure.map α β (mβ.comap f) mβ f (μ.trim hf.comap_le) = @Measure.map α β m0 mβ f μ"
+      },
+      "source": "map_trim_comap L64"
+    },
+    {
+      "id": "U009",
+      "kind": "lemma",
+      "title": "拉回集上的限制测度等于推前测度",
+      "section": "S1",
+      "statement": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，s∈$\\mathcal{N}$。则 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U008，$f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。对 $\\mathcal{N}$-可测集 s 取两边在 s 上的值，并用推前公式 $f_*$ν(s)=ν($f^{-1}s$)，得 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β}, @MeasurableSet β mβ s → μ.trim hf.comap_le (f ⁻¹' s) = @Measure.map α β m0 mβ f μ s"
+      },
+      "source": "trim_comap_apply L71"
+    },
+    {
+      "id": "U010",
+      "kind": "lemma",
+      "title": "推前测度与限制测度的几乎处处等价",
+      "section": "S1",
+      "statement": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，p 为 β 上的性质且 {y:p(y)}∈$\\mathcal{N}$。则 p 关于 $f_*$μ 几乎处处成立，当且仅当 p∘f 关于 $\\mu\\upharpoonright(f^{-1}\\mathcal{N})$ 几乎处处成立。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U008，$f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。因此 p 关于 $f_*$μ 几乎处处成立，当且仅当 p 关于 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$ 几乎处处成立。由推前的几乎处处公式（需要 {y:p(y)} 可测），后者等价于 p∘f 关于 $\\mu\\upharpoonright(f^{-1}\\mathcal{N})$ 几乎处处成立。故得等价。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop}, @MeasurableSet β mβ {x | p x} → ((∀ᵐ y ∂(@Measure.map α β m0 mβ f μ), p y) ↔ ∀ᵐ x ∂(μ.trim hf.comap_le), p (f x))"
+      },
+      "source": "ae_map_iff_ae_trim L75"
+    },
+    {
+      "id": "U011",
+      "kind": "lemma",
+      "title": "限制与测度加法可交换",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，μ,ν 为 (α,$\\mathcal{M}_0$) 上的测度。则 (μ+ν)↾$\\mathcal{M}$=$\\mu\\upharpoonright\\mathcal{M}$+ν↾$\\mathcal{M}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 s 验证。由 U005（或限制测度在可测集上的取值公式），((μ+ν)↾$\\mathcal{M}$)(s)=(μ+ν)(s)=μ(s)+ν(s)。右边 ($\\mu\\upharpoonright\\mathcal{M}$+ν↾$\\mathcal{M}$)(s)=($\\mu\\upharpoonright\\mathcal{M}$)(s)+(ν↾$\\mathcal{M}$)(s)=μ(s)+ν(s)，再次用 U005。故两边相等。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0), (μ + ν).trim hm = μ.trim hm + ν.trim hm"
+      },
+      "source": "trim_add L80"
+    },
+    {
+      "id": "U012",
+      "kind": "theorem",
+      "title": "限制测度为零蕴含原测度为零",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 任意。若 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，则 μ(s)=0。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U006，μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。若 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，则 μ(s)≤0。测度取值非负，故 μ(s)=0。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ.trim hm s = 0 → μ s = 0"
+      },
+      "source": "measure_eq_zero_of_trim_eq_zero L83"
+    },
+    {
+      "id": "U013",
+      "kind": "theorem",
+      "title": "零测集的可测包仍为零测集",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 且 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0。记 T(s) 为 s 关于 $\\mu\\upharpoonright\\mathcal{M}$ 的可测包，则 μ(T(s))=0。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "记 T(s) 为 s 关于 $\\mu\\upharpoonright\\mathcal{M}$ 的可测包。按可测包的性质，T(s) 是 $\\mathcal{M}$-可测集且 ($\\mu\\upharpoonright\\mathcal{M}$)(T(s))=($\\mu\\upharpoonright\\mathcal{M}$)(s)。由假设 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，得 ($\\mu\\upharpoonright\\mathcal{M}$)(T(s))=0。对 s=T(s) 应用 U012，得 μ(T(s))=0。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} {hm : m ≤ m0}, μ.trim hm s = 0 → μ (@toMeasurable α m (μ.trim hm) s) = 0"
+      },
+      "source": "measure_trim_toMeasurable_eq_zero L86"
+    },
+    {
+      "id": "U014",
+      "kind": "theorem",
+      "title": "限制测度上的几乎处处性质可提升到原测度",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，P 为 α 上的性质。若 P 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则 P 关于 μ 几乎处处成立。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按几乎处处的定义，假设表示集合 {x:¬P(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集，即 ($\\mu\\upharpoonright\\mathcal{M}$)({x:¬P(x)})=0。由 U012，该集合关于 μ 也为零测集，即 P 关于 μ 几乎处处成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0} {P : α → Prop}, (∀ᵐ x ∂(μ.trim hm), P x) → ∀ᵐ x ∂μ, P x"
+      },
+      "source": "ae_of_ae_trim L90"
+    },
+    {
+      "id": "U015",
+      "kind": "theorem",
+      "title": "限制测度上的几乎处处相等可提升到原测度",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，E 为任意集合，f₁,f₂:α→E。若 f₁=f₂ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按几乎处处的定义，假设表示集合 {x:f₁(x)≠f₂(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集。由 U012，该集合关于 μ 也为零测集，即 f₁=f₂ 关于 μ 几乎处处成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ =ᵐ[μ.trim hm] f₂ → f₁ =ᵐ[μ] f₂"
+      },
+      "source": "ae_eq_of_ae_eq_trim L94"
+    },
+    {
+      "id": "U016",
+      "kind": "theorem",
+      "title": "限制测度上的几乎处处不等式可提升到原测度",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，E 赋有偏序 ≤，f₁,f₂:α→E。若 f₁≤f₂ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按几乎处处的定义，假设表示集合 {x:¬f₁(x)≤f₂(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集。由 U012，该集合关于 μ 也为零测集，即 f₁≤f₂ 关于 μ 几乎处处成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ ≤ᵐ[μ.trim hm] f₂ → f₁ ≤ᵐ[μ] f₂"
+      },
+      "source": "ae_le_of_ae_le_trim L98"
+    },
+    {
+      "id": "U017",
+      "kind": "theorem",
+      "title": "三重限制的传递性",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}_1$⊆$\\mathcal{M}_2$⊆$\\mathcal{M}_0$。则 ($\\mu\\upharpoonright\\mathcal{M}_2$)↾$\\mathcal{M}_1$=$\\mu\\upharpoonright\\mathcal{M}$₁。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}_1$-可测集 t 验证。由 U005，左边 (($\\mu\\upharpoonright\\mathcal{M}_2$)↾$\\mathcal{M}_1$)(t)=($\\mu\\upharpoonright\\mathcal{M}_2$)(t)。因 $\\mathcal{M}_1$⊆$\\mathcal{M}_2$，t 也是 $\\mathcal{M}_2$-可测集，故再由 U005，($\\mu\\upharpoonright\\mathcal{M}_2$)(t)=μ(t)。右边 ($\\mu\\upharpoonright\\mathcal{M}$₁)(t) 也由 U005 等于 μ(t)。故两边相等。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0}, (μ.trim hm₂).trim hm₁₂ = μ.trim (hm₁₂.trans hm₂)"
+      },
+      "source": "trim_trim L102"
+    },
+    {
+      "id": "U018",
+      "kind": "theorem",
+      "title": "限制测度与集合限制可交换",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 是 $\\mathcal{M}$-可测集。则 ($\\mu\\upharpoonright\\mathcal{M}$)|_s=($\\mu|_s$)↾$\\mathcal{M}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 t 验证。由限制测度的取值公式，左边 ($\\mu\\upharpoonright\\mathcal{M}$)|_s(t)=($\\mu\\upharpoonright\\mathcal{M}$)(t∩s)；t∩s 是 $\\mathcal{M}$-可测集，故由 U005 等于 μ(t∩s)。右边 ($\\mu|_s$)↾$\\mathcal{M}$(t)=($\\mu|_s$)(t)（t 是 $\\mathcal{M}$-可测集）；再由限制测度取值公式 ($\\mu|_s$)(t)=μ(t∩s)。故两边相等。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0), @MeasurableSet α m s → @Measure.restrict α m (μ.trim hm) s = (μ.restrict s).trim hm"
+      },
+      "source": "restrict_trim L108"
+    },
+    {
+      "id": "U019",
+      "kind": "theorem",
+      "title": "σ-有限覆盖列在原测度下有限",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，$\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。记 $A_n$ 为 $\\mu\\upharpoonright\\mathcal{M}$ 的标准 σ-有限覆盖列。则对每个 n，μ($A_n$)<∞。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "记 $A_n$ 为 $\\mu\\upharpoonright\\mathcal{M}$ 的标准 σ-有限覆盖列。由 U006，μ($A_n$)≤($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)。由 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，$A_n$ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 有限，即 ($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)<∞。因此 μ($A_n$)<∞。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), μ (spanningSets (μ.trim hm) n) < ⊤"
+      },
+      "source": "measure_spanningSets_trim_lt_top L115"
+    },
+    {
+      "id": "U020",
+      "kind": "theorem",
+      "title": "覆盖列上原测度的限制为有限测度",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，$\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，$A_n$ 为其标准覆盖列。则对每个 n，$\\mu|_{A_n}$ 是有限测度。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U019，μ($A_n$)<∞。对限制测度 $\\mu|_{A_n}$，其在全集 α 上的取值等于 μ(α∩$A_n$)=μ($A_n$)<∞。因此 $\\mu|_{A_n}$ 是有限测度。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))"
+      },
+      "source": "anonymous instance: IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n)) L120"
+    },
+    {
+      "id": "U021",
+      "kind": "theorem",
+      "title": "有限测度的限制仍有限",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。若 μ 是有限测度，则 $\\mu\\upharpoonright\\mathcal{M}$ 是有限测度。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U005（取 s=α，α 是 $\\mathcal{M}$-可测集），($\\mu\\upharpoonright\\mathcal{M}$)(α)=μ(α)。由 μ 有限，μ(α)<∞，故 ($\\mu\\upharpoonright\\mathcal{M}$)(α)<∞，即 $\\mu\\upharpoonright\\mathcal{M}$ 是有限测度。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [IsFiniteMeasure μ], IsFiniteMeasure (μ.trim hm)"
+      },
+      "source": "isFiniteMeasure_trim L124"
+    },
+    {
+      "id": "U022",
+      "kind": "theorem",
+      "title": "σ-有限性沿限制映射的单调性",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}_2$⊆$\\mathcal{M}$⊆$\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}_2$ 是 σ-有限的，则 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "记 $\\mathcal{M}_2$⊆$\\mathcal{M}$⊆$\\mathcal{M}_0$。由假设 $\\mu\\upharpoonright\\mathcal{M}_2$ 是 σ-有限的；由 U017，($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$=$\\mu\\upharpoonright\\mathcal{M}_2$，故 ($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$ 也是 σ-有限的。取其 σ-有限覆盖列 $A_n$（关于 ($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$）。把 U019 应用于测度 $\\mu\\upharpoonright\\mathcal{M}$ 与子 σ-代数 $\\mathcal{M}_2$⊆$\\mathcal{M}$，得 ($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)<∞。又 ⋃_n $A_n$=α，故 $A_n$ 是 $\\mu\\upharpoonright\\mathcal{M}$ 的有限覆盖列，从而 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))], SigmaFinite (μ.trim hm)"
+      },
+      "source": "sigmaFiniteTrim_mono L129"
+    },
+    {
+      "id": "U023",
+      "kind": "theorem",
+      "title": "限制测度 σ-有限蕴含原测度 σ-有限",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，则 μ 是 σ-有限的。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U002，取 $\\mathcal{M}$=$\\mathcal{M}_0$ 得 μ=$\\mu\\upharpoonright\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，则由 U022（外层 σ-代数取 $\\mathcal{M}_0$，中间 σ-代数取 $\\mathcal{M}_0$，内层取 $\\mathcal{M}$）得 $\\mu\\upharpoonright\\mathcal{M}_0$ 是 σ-有限的；再由 $\\mu\\upharpoonright\\mathcal{M}_0$=μ，得 μ 是 σ-有限的。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)], SigmaFinite μ"
+      },
+      "source": "SigmaFinite.of_trim L138"
+    },
+    {
+      "id": "U024",
+      "kind": "theorem",
+      "title": "限制到平凡 σ-代数的 σ-有限性等价于有限性",
+      "section": "S1",
+      "statement": "设 μ 为 α 上相对于 $\\mathcal{M}_0$ 的测度，⊥ 为 α 上的平凡 σ-代数。则 μ↾⊥ 是 σ-有限的，当且仅当 μ 是有限测度。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "在平凡 σ-代数 ⊥ 上，可测集只有 ∅ 与 α，故 μ↾⊥ 是 σ-有限的当且仅当它是有限测度。由 U005（α 是 ⊥-可测集），(μ↾⊥)(α)=μ(α)。因此 (μ↾⊥)(α)<∞ 当且仅当 μ(α)<∞，即 μ↾⊥ 有限当且仅当 μ 有限。结合第一步，μ↾⊥ σ-有限当且仅当 μ 有限。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0}, SigmaFinite (μ.trim bot_le) ↔ IsFiniteMeasure μ"
+      },
+      "source": "sigmaFinite_trim_bot_iff L143"
+    },
+    {
+      "id": "U025",
+      "kind": "lemma",
+      "title": "绝对连续性在限制下保持",
+      "section": "S1",
+      "statement": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，μ,ν 为 (α,$\\mathcal{M}_0$) 上的测度。若 μ≪ν，则 $\\mu\\upharpoonright\\mathcal{M}$≪ν↾$\\mathcal{M}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按绝对连续的定义，设 s 是 $\\mathcal{M}$-可测集且 (ν↾$\\mathcal{M}$)(s)=0。由 U005，ν(s)=(ν↾$\\mathcal{M}$)(s)=0。由 μ≪ν，得 μ(s)=0。再由 U005，μ(s)=($\\mu\\upharpoonright\\mathcal{M}$)(s)，故 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0。由于 s 是任意 $\\mathcal{M}$-可测集，得 $\\mu\\upharpoonright\\mathcal{M}$≪ν↾$\\mathcal{M}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0}, μ ≪ ν → (hm : m ≤ m0) → μ.trim hm ≪ ν.trim hm"
+      },
+      "source": "Measure.AbsolutelyContinuous.trim L149"
+    },
+    {
+      "id": "U026",
+      "kind": "theorem",
+      "title": "可测函数在限制测度下几乎处处相等",
+      "section": "S1",
+      "statement": "设 (β,$\\mathcal{N}$) 为可测空间且对角线 $\\Delta_\\beta$ 可测，$\\mathcal{M}$⊆$\\mathcal{M}_0$，f,g:(α,$\\mathcal{M}$)→(β,$\\mathcal{N}$) 可测。若 f=g 关于 μ 几乎处处成立，则 f=g 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "记 E={x:f(x)≠g(x)}。由于 f,g 关于 $\\mathcal{M}$ 可测，等值集 {x:f(x)=g(x)} 关于 $\\mathcal{M}$ 可测（这里用到 (β,$\\mathcal{N}$) 的对角线可测），故 E 关于 $\\mathcal{M}$ 可测。由假设 f=g 关于 μ 几乎处处成立，即 μ(E)=0。由 U005，E 关于 $\\mathcal{M}$ 可测时 ($\\mu\\upharpoonright\\mathcal{M}$)(E)=μ(E)=0。因此 f=g 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "∀ {α β : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β}, Measurable[m] f → Measurable[m] g → f =ᵐ[μ] g → f =ᵐ[μ.trim hm] g"
+      },
+      "source": "_root_.ae_eq_trim_of_measurable L155"
+    }
+  ]
+}

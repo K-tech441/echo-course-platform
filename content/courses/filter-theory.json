@@ -1,0 +1,200 @@
+{
+  "schema": "echo-course/v1",
+  "id": "filter-theory",
+  "title": "滤子理论",
+  "subtitle": "从 Filter 的定义到超滤子与上下极限",
+  "description": "以 Mathlib 的 module import 顺序为纲：滤子的定义与 eventually/Tendsto 语言，滤子基、映射与乘积，atTop/atBot，超滤子，最后是 liminf/limsup。前置基础：集合论与量词、偏序与格、Zorn 引理陈述。",
+  "level": "能独立写出主要证明",
+  "status": "active",
+  "agent_role": "course-lead",
+  "session_id": "",
+  "notes": "模块顺序 = 教学顺序（已按 import 依赖与教学衔接调整；前置关系由 beta module_roadmap 生成）。范围：Mathlib.Order.Filter.* 核心 11 个模块 + Mathlib.Order.LiminfLimsup。前两个模块 beta-filter-defs、beta-filter-basic 讲义已产出（audit all_checks_ok）。",
+  "intake": {
+    "topic": "滤子理论",
+    "background": "集合论与量词（映射、幂集、并交补）；偏序与格（sup/inf，完备格略有遗忘）；Zorn 引理/选择公理（知道陈述）；一般拓扑（开集、邻域、连续）；分析中的极限与 liminf/limsup。测试范围：到第一个模块出讲义为止。",
+    "depth": "能独立写出主要证明",
+    "reference": "以 Mathlib 模块为目录（Mathlib.Order.Filter.* + Order.LiminfLimsup）"
+  },
+  "completed_modules": [],
+  "modules": [
+    {
+      "id": "filter-defs",
+      "order": 1,
+      "pack": "beta-filter-defs",
+      "module": "Mathlib.Order.Filter.Defs",
+      "title": "滤子的定义：Filter、principal、eventually、Tendsto",
+      "summary": "一个集合上的子集族：包含全集、对超集封闭、对有限交封闭。主滤子、eventually/Frequently 与 Tendsto 的原始定义。",
+      "status": "ready",
+      "prerequisites": []
+    },
+    {
+      "id": "filter-basic",
+      "order": 2,
+      "pack": "beta-filter-basic",
+      "module": "Mathlib.Order.Filter.Basic",
+      "title": "滤子的基本性质与 API",
+      "summary": "滤子相等（ext）、序关系、mem_of_superset、univ_mem' 等基本演算，后面各模块共享的 API。",
+      "status": "ready",
+      "prerequisites": [
+        "filter-defs"
+      ]
+    },
+    {
+      "id": "filter-map",
+      "order": 3,
+      "pack": "beta-filter-map",
+      "module": "Mathlib.Order.Filter.Map",
+      "title": "滤子的推前与拉回：map / comap",
+      "summary": "用映射把滤子推前与拉回，bimap 与基本伴随关系。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs"
+      ]
+    },
+    {
+      "id": "filter-bases-basic",
+      "order": 4,
+      "pack": "beta-filter-bases-basic",
+      "module": "Mathlib.Order.Filter.Bases.Basic",
+      "title": "滤子基与 HasBasis",
+      "summary": "以子集族作为滤子的基：HasBasis 及用基表述 Eventually / Tendsto。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs",
+        "filter-map"
+      ]
+    },
+    {
+      "id": "filter-tendsto",
+      "order": 5,
+      "pack": "beta-filter-tendsto",
+      "module": "Mathlib.Order.Filter.Tendsto",
+      "title": "Tendsto 的 API",
+      "summary": "收敛语言的基本演算：复合、与 eventually 的转换。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs",
+        "filter-map"
+      ]
+    },
+    {
+      "id": "filter-prod",
+      "order": 6,
+      "pack": "beta-filter-prod",
+      "module": "Mathlib.Order.Filter.Prod",
+      "title": "乘积滤子",
+      "summary": "两个滤子的乘积滤子及其成员判据。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs",
+        "filter-map",
+        "filter-tendsto"
+      ]
+    },
+    {
+      "id": "filter-pi",
+      "order": 7,
+      "pack": "beta-filter-pi",
+      "module": "Mathlib.Order.Filter.Pi",
+      "title": "Pi 型滤子",
+      "summary": "函数空间 ∏ i, α i 上的 Pi 滤子。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-bases-basic",
+        "filter-basic",
+        "filter-defs",
+        "filter-map",
+        "filter-tendsto"
+      ]
+    },
+    {
+      "id": "filter-attopbot-defs",
+      "order": 8,
+      "pack": "beta-filter-attopbot-defs",
+      "module": "Mathlib.Order.Filter.AtTopBot.Defs",
+      "title": "atTop / atBot 的定义",
+      "summary": "在偏序集上定义 atTop 与 atBot：把「趋于无穷」写成滤子。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs"
+      ]
+    },
+    {
+      "id": "filter-attopbot-basic",
+      "order": 9,
+      "pack": "beta-filter-attopbot-basic",
+      "module": "Mathlib.Order.Filter.AtTopBot.Basic",
+      "title": "atTop / atBot 的基本性质",
+      "summary": "atTop / atBot 成员的常见改写，以及它们在极限语言中的用法。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-attopbot-defs",
+        "filter-bases-basic",
+        "filter-basic",
+        "filter-defs",
+        "filter-map",
+        "filter-tendsto"
+      ]
+    },
+    {
+      "id": "filter-ultrafilter-defs",
+      "order": 10,
+      "pack": "beta-filter-ultrafilter-defs",
+      "module": "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "title": "超滤子的定义",
+      "summary": "极大真滤子：超滤子的定义与基本刻画。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-basic",
+        "filter-defs",
+        "filter-map"
+      ]
+    },
+    {
+      "id": "filter-ultrafilter-basic",
+      "order": 11,
+      "pack": "beta-filter-ultrafilter-basic",
+      "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+      "title": "超滤子的基本性质",
+      "summary": "超滤子与二值选择、有限交性质相关的性质。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-attopbot-basic",
+        "filter-attopbot-defs",
+        "filter-bases-basic",
+        "filter-basic",
+        "filter-defs",
+        "filter-map",
+        "filter-pi",
+        "filter-prod",
+        "filter-tendsto",
+        "filter-ultrafilter-defs"
+      ]
+    },
+    {
+      "id": "liminf-limsup",
+      "order": 12,
+      "pack": "beta-liminf-limsup",
+      "module": "Mathlib.Order.LiminfLimsup",
+      "title": "liminf 与 limsup",
+      "summary": "在完备格上定义 liminf / limsup，并给出用滤子基表述的形式。",
+      "status": "planned",
+      "prerequisites": [
+        "filter-attopbot-basic",
+        "filter-attopbot-defs",
+        "filter-bases-basic",
+        "filter-basic",
+        "filter-defs",
+        "filter-map",
+        "filter-pi",
+        "filter-prod",
+        "filter-tendsto"
+      ]
+    }
+  ]
+}

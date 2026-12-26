@@ -1,0 +1,114 @@
+{
+  "schema": "echo-lecture/v1",
+  "module": "Mathlib.MeasureTheory.Measure.Trim",
+  "items": [
+    {
+      "kind": "commentary",
+      "ref": "T1"
+    },
+    {
+      "kind": "base",
+      "ref": "U001"
+    },
+    {
+      "kind": "base",
+      "ref": "U002"
+    },
+    {
+      "kind": "base",
+      "ref": "U003"
+    },
+    {
+      "kind": "base",
+      "ref": "U004"
+    },
+    {
+      "kind": "base",
+      "ref": "U005"
+    },
+    {
+      "kind": "base",
+      "ref": "U006"
+    },
+    {
+      "kind": "base",
+      "ref": "U007"
+    },
+    {
+      "kind": "base",
+      "ref": "U008"
+    },
+    {
+      "kind": "base",
+      "ref": "U009"
+    },
+    {
+      "kind": "base",
+      "ref": "U010"
+    },
+    {
+      "kind": "base",
+      "ref": "U011"
+    },
+    {
+      "kind": "base",
+      "ref": "U012"
+    },
+    {
+      "kind": "base",
+      "ref": "U013"
+    },
+    {
+      "kind": "base",
+      "ref": "U014"
+    },
+    {
+      "kind": "base",
+      "ref": "U015"
+    },
+    {
+      "kind": "base",
+      "ref": "U016"
+    },
+    {
+      "kind": "base",
+      "ref": "U017"
+    },
+    {
+      "kind": "base",
+      "ref": "U018"
+    },
+    {
+      "kind": "base",
+      "ref": "U019"
+    },
+    {
+      "kind": "base",
+      "ref": "U020"
+    },
+    {
+      "kind": "base",
+      "ref": "U021"
+    },
+    {
+      "kind": "base",
+      "ref": "U022"
+    },
+    {
+      "kind": "base",
+      "ref": "U023"
+    },
+    {
+      "kind": "base",
+      "ref": "U024"
+    },
+    {
+      "kind": "base",
+      "ref": "U025"
+    },
+    {
+      "kind": "base",
+      "ref": "U026"
+    }
+  ]
+}

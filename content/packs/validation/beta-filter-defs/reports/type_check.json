@@ -1,0 +1,345 @@
+{
+  "pairs": [
+    {
+      "id": "U002",
+      "source": "Filter.filter_eq",
+      "local": "BetaFilterDefs.filter_eq"
+    },
+    {
+      "id": "U003",
+      "source": "Filter.instMembership",
+      "local": "BetaFilterDefs.instMembership"
+    },
+    {
+      "id": "U004",
+      "source": "Filter.ext",
+      "local": "BetaFilterDefs.ext"
+    },
+    {
+      "id": "U005",
+      "source": "Filter.mem_mk",
+      "local": "BetaFilterDefs.mem_mk"
+    },
+    {
+      "id": "U006",
+      "source": "Filter.mem_sets",
+      "local": "BetaFilterDefs.mem_sets"
+    },
+    {
+      "id": "U007",
+      "source": "Filter.univ_mem",
+      "local": "BetaFilterDefs.univ_mem"
+    },
+    {
+      "id": "U008",
+      "source": "Filter.mem_of_superset",
+      "local": "BetaFilterDefs.mem_of_superset"
+    },
+    {
+      "id": "U009",
+      "source": "Filter.univ_mem'",
+      "local": "BetaFilterDefs.univ_mem'"
+    },
+    {
+      "id": "U010",
+      "source": "Filter.inter_mem",
+      "local": "BetaFilterDefs.inter_mem"
+    },
+    {
+      "id": "U011",
+      "source": "Filter.mp_mem",
+      "local": "BetaFilterDefs.mp_mem"
+    },
+    {
+      "id": "U012",
+      "source": "Filter.copy",
+      "local": "BetaFilterDefs.copy"
+    },
+    {
+      "id": "U013",
+      "source": "Filter.mem_copy",
+      "local": "BetaFilterDefs.mem_copy"
+    },
+    {
+      "id": "U014",
+      "source": "Filter.comk",
+      "local": "BetaFilterDefs.comk"
+    },
+    {
+      "id": "U015",
+      "source": "Filter.mem_comk",
+      "local": "BetaFilterDefs.mem_comk"
+    },
+    {
+      "id": "U016",
+      "source": "Filter.principal",
+      "local": "BetaFilterDefs.principal"
+    },
+    {
+      "id": "U017",
+      "source": "Filter.mem_principal",
+      "local": "BetaFilterDefs.mem_principal"
+    },
+    {
+      "id": "U018",
+      "source": "Filter.instPure",
+      "local": "BetaFilterDefs.instPure"
+    },
+    {
+      "id": "U019",
+      "source": "Filter.mem_pure",
+      "local": "BetaFilterDefs.mem_pure"
+    },
+    {
+      "id": "U020",
+      "source": "Filter.ker",
+      "local": "BetaFilterDefs.ker"
+    },
+    {
+      "id": "U021",
+      "source": "Filter.join",
+      "local": "BetaFilterDefs.join"
+    },
+    {
+      "id": "U022",
+      "source": "Filter.mem_join",
+      "local": "BetaFilterDefs.mem_join"
+    },
+    {
+      "id": "U023",
+      "source": "Filter.instPartialOrder",
+      "local": "BetaFilterDefs.instPartialOrder"
+    },
+    {
+      "id": "U024",
+      "source": "Filter.le_def",
+      "local": "BetaFilterDefs.le_def"
+    },
+    {
+      "id": "U025",
+      "source": "Filter.instSupSet",
+      "local": "BetaFilterDefs.instSupSet"
+    },
+    {
+      "id": "U026",
+      "source": "Filter.mem_sSup",
+      "local": "BetaFilterDefs.mem_sSup"
+    },
+    {
+      "id": "U027",
+      "source": "Filter.sInf",
+      "local": "BetaFilterDefs.sInf"
+    },
+    {
+      "id": "U028",
+      "source": "Filter.instInfSet",
+      "local": "BetaFilterDefs.instInfSet"
+    },
+    {
+      "id": "U029",
+      "source": "Filter.sSup_lowerBounds",
+      "local": "BetaFilterDefs.sSup_lowerBounds"
+    },
+    {
+      "id": "U030",
+      "source": "Filter.instTop",
+      "local": "BetaFilterDefs.instTop"
+    },
+    {
+      "id": "U031",
+      "source": "Filter.mem_top_iff_forall",
+      "local": "BetaFilterDefs.mem_top_iff_forall"
+    },
+    {
+      "id": "U032",
+      "source": "Filter.mem_top",
+      "local": "BetaFilterDefs.mem_top"
+    },
+    {
+      "id": "U033",
+      "source": "Filter.instBot",
+      "local": "BetaFilterDefs.instBot"
+    },
+    {
+      "id": "U034",
+      "source": "Filter.mem_bot",
+      "local": "BetaFilterDefs.mem_bot"
+    },
+    {
+      "id": "U035",
+      "source": "Filter.instInf",
+      "local": "BetaFilterDefs.instInf"
+    },
+    {
+      "id": "U036",
+      "source": "Filter.instSup",
+      "local": "BetaFilterDefs.instSup"
+    },
+    {
+      "id": "U037",
+      "source": "Filter.instSDiff",
+      "local": "BetaFilterDefs.instSDiff"
+    },
+    {
+      "id": "U038",
+      "source": "Filter.instHNot",
+      "local": "BetaFilterDefs.instHNot"
+    },
+    {
+      "id": "U039",
+      "source": "Filter.mem_sdiff",
+      "local": "BetaFilterDefs.mem_sdiff"
+    },
+    {
+      "id": "U040",
+      "source": "Filter.hnot_def",
+      "local": "BetaFilterDefs.hnot_def"
+    },
+    {
+      "id": "U041",
+      "source": "Filter.NeBot",
+      "local": "BetaFilterDefs.NeBot"
+    },
+    {
+      "id": "U042",
+      "source": "Filter.neBot_iff",
+      "local": "BetaFilterDefs.neBot_iff"
+    },
+    {
+      "id": "U043",
+      "source": "Filter.Eventually",
+      "local": "BetaFilterDefs.Eventually"
+    },
+    {
+      "id": "U044",
+      "source": "Filter.Frequently",
+      "local": "BetaFilterDefs.Frequently"
+    },
+    {
+      "id": "U045",
+      "source": "Filter.EventuallyEq",
+      "local": "BetaFilterDefs.EventuallyEq"
+    },
+    {
+      "id": "U046",
+      "source": "Filter.EventuallyLE",
+      "local": "BetaFilterDefs.EventuallyLE"
+    },
+    {
+      "id": "U047",
+      "source": "Filter.EventuallyEqSet",
+      "local": "BetaFilterDefs.EventuallyEqSet"
+    },
+    {
+      "id": "U048",
+      "source": "Filter.EventuallySubset",
+      "local": "BetaFilterDefs.EventuallySubset"
+    },
+    {
+      "id": "U049",
+      "source": "Filter.map",
+      "local": "BetaFilterDefs.map"
+    },
+    {
+      "id": "U050",
+      "source": "Filter.Tendsto",
+      "local": "BetaFilterDefs.Tendsto"
+    },
+    {
+      "id": "U051",
+      "source": "Filter.comap",
+      "local": "BetaFilterDefs.comap"
+    },
+    {
+      "id": "U052",
+      "source": "Filter.coprod",
+      "local": "BetaFilterDefs.coprod"
+    },
+    {
+      "id": "U053",
+      "source": "Filter.instSProd",
+      "local": "BetaFilterDefs.instSProd"
+    },
+    {
+      "id": "U054",
+      "source": "Filter.prod_eq_inf",
+      "local": "BetaFilterDefs.prod_eq_inf"
+    },
+    {
+      "id": "U055",
+      "source": "Filter.pi",
+      "local": "BetaFilterDefs.pi"
+    },
+    {
+      "id": "U056",
+      "source": "Filter.bind",
+      "local": "BetaFilterDefs.bind"
+    },
+    {
+      "id": "U057",
+      "source": "Filter.seq",
+      "local": "BetaFilterDefs.seq"
+    },
+    {
+      "id": "U058",
+      "source": "Filter.curry",
+      "local": "BetaFilterDefs.curry"
+    },
+    {
+      "id": "U059",
+      "source": "Filter.instBind",
+      "local": "BetaFilterDefs.instBind"
+    },
+    {
+      "id": "U060",
+      "source": "Filter.instFunctor",
+      "local": "BetaFilterDefs.instFunctor"
+    },
+    {
+      "id": "U061",
+      "source": "Filter.lift",
+      "local": "BetaFilterDefs.lift"
+    },
+    {
+      "id": "U062",
+      "source": "Filter.lift'",
+      "local": "BetaFilterDefs.lift'"
+    },
+    {
+      "id": "U063",
+      "source": "Filter.IsBounded",
+      "local": "BetaFilterDefs.IsBounded"
+    },
+    {
+      "id": "U064",
+      "source": "Filter.IsBoundedUnder",
+      "local": "BetaFilterDefs.IsBoundedUnder"
+    },
+    {
+      "id": "U065",
+      "source": "Filter.IsCobounded",
+      "local": "BetaFilterDefs.IsCobounded"
+    },
+    {
+      "id": "U066",
+      "source": "Filter.IsCoboundedUnder",
+      "local": "BetaFilterDefs.IsCoboundedUnder"
+    }
+  ],
+  "skipped": [
+    "U001"
+  ],
+  "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-defs\\reports\\lake_check\\Check.lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-filter-defs\\reports\\lake_check",
+  "runs": [
+    {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-defs\\reports\\lake_check\\Check.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Check.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-defs\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [409/410] Replayed All\nwarning: All.lean: imports `Mathlib.Order.Filter.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [410/410] Replayed Check\nwarning: Check.lean: imports `Mathlib.Order.Filter.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Check.lean:7:0: TYPE_OK: Filter.filter_eq vs BetaFilterDefs.filter_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.instMembership vs BetaFilterDefs.instMembership\ninfo: Check.lean:7:0: TYPE_OK: Filter.ext vs BetaFilterDefs.ext\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_mk vs BetaFilterDefs.mem_mk\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_sets vs BetaFilterDefs.mem_sets\ninfo: Check.lean:7:0: TYPE_OK: Filter.univ_mem vs BetaFilterDefs.univ_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_of_superset vs BetaFilterDefs.mem_of_superset\ninfo: Check.lean:7:0: TYPE_OK: Filter.univ_mem' vs BetaFilterDefs.univ_mem'\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_mem vs BetaFilterDefs.inter_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.mp_mem vs BetaFilterDefs.mp_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.copy vs BetaFilterDefs.copy\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_copy vs BetaFilterDefs.mem_copy\ninfo: Check.lean:7:0: TYPE_OK: Filter.comk vs BetaFilterDefs.comk\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_comk vs BetaFilterDefs.mem_comk\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal vs BetaFilterDefs.principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_principal vs BetaFilterDefs.mem_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.instPure vs BetaFilterDefs.instPure\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_pure vs BetaFilterDefs.mem_pure\ninfo: Check.lean:7:0: TYPE_OK: Filter.ker vs BetaFilterDefs.ker\ninfo: Check.lean:7:0: TYPE_OK: Filter.join vs BetaFilterDefs.join\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_join vs BetaFilterDefs.mem_join\ninfo: Check.lean:7:0: TYPE_OK: Filter.instPartialOrder vs BetaFilterDefs.instPartialOrder\ninfo: Check.lean:7:0: TYPE_OK: Filter.le_def vs BetaFilterDefs.le_def\ninfo: Check.lean:7:0: TYPE_OK: Filter.instSupSet vs BetaFilterDefs.instSupSet\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_sSup vs BetaFilterDefs.mem_sSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.sInf vs BetaFilterDefs.sInf\ninfo: Check.lean:7:0: TYPE_OK: Filter.instInfSet vs BetaFilterDefs.instInfSet\ninfo: Check.lean:7:0: TYPE_OK: Filter.sSup_lowerBounds vs BetaFilterDefs.sSup_lowerBounds\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTop vs BetaFilterDefs.instTop\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_top_iff_forall vs BetaFilterDefs.mem_top_iff_forall\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_top vs BetaFilterDefs.mem_top\ninfo: Check.lean:7:0: TYPE_OK: Filter.instBot vs BetaFilterDefs.instBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_bot vs BetaFilterDefs.mem_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.instInf vs BetaFilterDefs.instInf\ninfo: Check.lean:7:0: TYPE_OK: Filter.instSup vs BetaFilterDefs.instSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.instSDiff vs BetaFilterDefs.instSDiff\ninfo: Check.lean:7:0: TYPE_OK: Filter.instHNot vs BetaFilterDefs.instHNot\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_sdiff vs BetaFilterDefs.mem_sdiff\ninfo: Check.lean:7:0: TYPE_OK: Filter.hnot_def vs BetaFilterDefs.hnot_def\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot vs BetaFilterDefs.NeBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.neBot_iff vs BetaFilterDefs.neBot_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually vs BetaFilterDefs.Eventually\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently vs BetaFilterDefs.Frequently\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq vs BetaFilterDefs.EventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE vs BetaFilterDefs.EventuallyLE\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet vs BetaFilterDefs.EventuallyEqSet\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset vs BetaFilterDefs.EventuallySubset\ninfo: Check.lean:7:0: TYPE_OK: Filter.map vs BetaFilterDefs.map\ninfo: Check.lean:7:0: TYPE_OK: Filter.Tendsto vs BetaFilterDefs.Tendsto\ninfo: Check.lean:7:0: TYPE_OK: Filter.comap vs BetaFilterDefs.comap\ninfo: Check.lean:7:0: TYPE_OK: Filter.coprod vs BetaFilterDefs.coprod\ninfo: Check.lean:7:0: TYPE_OK: Filter.instSProd vs BetaFilterDefs.instSProd\ninfo: Check.lean:7:0: TYPE_OK: Filter.prod_eq_inf vs BetaFilterDefs.prod_eq_inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.pi vs BetaFilterDefs.pi\ninfo: Check.lean:7:0: TYPE_OK: Filter.bind vs BetaFilterDefs.bind\ninfo: Check.lean:7:0: TYPE_OK: Filter.seq vs BetaFilterDefs.seq\ninfo: Check.lean:7:0: TYPE_OK: Filter.curry vs BetaFilterDefs.curry\ninfo: Check.lean:7:0: TYPE_OK: Filter.instBind vs BetaFilterDefs.instBind\ninfo: Check.lean:7:0: TYPE_OK: Filter.instFunctor vs BetaFilterDefs.instFunctor\ninfo: Check.lean:7:0: TYPE_OK: Filter.lift vs BetaFilterDefs.lift\ninfo: Check.lean:7:0: TYPE_OK: Filter.lift' vs BetaFilterDefs.lift'\ninfo: Check.lean:7:0: TYPE_OK: Filter.IsBounded vs BetaFilterDefs.IsBounded\ninfo: Check.lean:7:0: TYPE_OK: Filter.IsBoundedUnder vs BetaFilterDefs.IsBoundedUnder\ninfo: Check.lean:7:0: TYPE_OK: Filter.IsCobounded vs BetaFilterDefs.IsCobounded\ninfo: Check.lean:7:0: TYPE_OK: Filter.IsCoboundedUnder vs BetaFilterDefs.IsCoboundedUnder\ninfo: Check.lean:7:0: TYPE_CHECK_OK: 65 pairs, skipped=1\nBuild completed successfully (410 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n"
+    }
+  ],
+  "all_exit_zero": true
+}

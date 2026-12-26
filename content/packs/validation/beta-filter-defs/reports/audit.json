@@ -1,0 +1,16 @@
+{
+  "module": "Mathlib.Order.Filter.Defs",
+  "coverage_ok": true,
+  "unit_count": 66,
+  "compile_all_exit_zero": true,
+  "compile_forbidden_hits": {},
+  "type_check_all_exit_zero": true,
+  "type_pairs": 65,
+  "type_skipped": [
+    "U001"
+  ],
+  "reader_issues": [],
+  "missing_artifacts": [],
+  "reader_scan_mode": "warning",
+  "all_checks_ok": true
+}

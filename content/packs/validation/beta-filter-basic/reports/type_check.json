@@ -1,0 +1,1768 @@
+{
+  "pairs": [
+    {
+      "id": "U001",
+      "source": "Filter.inhabitedMem",
+      "local": "BetaFilterBasic.Filter.inhabitedMem"
+    },
+    {
+      "id": "U002",
+      "source": "Filter.filter_eq_iff",
+      "local": "BetaFilterBasic.Filter.filter_eq_iff"
+    },
+    {
+      "id": "U003",
+      "source": "Filter.sets_subset_sets",
+      "local": "BetaFilterBasic.Filter.sets_subset_sets"
+    },
+    {
+      "id": "U004",
+      "source": "Filter.sets_ssubset_sets",
+      "local": "BetaFilterBasic.Filter.sets_ssubset_sets"
+    },
+    {
+      "id": "U005",
+      "source": "Filter.coext",
+      "local": "BetaFilterBasic.Filter.coext"
+    },
+    {
+      "id": "U006",
+      "source": "Filter.instTransSetMem",
+      "local": "BetaFilterBasic.Filter.instTransSetMem"
+    },
+    {
+      "id": "U007",
+      "source": "Filter.instTransSetMem_1",
+      "local": "BetaFilterBasic.Filter.instTransSetMem_1"
+    },
+    {
+      "id": "U008",
+      "source": "Filter.inter_mem_iff",
+      "local": "BetaFilterBasic.Filter.inter_mem_iff"
+    },
+    {
+      "id": "U009",
+      "source": "Filter.sdiff_mem",
+      "local": "BetaFilterBasic.Filter.sdiff_mem"
+    },
+    {
+      "id": "U010",
+      "source": "Filter.diff_mem",
+      "local": "BetaFilterBasic.Filter.diff_mem"
+    },
+    {
+      "id": "U011",
+      "source": "Filter.congr_sets",
+      "local": "BetaFilterBasic.Filter.congr_sets"
+    },
+    {
+      "id": "U012",
+      "source": "Filter.sets_injective",
+      "local": "BetaFilterBasic.Filter.sets_injective"
+    },
+    {
+      "id": "U013",
+      "source": "Filter.copy_eq",
+      "local": "BetaFilterBasic.Filter.copy_eq"
+    },
+    {
+      "id": "U014",
+      "source": "Filter.biInter_mem'",
+      "local": "BetaFilterBasic.Filter.biInter_mem'"
+    },
+    {
+      "id": "U015",
+      "source": "Filter.iInter_mem'",
+      "local": "BetaFilterBasic.Filter.iInter_mem'"
+    },
+    {
+      "id": "U016",
+      "source": "Filter.exists_mem_subset_iff",
+      "local": "BetaFilterBasic.Filter.exists_mem_subset_iff"
+    },
+    {
+      "id": "U017",
+      "source": "Filter.monotone_mem",
+      "local": "BetaFilterBasic.Filter.monotone_mem"
+    },
+    {
+      "id": "U018",
+      "source": "Filter.exists_mem_and_iff",
+      "local": "BetaFilterBasic.Filter.exists_mem_and_iff"
+    },
+    {
+      "id": "U019",
+      "source": "Filter.mem_principal_self",
+      "local": "BetaFilterBasic.Filter.mem_principal_self"
+    },
+    {
+      "id": "U020",
+      "source": "Filter.eventually_mem_principal",
+      "local": "BetaFilterBasic.Filter.eventually_mem_principal"
+    },
+    {
+      "id": "U021",
+      "source": "Filter.not_le",
+      "local": "BetaFilterBasic.Filter.not_le"
+    },
+    {
+      "id": "U022",
+      "source": "Filter.GenerateSets",
+      "local": "BetaFilterBasic.Filter.GenerateSets"
+    },
+    {
+      "id": "U023",
+      "source": "Filter.generate",
+      "local": "BetaFilterBasic.Filter.generate"
+    },
+    {
+      "id": "U024",
+      "source": "Filter.mem_generate_of_mem",
+      "local": "BetaFilterBasic.Filter.mem_generate_of_mem"
+    },
+    {
+      "id": "U025",
+      "source": "Filter.le_generate_iff",
+      "local": "BetaFilterBasic.Filter.le_generate_iff"
+    },
+    {
+      "id": "U026",
+      "source": "Filter.generate_singleton",
+      "local": "BetaFilterBasic.Filter.generate_singleton"
+    },
+    {
+      "id": "U027",
+      "source": "Filter.mkOfClosure",
+      "local": "BetaFilterBasic.Filter.mkOfClosure"
+    },
+    {
+      "id": "U028",
+      "source": "Filter.mkOfClosure_sets",
+      "local": "BetaFilterBasic.Filter.mkOfClosure_sets"
+    },
+    {
+      "id": "U029",
+      "source": "Filter.giGenerate",
+      "local": "BetaFilterBasic.Filter.giGenerate"
+    },
+    {
+      "id": "U030",
+      "source": "Filter.mem_inf_iff",
+      "local": "BetaFilterBasic.Filter.mem_inf_iff"
+    },
+    {
+      "id": "U031",
+      "source": "Filter.mem_inf_of_left",
+      "local": "BetaFilterBasic.Filter.mem_inf_of_left"
+    },
+    {
+      "id": "U032",
+      "source": "Filter.mem_inf_of_right",
+      "local": "BetaFilterBasic.Filter.mem_inf_of_right"
+    },
+    {
+      "id": "U033",
+      "source": "Filter.inter_mem_inf",
+      "local": "BetaFilterBasic.Filter.inter_mem_inf"
+    },
+    {
+      "id": "U034",
+      "source": "Filter.mem_inf_of_inter",
+      "local": "BetaFilterBasic.Filter.mem_inf_of_inter"
+    },
+    {
+      "id": "U035",
+      "source": "Filter.mem_inf_iff_superset",
+      "local": "BetaFilterBasic.Filter.mem_inf_iff_superset"
+    },
+    {
+      "id": "U036",
+      "source": "Filter.mem_sdiff_iff_union",
+      "local": "BetaFilterBasic.Filter.mem_sdiff_iff_union"
+    },
+    {
+      "id": "U037",
+      "source": "Filter.isLUB_sSup",
+      "local": "BetaFilterBasic.Filter.isLUB_sSup"
+    },
+    {
+      "id": "U038",
+      "source": "Filter.isGLB_sInf",
+      "local": "BetaFilterBasic.Filter.isGLB_sInf"
+    },
+    {
+      "id": "U039",
+      "source": "Filter.instCompleteLatticeFilter",
+      "local": "BetaFilterBasic.Filter.instCompleteLatticeFilter"
+    },
+    {
+      "id": "U040",
+      "source": "Filter.instInhabited",
+      "local": "BetaFilterBasic.Filter.instInhabited"
+    },
+    {
+      "id": "U041",
+      "source": "Filter.NeBot.ne",
+      "local": "BetaFilterBasic.Filter.NeBot.ne"
+    },
+    {
+      "id": "U042",
+      "source": "Filter.not_neBot",
+      "local": "BetaFilterBasic.Filter.not_neBot"
+    },
+    {
+      "id": "U043",
+      "source": "Filter.NeBot.mono",
+      "local": "BetaFilterBasic.Filter.NeBot.mono"
+    },
+    {
+      "id": "U044",
+      "source": "Filter.neBot_of_le",
+      "local": "BetaFilterBasic.Filter.neBot_of_le"
+    },
+    {
+      "id": "U045",
+      "source": "Filter.sup_neBot",
+      "local": "BetaFilterBasic.Filter.sup_neBot"
+    },
+    {
+      "id": "U046",
+      "source": "Filter.neBot_sup_of_left",
+      "local": "BetaFilterBasic.Filter.neBot_sup_of_left"
+    },
+    {
+      "id": "U047",
+      "source": "Filter.neBot_sup_of_right",
+      "local": "BetaFilterBasic.Filter.neBot_sup_of_right"
+    },
+    {
+      "id": "U048",
+      "source": "Filter.not_disjoint_self_iff",
+      "local": "BetaFilterBasic.Filter.not_disjoint_self_iff"
+    },
+    {
+      "id": "U049",
+      "source": "Filter.bot_sets_eq",
+      "local": "BetaFilterBasic.Filter.bot_sets_eq"
+    },
+    {
+      "id": "U050",
+      "source": "Filter.eq_or_neBot",
+      "local": "BetaFilterBasic.Filter.eq_or_neBot"
+    },
+    {
+      "id": "U051",
+      "source": "Filter.sup_sets_eq",
+      "local": "BetaFilterBasic.Filter.sup_sets_eq"
+    },
+    {
+      "id": "U052",
+      "source": "Filter.sSup_sets_eq",
+      "local": "BetaFilterBasic.Filter.sSup_sets_eq"
+    },
+    {
+      "id": "U053",
+      "source": "Filter.iSup_sets_eq",
+      "local": "BetaFilterBasic.Filter.iSup_sets_eq"
+    },
+    {
+      "id": "U054",
+      "source": "Filter.generate_empty",
+      "local": "BetaFilterBasic.Filter.generate_empty"
+    },
+    {
+      "id": "U055",
+      "source": "Filter.generate_univ",
+      "local": "BetaFilterBasic.Filter.generate_univ"
+    },
+    {
+      "id": "U056",
+      "source": "Filter.generate_union",
+      "local": "BetaFilterBasic.Filter.generate_union"
+    },
+    {
+      "id": "U057",
+      "source": "Filter.generate_iUnion",
+      "local": "BetaFilterBasic.Filter.generate_iUnion"
+    },
+    {
+      "id": "U058",
+      "source": "Filter.mem_sup",
+      "local": "BetaFilterBasic.Filter.mem_sup"
+    },
+    {
+      "id": "U059",
+      "source": "Filter.union_mem_sup",
+      "local": "BetaFilterBasic.Filter.union_mem_sup"
+    },
+    {
+      "id": "U060",
+      "source": "Filter.mem_iSup",
+      "local": "BetaFilterBasic.Filter.mem_iSup"
+    },
+    {
+      "id": "U061",
+      "source": "Filter.iSup_neBot",
+      "local": "BetaFilterBasic.Filter.iSup_neBot"
+    },
+    {
+      "id": "U062",
+      "source": "Filter.iInf_eq_generate",
+      "local": "BetaFilterBasic.Filter.iInf_eq_generate"
+    },
+    {
+      "id": "U063",
+      "source": "Filter.mem_iInf_of_mem",
+      "local": "BetaFilterBasic.Filter.mem_iInf_of_mem"
+    },
+    {
+      "id": "U064",
+      "source": "Filter.iInf_sets_induct",
+      "local": "BetaFilterBasic.Filter.iInf_sets_induct"
+    },
+    {
+      "id": "U065",
+      "source": "Filter.le_principal_iff",
+      "local": "BetaFilterBasic.Filter.le_principal_iff"
+    },
+    {
+      "id": "U066",
+      "source": "Filter.Iic_principal",
+      "local": "BetaFilterBasic.Filter.Iic_principal"
+    },
+    {
+      "id": "U067",
+      "source": "Filter.principal_mono",
+      "local": "BetaFilterBasic.Filter.principal_mono"
+    },
+    {
+      "id": "U068",
+      "source": "Filter.monotone_principal",
+      "local": "BetaFilterBasic.Filter.monotone_principal"
+    },
+    {
+      "id": "U069",
+      "source": "Filter.principal_eq_iff_eq",
+      "local": "BetaFilterBasic.Filter.principal_eq_iff_eq"
+    },
+    {
+      "id": "U070",
+      "source": "Filter.principal_injective",
+      "local": "BetaFilterBasic.Filter.principal_injective"
+    },
+    {
+      "id": "U071",
+      "source": "Filter.join_principal_eq_sSup",
+      "local": "BetaFilterBasic.Filter.join_principal_eq_sSup"
+    },
+    {
+      "id": "U072",
+      "source": "Filter.principal_univ",
+      "local": "BetaFilterBasic.Filter.principal_univ"
+    },
+    {
+      "id": "U073",
+      "source": "Filter.principal_empty",
+      "local": "BetaFilterBasic.Filter.principal_empty"
+    },
+    {
+      "id": "U074",
+      "source": "Filter.generate_eq_biInf",
+      "local": "BetaFilterBasic.Filter.generate_eq_biInf"
+    },
+    {
+      "id": "U075",
+      "source": "Filter.empty_mem_iff_bot",
+      "local": "BetaFilterBasic.Filter.empty_mem_iff_bot"
+    },
+    {
+      "id": "U076",
+      "source": "Filter.nonempty_of_mem",
+      "local": "BetaFilterBasic.Filter.nonempty_of_mem"
+    },
+    {
+      "id": "U077",
+      "source": "Filter.NeBot.nonempty_of_mem",
+      "local": "BetaFilterBasic.Filter.NeBot.nonempty_of_mem"
+    },
+    {
+      "id": "U078",
+      "source": "Filter.empty_notMem",
+      "local": "BetaFilterBasic.Filter.empty_notMem"
+    },
+    {
+      "id": "U079",
+      "source": "Filter.nonempty_of_neBot",
+      "local": "BetaFilterBasic.Filter.nonempty_of_neBot"
+    },
+    {
+      "id": "U080",
+      "source": "Filter.compl_notMem",
+      "local": "BetaFilterBasic.Filter.compl_notMem"
+    },
+    {
+      "id": "U081",
+      "source": "Filter.filter_eq_bot_of_isEmpty",
+      "local": "BetaFilterBasic.Filter.filter_eq_bot_of_isEmpty"
+    },
+    {
+      "id": "U082",
+      "source": "Filter.disjoint_iff",
+      "local": "BetaFilterBasic.Filter.disjoint_iff"
+    },
+    {
+      "id": "U083",
+      "source": "Filter.disjoint_of_disjoint_of_mem",
+      "local": "BetaFilterBasic.Filter.disjoint_of_disjoint_of_mem"
+    },
+    {
+      "id": "U084",
+      "source": "Filter.NeBot.not_disjoint",
+      "local": "BetaFilterBasic.Filter.NeBot.not_disjoint"
+    },
+    {
+      "id": "U085",
+      "source": "Filter.inf_eq_bot_iff",
+      "local": "BetaFilterBasic.Filter.inf_eq_bot_iff"
+    },
+    {
+      "id": "U086",
+      "source": "Filter.unique",
+      "local": "BetaFilterBasic.Filter.unique"
+    },
+    {
+      "id": "U087",
+      "source": "Filter.NeBot.nonempty",
+      "local": "BetaFilterBasic.Filter.NeBot.nonempty"
+    },
+    {
+      "id": "U088",
+      "source": "Filter.eq_top_of_neBot",
+      "local": "BetaFilterBasic.Filter.eq_top_of_neBot"
+    },
+    {
+      "id": "U089",
+      "source": "Filter.forall_mem_nonempty_iff_neBot",
+      "local": "BetaFilterBasic.Filter.forall_mem_nonempty_iff_neBot"
+    },
+    {
+      "id": "U090",
+      "source": "Filter.instNeBotTop",
+      "local": "BetaFilterBasic.Filter.instNeBotTop"
+    },
+    {
+      "id": "U091",
+      "source": "Filter.instNontrivialFilter",
+      "local": "BetaFilterBasic.Filter.instNontrivialFilter"
+    },
+    {
+      "id": "U092",
+      "source": "Filter.nontrivial_iff_nonempty",
+      "local": "BetaFilterBasic.Filter.nontrivial_iff_nonempty"
+    },
+    {
+      "id": "U093",
+      "source": "Filter.eq_sInf_of_mem_iff_exists_mem",
+      "local": "BetaFilterBasic.Filter.eq_sInf_of_mem_iff_exists_mem"
+    },
+    {
+      "id": "U094",
+      "source": "Filter.eq_iInf_of_mem_iff_exists_mem",
+      "local": "BetaFilterBasic.Filter.eq_iInf_of_mem_iff_exists_mem"
+    },
+    {
+      "id": "U095",
+      "source": "Filter.eq_biInf_of_mem_iff_exists_mem",
+      "local": "BetaFilterBasic.Filter.eq_biInf_of_mem_iff_exists_mem"
+    },
+    {
+      "id": "U096",
+      "source": "Filter.iInf_sets_eq",
+      "local": "BetaFilterBasic.Filter.iInf_sets_eq"
+    },
+    {
+      "id": "U097",
+      "source": "Filter.mem_iInf_of_directed",
+      "local": "BetaFilterBasic.Filter.mem_iInf_of_directed"
+    },
+    {
+      "id": "U098",
+      "source": "Filter.mem_biInf_of_directed",
+      "local": "BetaFilterBasic.Filter.mem_biInf_of_directed"
+    },
+    {
+      "id": "U099",
+      "source": "Filter.biInf_sets_eq",
+      "local": "BetaFilterBasic.Filter.biInf_sets_eq"
+    },
+    {
+      "id": "U100",
+      "source": "Filter.sup_join",
+      "local": "BetaFilterBasic.Filter.sup_join"
+    },
+    {
+      "id": "U101",
+      "source": "Filter.iSup_join",
+      "local": "BetaFilterBasic.Filter.iSup_join"
+    },
+    {
+      "id": "U102",
+      "source": "Filter.instCoframe",
+      "local": "BetaFilterBasic.Filter.instCoframe"
+    },
+    {
+      "id": "U103",
+      "source": "Filter.iInf_neBot_of_directed'",
+      "local": "BetaFilterBasic.Filter.iInf_neBot_of_directed'"
+    },
+    {
+      "id": "U104",
+      "source": "Filter.iInf_neBot_of_directed",
+      "local": "BetaFilterBasic.Filter.iInf_neBot_of_directed"
+    },
+    {
+      "id": "U105",
+      "source": "Filter.sInf_neBot_of_directed'",
+      "local": "BetaFilterBasic.Filter.sInf_neBot_of_directed'"
+    },
+    {
+      "id": "U106",
+      "source": "Filter.sInf_neBot_of_directed",
+      "local": "BetaFilterBasic.Filter.sInf_neBot_of_directed"
+    },
+    {
+      "id": "U107",
+      "source": "Filter.iInf_neBot_iff_of_directed'",
+      "local": "BetaFilterBasic.Filter.iInf_neBot_iff_of_directed'"
+    },
+    {
+      "id": "U108",
+      "source": "Filter.iInf_neBot_iff_of_directed",
+      "local": "BetaFilterBasic.Filter.iInf_neBot_iff_of_directed"
+    },
+    {
+      "id": "U109",
+      "source": "Filter.inf_principal",
+      "local": "BetaFilterBasic.Filter.inf_principal"
+    },
+    {
+      "id": "U110",
+      "source": "Filter.sup_principal",
+      "local": "BetaFilterBasic.Filter.sup_principal"
+    },
+    {
+      "id": "U111",
+      "source": "Filter.iSup_principal",
+      "local": "BetaFilterBasic.Filter.iSup_principal"
+    },
+    {
+      "id": "U112",
+      "source": "Filter.principal_sdiff_principal",
+      "local": "BetaFilterBasic.Filter.principal_sdiff_principal"
+    },
+    {
+      "id": "U113",
+      "source": "Filter.hnot_principal",
+      "local": "BetaFilterBasic.Filter.hnot_principal"
+    },
+    {
+      "id": "U114",
+      "source": "Filter.principal_eq_bot_iff",
+      "local": "BetaFilterBasic.Filter.principal_eq_bot_iff"
+    },
+    {
+      "id": "U115",
+      "source": "Filter.principal_neBot_iff",
+      "local": "BetaFilterBasic.Filter.principal_neBot_iff"
+    },
+    {
+      "id": "U116",
+      "source": "Set.Nonempty.principal_neBot",
+      "local": "BetaFilterBasic.Set.Nonempty.principal_neBot"
+    },
+    {
+      "id": "U117",
+      "source": "Filter.isCompl_principal",
+      "local": "BetaFilterBasic.Filter.isCompl_principal"
+    },
+    {
+      "id": "U118",
+      "source": "Filter.mem_inf_principal'",
+      "local": "BetaFilterBasic.Filter.mem_inf_principal'"
+    },
+    {
+      "id": "U119",
+      "source": "Filter.mem_inf_principal",
+      "local": "BetaFilterBasic.Filter.mem_inf_principal"
+    },
+    {
+      "id": "U120",
+      "source": "Filter.iSup_inf_principal",
+      "local": "BetaFilterBasic.Filter.iSup_inf_principal"
+    },
+    {
+      "id": "U121",
+      "source": "Filter.inf_principal_eq_bot",
+      "local": "BetaFilterBasic.Filter.inf_principal_eq_bot"
+    },
+    {
+      "id": "U122",
+      "source": "Filter.mem_of_eq_bot",
+      "local": "BetaFilterBasic.Filter.mem_of_eq_bot"
+    },
+    {
+      "id": "U123",
+      "source": "Filter.sdiff_mem_inf_principal_compl",
+      "local": "BetaFilterBasic.Filter.sdiff_mem_inf_principal_compl"
+    },
+    {
+      "id": "U124",
+      "source": "Filter.diff_mem_inf_principal_compl",
+      "local": "BetaFilterBasic.Filter.diff_mem_inf_principal_compl"
+    },
+    {
+      "id": "U125",
+      "source": "Filter.principal_le_iff",
+      "local": "BetaFilterBasic.Filter.principal_le_iff"
+    },
+    {
+      "id": "U126",
+      "source": "Filter.join_mono",
+      "local": "BetaFilterBasic.Filter.join_mono"
+    },
+    {
+      "id": "U127",
+      "source": "Filter.eventually_iff",
+      "local": "BetaFilterBasic.Filter.eventually_iff"
+    },
+    {
+      "id": "U128",
+      "source": "Filter.eventually_mem_set",
+      "local": "BetaFilterBasic.Filter.eventually_mem_set"
+    },
+    {
+      "id": "U129",
+      "source": "Filter.ext'",
+      "local": "BetaFilterBasic.Filter.ext'"
+    },
+    {
+      "id": "U130",
+      "source": "Filter.Eventually.filter_mono",
+      "local": "BetaFilterBasic.Filter.Eventually.filter_mono"
+    },
+    {
+      "id": "U131",
+      "source": "Filter.eventually_of_mem",
+      "local": "BetaFilterBasic.Filter.eventually_of_mem"
+    },
+    {
+      "id": "U132",
+      "source": "Filter.Eventually.and",
+      "local": "BetaFilterBasic.Filter.Eventually.and"
+    },
+    {
+      "id": "U133",
+      "source": "Filter.eventually_true",
+      "local": "BetaFilterBasic.Filter.eventually_true"
+    },
+    {
+      "id": "U134",
+      "source": "Filter.Eventually.of_forall",
+      "local": "BetaFilterBasic.Filter.Eventually.of_forall"
+    },
+    {
+      "id": "U135",
+      "source": "Filter.eventually_false_iff_eq_bot",
+      "local": "BetaFilterBasic.Filter.eventually_false_iff_eq_bot"
+    },
+    {
+      "id": "U136",
+      "source": "Filter.eventually_const",
+      "local": "BetaFilterBasic.Filter.eventually_const"
+    },
+    {
+      "id": "U137",
+      "source": "Filter.const_eventuallyEq'",
+      "local": "BetaFilterBasic.Filter.const_eventuallyEq'"
+    },
+    {
+      "id": "U138",
+      "source": "Filter.const_eventuallyEq",
+      "local": "BetaFilterBasic.Filter.const_eventuallyEq"
+    },
+    {
+      "id": "U139",
+      "source": "Filter.eventually_iff_exists_mem",
+      "local": "BetaFilterBasic.Filter.eventually_iff_exists_mem"
+    },
+    {
+      "id": "U140",
+      "source": "Filter.Eventually.exists_mem",
+      "local": "BetaFilterBasic.Filter.Eventually.exists_mem"
+    },
+    {
+      "id": "U141",
+      "source": "Filter.Eventually.mp",
+      "local": "BetaFilterBasic.Filter.Eventually.mp"
+    },
+    {
+      "id": "U142",
+      "source": "Filter.Eventually.mono",
+      "local": "BetaFilterBasic.Filter.Eventually.mono"
+    },
+    {
+      "id": "U143",
+      "source": "Filter.forall_eventually_of_eventually_forall",
+      "local": "BetaFilterBasic.Filter.forall_eventually_of_eventually_forall"
+    },
+    {
+      "id": "U144",
+      "source": "Filter.eventually_and",
+      "local": "BetaFilterBasic.Filter.eventually_and"
+    },
+    {
+      "id": "U145",
+      "source": "Filter.Eventually.congr",
+      "local": "BetaFilterBasic.Filter.Eventually.congr"
+    },
+    {
+      "id": "U146",
+      "source": "Filter.eventually_congr",
+      "local": "BetaFilterBasic.Filter.eventually_congr"
+    },
+    {
+      "id": "U147",
+      "source": "Filter.eventually_or_distrib_left",
+      "local": "BetaFilterBasic.Filter.eventually_or_distrib_left"
+    },
+    {
+      "id": "U148",
+      "source": "Filter.eventually_or_distrib_right",
+      "local": "BetaFilterBasic.Filter.eventually_or_distrib_right"
+    },
+    {
+      "id": "U149",
+      "source": "Filter.eventually_imp_distrib_left",
+      "local": "BetaFilterBasic.Filter.eventually_imp_distrib_left"
+    },
+    {
+      "id": "U150",
+      "source": "Filter.eventually_bot",
+      "local": "BetaFilterBasic.Filter.eventually_bot"
+    },
+    {
+      "id": "U151",
+      "source": "Filter.eventually_top",
+      "local": "BetaFilterBasic.Filter.eventually_top"
+    },
+    {
+      "id": "U152",
+      "source": "Filter.eventually_sup",
+      "local": "BetaFilterBasic.Filter.eventually_sup"
+    },
+    {
+      "id": "U153",
+      "source": "Filter.eventually_sSup",
+      "local": "BetaFilterBasic.Filter.eventually_sSup"
+    },
+    {
+      "id": "U154",
+      "source": "Filter.eventually_iSup",
+      "local": "BetaFilterBasic.Filter.eventually_iSup"
+    },
+    {
+      "id": "U155",
+      "source": "Filter.eventually_principal",
+      "local": "BetaFilterBasic.Filter.eventually_principal"
+    },
+    {
+      "id": "U156",
+      "source": "Filter.Eventually.forall_mem",
+      "local": "BetaFilterBasic.Filter.Eventually.forall_mem"
+    },
+    {
+      "id": "U157",
+      "source": "Filter.eventually_inf",
+      "local": "BetaFilterBasic.Filter.eventually_inf"
+    },
+    {
+      "id": "U158",
+      "source": "Filter.eventually_inf_principal",
+      "local": "BetaFilterBasic.Filter.eventually_inf_principal"
+    },
+    {
+      "id": "U159",
+      "source": "Filter.eventually_iff_all_subsets",
+      "local": "BetaFilterBasic.Filter.eventually_iff_all_subsets"
+    },
+    {
+      "id": "U160",
+      "source": "Filter.Eventually.frequently",
+      "local": "BetaFilterBasic.Filter.Eventually.frequently"
+    },
+    {
+      "id": "U161",
+      "source": "Filter.Frequently.of_forall",
+      "local": "BetaFilterBasic.Filter.Frequently.of_forall"
+    },
+    {
+      "id": "U162",
+      "source": "Filter.Frequently.mp",
+      "local": "BetaFilterBasic.Filter.Frequently.mp"
+    },
+    {
+      "id": "U163",
+      "source": "Filter.frequently_congr",
+      "local": "BetaFilterBasic.Filter.frequently_congr"
+    },
+    {
+      "id": "U164",
+      "source": "Filter.Frequently.filter_mono",
+      "local": "BetaFilterBasic.Filter.Frequently.filter_mono"
+    },
+    {
+      "id": "U165",
+      "source": "Filter.Frequently.mono",
+      "local": "BetaFilterBasic.Filter.Frequently.mono"
+    },
+    {
+      "id": "U166",
+      "source": "Filter.Frequently.and_eventually",
+      "local": "BetaFilterBasic.Filter.Frequently.and_eventually"
+    },
+    {
+      "id": "U167",
+      "source": "Filter.Eventually.and_frequently",
+      "local": "BetaFilterBasic.Filter.Eventually.and_frequently"
+    },
+    {
+      "id": "U168",
+      "source": "Filter.Frequently.exists",
+      "local": "BetaFilterBasic.Filter.Frequently.exists"
+    },
+    {
+      "id": "U169",
+      "source": "Filter.Eventually.exists",
+      "local": "BetaFilterBasic.Filter.Eventually.exists"
+    },
+    {
+      "id": "U170",
+      "source": "Filter.frequently_iff_neBot",
+      "local": "BetaFilterBasic.Filter.frequently_iff_neBot"
+    },
+    {
+      "id": "U171",
+      "source": "Filter.frequently_mem_iff_neBot",
+      "local": "BetaFilterBasic.Filter.frequently_mem_iff_neBot"
+    },
+    {
+      "id": "U172",
+      "source": "Filter.frequently_iff_forall_eventually_exists_and",
+      "local": "BetaFilterBasic.Filter.frequently_iff_forall_eventually_exists_and"
+    },
+    {
+      "id": "U173",
+      "source": "Filter.frequently_iff",
+      "local": "BetaFilterBasic.Filter.frequently_iff"
+    },
+    {
+      "id": "U174",
+      "source": "Filter.not_eventually",
+      "local": "BetaFilterBasic.Filter.not_eventually"
+    },
+    {
+      "id": "U175",
+      "source": "Filter.not_frequently",
+      "local": "BetaFilterBasic.Filter.not_frequently"
+    },
+    {
+      "id": "U176",
+      "source": "Filter.frequently_true_iff_neBot",
+      "local": "BetaFilterBasic.Filter.frequently_true_iff_neBot"
+    },
+    {
+      "id": "U177",
+      "source": "Filter.frequently_false",
+      "local": "BetaFilterBasic.Filter.frequently_false"
+    },
+    {
+      "id": "U178",
+      "source": "Filter.frequently_const",
+      "local": "BetaFilterBasic.Filter.frequently_const"
+    },
+    {
+      "id": "U179",
+      "source": "Filter.frequently_or_distrib",
+      "local": "BetaFilterBasic.Filter.frequently_or_distrib"
+    },
+    {
+      "id": "U180",
+      "source": "Filter.frequently_or_distrib_left",
+      "local": "BetaFilterBasic.Filter.frequently_or_distrib_left"
+    },
+    {
+      "id": "U181",
+      "source": "Filter.frequently_or_distrib_right",
+      "local": "BetaFilterBasic.Filter.frequently_or_distrib_right"
+    },
+    {
+      "id": "U182",
+      "source": "Filter.frequently_imp_distrib",
+      "local": "BetaFilterBasic.Filter.frequently_imp_distrib"
+    },
+    {
+      "id": "U183",
+      "source": "Filter.frequently_imp_distrib_left",
+      "local": "BetaFilterBasic.Filter.frequently_imp_distrib_left"
+    },
+    {
+      "id": "U184",
+      "source": "Filter.frequently_imp_distrib_right",
+      "local": "BetaFilterBasic.Filter.frequently_imp_distrib_right"
+    },
+    {
+      "id": "U185",
+      "source": "Filter.eventually_imp_distrib_right",
+      "local": "BetaFilterBasic.Filter.eventually_imp_distrib_right"
+    },
+    {
+      "id": "U186",
+      "source": "Filter.frequently_and_distrib_left",
+      "local": "BetaFilterBasic.Filter.frequently_and_distrib_left"
+    },
+    {
+      "id": "U187",
+      "source": "Filter.frequently_and_distrib_right",
+      "local": "BetaFilterBasic.Filter.frequently_and_distrib_right"
+    },
+    {
+      "id": "U188",
+      "source": "Filter.frequently_bot",
+      "local": "BetaFilterBasic.Filter.frequently_bot"
+    },
+    {
+      "id": "U189",
+      "source": "Filter.frequently_top",
+      "local": "BetaFilterBasic.Filter.frequently_top"
+    },
+    {
+      "id": "U190",
+      "source": "Filter.frequently_principal",
+      "local": "BetaFilterBasic.Filter.frequently_principal"
+    },
+    {
+      "id": "U191",
+      "source": "Filter.frequently_inf_principal",
+      "local": "BetaFilterBasic.Filter.frequently_inf_principal"
+    },
+    {
+      "id": "U192",
+      "source": "Filter.Frequently.inf_principal",
+      "local": "BetaFilterBasic.Filter.Frequently.inf_principal"
+    },
+    {
+      "id": "U193",
+      "source": "Filter.Frequently.of_inf_principal",
+      "local": "BetaFilterBasic.Filter.Frequently.of_inf_principal"
+    },
+    {
+      "id": "U194",
+      "source": "Filter.frequently_sup",
+      "local": "BetaFilterBasic.Filter.frequently_sup"
+    },
+    {
+      "id": "U195",
+      "source": "Filter.frequently_sSup",
+      "local": "BetaFilterBasic.Filter.frequently_sSup"
+    },
+    {
+      "id": "U196",
+      "source": "Filter.frequently_iSup",
+      "local": "BetaFilterBasic.Filter.frequently_iSup"
+    },
+    {
+      "id": "U197",
+      "source": "Filter.Eventually.choice",
+      "local": "BetaFilterBasic.Filter.Eventually.choice"
+    },
+    {
+      "id": "U198",
+      "source": "Filter.skolem",
+      "local": "BetaFilterBasic.Filter.skolem"
+    },
+    {
+      "id": "U199",
+      "source": "Filter.EventuallyEq.eventually",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.eventually"
+    },
+    {
+      "id": "U200",
+      "source": "Filter.eventuallyEq_top",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_top"
+    },
+    {
+      "id": "U201",
+      "source": "Filter.EventuallyEq.rw",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.rw"
+    },
+    {
+      "id": "U202",
+      "source": "Filter.eventuallyEqSet_iff",
+      "local": "BetaFilterBasic.Filter.eventuallyEqSet_iff"
+    },
+    {
+      "id": "U203",
+      "source": "Filter.eventuallyEq_set",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_set"
+    },
+    {
+      "id": "U204",
+      "source": "Filter.Eventually.set_eq",
+      "local": "BetaFilterBasic.Filter.Eventually.set_eq"
+    },
+    {
+      "id": "U205",
+      "source": "Filter.EventuallyEqSet.mem_iff",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.mem_iff"
+    },
+    {
+      "id": "U206",
+      "source": "Filter.eventuallyEqSet_empty",
+      "local": "BetaFilterBasic.Filter.eventuallyEqSet_empty"
+    },
+    {
+      "id": "U207",
+      "source": "Filter.eventuallyEq_empty",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_empty"
+    },
+    {
+      "id": "U208",
+      "source": "Filter.eventuallyEqSet_univ",
+      "local": "BetaFilterBasic.Filter.eventuallyEqSet_univ"
+    },
+    {
+      "id": "U209",
+      "source": "Filter.eventuallyEq_univ",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_univ"
+    },
+    {
+      "id": "U210",
+      "source": "Filter.EventuallyEq.exists_mem",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.exists_mem"
+    },
+    {
+      "id": "U211",
+      "source": "Filter.eventuallyEq_of_mem",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_of_mem"
+    },
+    {
+      "id": "U212",
+      "source": "Filter.eventuallyEq_iff_exists_mem",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_iff_exists_mem"
+    },
+    {
+      "id": "U213",
+      "source": "Filter.EventuallyEq.filter_mono",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.filter_mono"
+    },
+    {
+      "id": "U214",
+      "source": "Filter.EventuallyEq.refl",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.refl"
+    },
+    {
+      "id": "U215",
+      "source": "Filter.EventuallyEq.rfl",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.rfl"
+    },
+    {
+      "id": "U216",
+      "source": "Filter.EventuallyEq.of_eq",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.of_eq"
+    },
+    {
+      "id": "U217",
+      "source": "Eq.eventuallyEq",
+      "local": "BetaFilterBasic.Eq.eventuallyEq"
+    },
+    {
+      "id": "U218",
+      "source": "Filter.EventuallyEq.symm",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.symm"
+    },
+    {
+      "id": "U219",
+      "source": "Filter.eventuallyEq_comm",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_comm"
+    },
+    {
+      "id": "U220",
+      "source": "Filter.EventuallyEq.trans",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.trans"
+    },
+    {
+      "id": "U221",
+      "source": "Filter.EventuallyEq.congr_left",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.congr_left"
+    },
+    {
+      "id": "U222",
+      "source": "Filter.EventuallyEq.congr_right",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.congr_right"
+    },
+    {
+      "id": "U223",
+      "source": "Filter.instTransForallEventuallyEq",
+      "local": "BetaFilterBasic.Filter.instTransForallEventuallyEq"
+    },
+    {
+      "id": "U224",
+      "source": "Filter.EventuallyEq.prodMk",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.prodMk"
+    },
+    {
+      "id": "U225",
+      "source": "Filter.EventuallyEq.fun_comp",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_comp"
+    },
+    {
+      "id": "U226",
+      "source": "Filter.EventuallyEq.comp₂",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.comp₂"
+    },
+    {
+      "id": "U227",
+      "source": "Filter.EventuallyEq.add",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.add"
+    },
+    {
+      "id": "U228",
+      "source": "Filter.EventuallyEq.fun_add",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_add"
+    },
+    {
+      "id": "U229",
+      "source": "Filter.EventuallyEq.fun_mul",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_mul"
+    },
+    {
+      "id": "U230",
+      "source": "Filter.EventuallyEq.mul",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.mul"
+    },
+    {
+      "id": "U231",
+      "source": "Filter.EventuallyEq.add_left",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.add_left"
+    },
+    {
+      "id": "U232",
+      "source": "Filter.EventuallyEq.mul_left",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.mul_left"
+    },
+    {
+      "id": "U233",
+      "source": "Filter.EventuallyEq.add_right",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.add_right"
+    },
+    {
+      "id": "U234",
+      "source": "Filter.EventuallyEq.mul_right",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.mul_right"
+    },
+    {
+      "id": "U235",
+      "source": "Filter.EventuallyEq.const_smul",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.const_smul"
+    },
+    {
+      "id": "U236",
+      "source": "Filter.EventuallyEq.const_vadd",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.const_vadd"
+    },
+    {
+      "id": "U237",
+      "source": "Filter.EventuallyEq.fun_const_smul",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_const_smul"
+    },
+    {
+      "id": "U238",
+      "source": "Filter.EventuallyEq.fun_const_vadd",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_const_vadd"
+    },
+    {
+      "id": "U239",
+      "source": "Filter.EventuallyEq.fun_pow_const",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_pow_const"
+    },
+    {
+      "id": "U240",
+      "source": "Filter.EventuallyEq.pow_const",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.pow_const"
+    },
+    {
+      "id": "U241",
+      "source": "Filter.EventuallyEq.fun_inv",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_inv"
+    },
+    {
+      "id": "U242",
+      "source": "Filter.EventuallyEq.fun_neg",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_neg"
+    },
+    {
+      "id": "U243",
+      "source": "Filter.EventuallyEq.inv",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.inv"
+    },
+    {
+      "id": "U244",
+      "source": "Filter.EventuallyEq.neg",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.neg"
+    },
+    {
+      "id": "U245",
+      "source": "Filter.EventuallyEq.div",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.div"
+    },
+    {
+      "id": "U246",
+      "source": "Filter.EventuallyEq.fun_div",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_div"
+    },
+    {
+      "id": "U247",
+      "source": "Filter.EventuallyEq.fun_sub",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_sub"
+    },
+    {
+      "id": "U248",
+      "source": "Filter.EventuallyEq.sub",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.sub"
+    },
+    {
+      "id": "U249",
+      "source": "Filter.EventuallyEq.smul",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.smul"
+    },
+    {
+      "id": "U250",
+      "source": "Filter.EventuallyEq.vadd",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.vadd"
+    },
+    {
+      "id": "U251",
+      "source": "Filter.EventuallyEq.fun_star",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.fun_star"
+    },
+    {
+      "id": "U252",
+      "source": "Filter.EventuallyEq.star",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.star"
+    },
+    {
+      "id": "U253",
+      "source": "Filter.EventuallyEq.sup",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.sup"
+    },
+    {
+      "id": "U254",
+      "source": "Filter.EventuallyEq.inf",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.inf"
+    },
+    {
+      "id": "U255",
+      "source": "Filter.EventuallyEq.preimage",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.preimage"
+    },
+    {
+      "id": "U256",
+      "source": "Filter.EventuallyEqSet.filter_mono",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.filter_mono"
+    },
+    {
+      "id": "U257",
+      "source": "Filter.EventuallyEqSet.refl",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.refl"
+    },
+    {
+      "id": "U258",
+      "source": "Filter.EventuallyEqSet.rfl",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.rfl"
+    },
+    {
+      "id": "U259",
+      "source": "Filter.EventuallyEqSet.of_eq",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.of_eq"
+    },
+    {
+      "id": "U260",
+      "source": "Filter.EventuallyEqSet.symm",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.symm"
+    },
+    {
+      "id": "U261",
+      "source": "Filter.EventuallyEqSet.trans",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.trans"
+    },
+    {
+      "id": "U262",
+      "source": "Filter.EventuallyEqSet.instIsTransSet",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.instIsTransSet"
+    },
+    {
+      "id": "U263",
+      "source": "Filter.EventuallyEqSet.congr_left",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.congr_left"
+    },
+    {
+      "id": "U264",
+      "source": "Filter.EventuallyEqSet.congr_right",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.congr_right"
+    },
+    {
+      "id": "U265",
+      "source": "Filter.EventuallyEqSet.subset",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.subset"
+    },
+    {
+      "id": "U266",
+      "source": "Filter.EventuallyEqSet.superset",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.superset"
+    },
+    {
+      "id": "U267",
+      "source": "Filter.EventuallyEqSet.inter",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.inter"
+    },
+    {
+      "id": "U268",
+      "source": "Filter.EventuallyEqSet.union",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.union"
+    },
+    {
+      "id": "U269",
+      "source": "Filter.EventuallyEqSet.compl",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.compl"
+    },
+    {
+      "id": "U270",
+      "source": "Filter.EventuallyEqSet.diff",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.diff"
+    },
+    {
+      "id": "U271",
+      "source": "Filter.EventuallyEqSet.symmDiff",
+      "local": "BetaFilterBasic.Filter.EventuallyEqSet.symmDiff"
+    },
+    {
+      "id": "U272",
+      "source": "Filter.EventuallyEq.mem_iff",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.mem_iff"
+    },
+    {
+      "id": "U273",
+      "source": "Filter.EventuallyEq.inter",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.inter"
+    },
+    {
+      "id": "U274",
+      "source": "Filter.EventuallyEq.union",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.union"
+    },
+    {
+      "id": "U275",
+      "source": "Filter.EventuallyEq.compl",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.compl"
+    },
+    {
+      "id": "U276",
+      "source": "Filter.EventuallyEq.diff",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.diff"
+    },
+    {
+      "id": "U277",
+      "source": "Filter.EventuallyEq.symmDiff",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.symmDiff"
+    },
+    {
+      "id": "U278",
+      "source": "Filter.eventuallyEqSet_comm",
+      "local": "BetaFilterBasic.Filter.eventuallyEqSet_comm"
+    },
+    {
+      "id": "U279",
+      "source": "Filter.inter_eventuallyEqSet_left",
+      "local": "BetaFilterBasic.Filter.inter_eventuallyEqSet_left"
+    },
+    {
+      "id": "U280",
+      "source": "Filter.inter_eventuallyEq_left",
+      "local": "BetaFilterBasic.Filter.inter_eventuallyEq_left"
+    },
+    {
+      "id": "U281",
+      "source": "Filter.inter_eventuallyEqSet_right",
+      "local": "BetaFilterBasic.Filter.inter_eventuallyEqSet_right"
+    },
+    {
+      "id": "U282",
+      "source": "Filter.inter_eventuallyEq_right",
+      "local": "BetaFilterBasic.Filter.inter_eventuallyEq_right"
+    },
+    {
+      "id": "U283",
+      "source": "Filter.eventuallyEq_principal",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_principal"
+    },
+    {
+      "id": "U284",
+      "source": "Filter.eventuallyEq_inf_principal_iff",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_inf_principal_iff"
+    },
+    {
+      "id": "U285",
+      "source": "Filter.EventuallyEq.sub_eq",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.sub_eq"
+    },
+    {
+      "id": "U286",
+      "source": "Filter.eventuallyEq_iff_sub",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_iff_sub"
+    },
+    {
+      "id": "U287",
+      "source": "Filter.eventuallyEq_iff_all_subsets",
+      "local": "BetaFilterBasic.Filter.eventuallyEq_iff_all_subsets"
+    },
+    {
+      "id": "U288",
+      "source": "Filter.EventuallyLE.congr",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.congr"
+    },
+    {
+      "id": "U289",
+      "source": "Filter.eventuallyLE_congr",
+      "local": "BetaFilterBasic.Filter.eventuallyLE_congr"
+    },
+    {
+      "id": "U290",
+      "source": "Filter.eventuallyLE_iff_all_subsets",
+      "local": "BetaFilterBasic.Filter.eventuallyLE_iff_all_subsets"
+    },
+    {
+      "id": "U291",
+      "source": "Filter.EventuallyEq.ge",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.ge"
+    },
+    {
+      "id": "U292",
+      "source": "Filter.EventuallyEq.le",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.le"
+    },
+    {
+      "id": "U293",
+      "source": "Filter.EventuallyLE.refl",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.refl"
+    },
+    {
+      "id": "U294",
+      "source": "Filter.EventuallyLE.rfl",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.rfl"
+    },
+    {
+      "id": "U295",
+      "source": "Filter.EventuallyLE.trans",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.trans"
+    },
+    {
+      "id": "U296",
+      "source": "Filter.instTransForallEventuallyLE",
+      "local": "BetaFilterBasic.Filter.instTransForallEventuallyLE"
+    },
+    {
+      "id": "U297",
+      "source": "Filter.EventuallyEq.trans_le",
+      "local": "BetaFilterBasic.Filter.EventuallyEq.trans_le"
+    },
+    {
+      "id": "U298",
+      "source": "Filter.instTransForallEventuallyEqEventuallyLE",
+      "local": "BetaFilterBasic.Filter.instTransForallEventuallyEqEventuallyLE"
+    },
+    {
+      "id": "U299",
+      "source": "Filter.EventuallyLE.trans_eq",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.trans_eq"
+    },
+    {
+      "id": "U300",
+      "source": "Filter.instTransForallEventuallyLEEventuallyEq",
+      "local": "BetaFilterBasic.Filter.instTransForallEventuallyLEEventuallyEq"
+    },
+    {
+      "id": "U301",
+      "source": "Filter.EventuallyLE.antisymm",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.antisymm"
+    },
+    {
+      "id": "U302",
+      "source": "Filter.eventuallyLE_antisymm_iff",
+      "local": "BetaFilterBasic.Filter.eventuallyLE_antisymm_iff"
+    },
+    {
+      "id": "U303",
+      "source": "Filter.EventuallyLE.ge_iff_eq",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.ge_iff_eq"
+    },
+    {
+      "id": "U304",
+      "source": "Filter.EventuallyLE.ge_iff_eq'",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.ge_iff_eq'"
+    },
+    {
+      "id": "U305",
+      "source": "Filter.Eventually.ne_of_gt",
+      "local": "BetaFilterBasic.Filter.Eventually.ne_of_gt"
+    },
+    {
+      "id": "U306",
+      "source": "Filter.Eventually.ne_of_lt",
+      "local": "BetaFilterBasic.Filter.Eventually.ne_of_lt"
+    },
+    {
+      "id": "U307",
+      "source": "Filter.Eventually.ne_bot_of_gt",
+      "local": "BetaFilterBasic.Filter.Eventually.ne_bot_of_gt"
+    },
+    {
+      "id": "U308",
+      "source": "Filter.Eventually.ne_top_of_lt",
+      "local": "BetaFilterBasic.Filter.Eventually.ne_top_of_lt"
+    },
+    {
+      "id": "U309",
+      "source": "Filter.Eventually.bot_lt_of_ne",
+      "local": "BetaFilterBasic.Filter.Eventually.bot_lt_of_ne"
+    },
+    {
+      "id": "U310",
+      "source": "Filter.Eventually.lt_top_of_ne",
+      "local": "BetaFilterBasic.Filter.Eventually.lt_top_of_ne"
+    },
+    {
+      "id": "U311",
+      "source": "Filter.Eventually.bot_lt_iff_ne_bot",
+      "local": "BetaFilterBasic.Filter.Eventually.bot_lt_iff_ne_bot"
+    },
+    {
+      "id": "U312",
+      "source": "Filter.Eventually.lt_top_iff_ne_top",
+      "local": "BetaFilterBasic.Filter.Eventually.lt_top_iff_ne_top"
+    },
+    {
+      "id": "U313",
+      "source": "Filter.EventuallySubset.eventually",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.eventually"
+    },
+    {
+      "id": "U314",
+      "source": "Filter.EventuallySubset.filter_mono",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.filter_mono"
+    },
+    {
+      "id": "U315",
+      "source": "Filter.EventuallySubset.refl",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.refl"
+    },
+    {
+      "id": "U316",
+      "source": "Filter.EventuallySubset.rfl",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.rfl"
+    },
+    {
+      "id": "U317",
+      "source": "Filter.EventuallySubset.trans",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.trans"
+    },
+    {
+      "id": "U318",
+      "source": "Filter.EventuallySubset.instTransSet",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.instTransSet"
+    },
+    {
+      "id": "U319",
+      "source": "Filter.EventuallySubset.antisymm",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.antisymm"
+    },
+    {
+      "id": "U320",
+      "source": "Filter.EventuallySubset.inter",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.inter"
+    },
+    {
+      "id": "U321",
+      "source": "Filter.EventuallySubset.union",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.union"
+    },
+    {
+      "id": "U322",
+      "source": "Filter.EventuallySubset.compl",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.compl"
+    },
+    {
+      "id": "U323",
+      "source": "Filter.EventuallySubset.diff",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.diff"
+    },
+    {
+      "id": "U324",
+      "source": "Filter.EventuallyLE.inter",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.inter"
+    },
+    {
+      "id": "U325",
+      "source": "Filter.EventuallyLE.union",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.union"
+    },
+    {
+      "id": "U326",
+      "source": "Filter.EventuallyLE.compl",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.compl"
+    },
+    {
+      "id": "U327",
+      "source": "Filter.EventuallyLE.diff",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.diff"
+    },
+    {
+      "id": "U328",
+      "source": "Filter.eventuallySubset_iff_mem_inf_principal",
+      "local": "BetaFilterBasic.Filter.eventuallySubset_iff_mem_inf_principal"
+    },
+    {
+      "id": "U329",
+      "source": "Filter.set_eventuallyLE_iff_mem_inf_principal",
+      "local": "BetaFilterBasic.Filter.set_eventuallyLE_iff_mem_inf_principal"
+    },
+    {
+      "id": "U330",
+      "source": "Filter.eventuallySubset_iff_inf_principal_le",
+      "local": "BetaFilterBasic.Filter.eventuallySubset_iff_inf_principal_le"
+    },
+    {
+      "id": "U331",
+      "source": "Filter.set_eventuallyLE_iff_inf_principal_le",
+      "local": "BetaFilterBasic.Filter.set_eventuallyLE_iff_inf_principal_le"
+    },
+    {
+      "id": "U332",
+      "source": "Filter.eventuallySubset_antisymm_iff",
+      "local": "BetaFilterBasic.Filter.eventuallySubset_antisymm_iff"
+    },
+    {
+      "id": "U333",
+      "source": "Filter.eventuallyEqSet_iff_inf_principal",
+      "local": "BetaFilterBasic.Filter.eventuallyEqSet_iff_inf_principal"
+    },
+    {
+      "id": "U334",
+      "source": "Filter.set_eventuallyEq_iff_inf_principal",
+      "local": "BetaFilterBasic.Filter.set_eventuallyEq_iff_inf_principal"
+    },
+    {
+      "id": "U335",
+      "source": "Filter.EventuallyLE.inf",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.inf"
+    },
+    {
+      "id": "U336",
+      "source": "Filter.EventuallyLE.sup",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.sup"
+    },
+    {
+      "id": "U337",
+      "source": "Filter.EventuallyLE.le_inf",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.le_inf"
+    },
+    {
+      "id": "U338",
+      "source": "Filter.EventuallyLE.sup_le",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.sup_le"
+    },
+    {
+      "id": "U339",
+      "source": "Filter.EventuallyLE.inf_le_of_left_le",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.inf_le_of_left_le"
+    },
+    {
+      "id": "U340",
+      "source": "Filter.EventuallyLE.le_sup_of_le_left",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.le_sup_of_le_left"
+    },
+    {
+      "id": "U341",
+      "source": "Filter.EventuallyLE.inf_le_of_right_le",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.inf_le_of_right_le"
+    },
+    {
+      "id": "U342",
+      "source": "Filter.EventuallyLE.le_sup_of_le_right",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.le_sup_of_le_right"
+    },
+    {
+      "id": "U343",
+      "source": "Filter.join_le",
+      "local": "BetaFilterBasic.Filter.join_le"
+    },
+    {
+      "id": "U344",
+      "source": "Set.EqOn.eventuallyEq",
+      "local": "BetaFilterBasic.Set.EqOn.eventuallyEq"
+    },
+    {
+      "id": "U345",
+      "source": "Set.EqOn.eventuallyEq_of_mem",
+      "local": "BetaFilterBasic.Set.EqOn.eventuallyEq_of_mem"
+    },
+    {
+      "id": "U346",
+      "source": "LE.le.eventuallySubset",
+      "local": "BetaFilterBasic.LE.le.eventuallySubset"
+    },
+    {
+      "id": "U347",
+      "source": "LE.le.eventuallyLE",
+      "local": "BetaFilterBasic.LE.le.eventuallyLE"
+    },
+    {
+      "id": "U348",
+      "source": "Filter.EventuallySubset.of_subset",
+      "local": "BetaFilterBasic.Filter.EventuallySubset.of_subset"
+    },
+    {
+      "id": "U349",
+      "source": "Filter.EventuallyLE.of_le",
+      "local": "BetaFilterBasic.Filter.EventuallyLE.of_le"
+    },
+    {
+      "id": "U350",
+      "source": "Filter.compl_mem_comk",
+      "local": "BetaFilterBasic.Filter.compl_mem_comk"
+    }
+  ],
+  "skipped": [],
+  "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check\\Check.lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+  "runs": [
+    {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check\\Check.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Check.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [483/490] Replayed Part1\nwarning: Part1.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [484/490] Replayed Part2\nwarning: Part2.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [485/490] Replayed Part3\nwarning: Part3.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Part3.lean:124:51: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:136:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:142:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:148:8: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:10: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Part3.lean:154:28: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [486/490] Replayed Part4\nwarning: Part4.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [487/490] Replayed Part5\nwarning: Part5.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [488/490] Replayed Part6\nwarning: Part6.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [490/490] Replayed Check\nwarning: Check.lean: imports `Mathlib.Order.Filter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Check.lean:7:0: TYPE_OK: Filter.inhabitedMem vs BetaFilterBasic.Filter.inhabitedMem\ninfo: Check.lean:7:0: TYPE_OK: Filter.filter_eq_iff vs BetaFilterBasic.Filter.filter_eq_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.sets_subset_sets vs BetaFilterBasic.Filter.sets_subset_sets\ninfo: Check.lean:7:0: TYPE_OK: Filter.sets_ssubset_sets vs BetaFilterBasic.Filter.sets_ssubset_sets\ninfo: Check.lean:7:0: TYPE_OK: Filter.coext vs BetaFilterBasic.Filter.coext\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransSetMem vs BetaFilterBasic.Filter.instTransSetMem\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransSetMem_1 vs BetaFilterBasic.Filter.instTransSetMem_1\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_mem_iff vs BetaFilterBasic.Filter.inter_mem_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.sdiff_mem vs BetaFilterBasic.Filter.sdiff_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.diff_mem vs BetaFilterBasic.Filter.diff_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.congr_sets vs BetaFilterBasic.Filter.congr_sets\ninfo: Check.lean:7:0: TYPE_OK: Filter.sets_injective vs BetaFilterBasic.Filter.sets_injective\ninfo: Check.lean:7:0: TYPE_OK: Filter.copy_eq vs BetaFilterBasic.Filter.copy_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.biInter_mem' vs BetaFilterBasic.Filter.biInter_mem'\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInter_mem' vs BetaFilterBasic.Filter.iInter_mem'\ninfo: Check.lean:7:0: TYPE_OK: Filter.exists_mem_subset_iff vs BetaFilterBasic.Filter.exists_mem_subset_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.monotone_mem vs BetaFilterBasic.Filter.monotone_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.exists_mem_and_iff vs BetaFilterBasic.Filter.exists_mem_and_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_principal_self vs BetaFilterBasic.Filter.mem_principal_self\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_mem_principal vs BetaFilterBasic.Filter.eventually_mem_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.not_le vs BetaFilterBasic.Filter.not_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.GenerateSets vs BetaFilterBasic.Filter.GenerateSets\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate vs BetaFilterBasic.Filter.generate\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_generate_of_mem vs BetaFilterBasic.Filter.mem_generate_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.le_generate_iff vs BetaFilterBasic.Filter.le_generate_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_singleton vs BetaFilterBasic.Filter.generate_singleton\ninfo: Check.lean:7:0: TYPE_OK: Filter.mkOfClosure vs BetaFilterBasic.Filter.mkOfClosure\ninfo: Check.lean:7:0: TYPE_OK: Filter.mkOfClosure_sets vs BetaFilterBasic.Filter.mkOfClosure_sets\ninfo: Check.lean:7:0: TYPE_OK: Filter.giGenerate vs BetaFilterBasic.Filter.giGenerate\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_iff vs BetaFilterBasic.Filter.mem_inf_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_of_left vs BetaFilterBasic.Filter.mem_inf_of_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_of_right vs BetaFilterBasic.Filter.mem_inf_of_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_mem_inf vs BetaFilterBasic.Filter.inter_mem_inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_of_inter vs BetaFilterBasic.Filter.mem_inf_of_inter\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_iff_superset vs BetaFilterBasic.Filter.mem_inf_iff_superset\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_sdiff_iff_union vs BetaFilterBasic.Filter.mem_sdiff_iff_union\ninfo: Check.lean:7:0: TYPE_OK: Filter.isLUB_sSup vs BetaFilterBasic.Filter.isLUB_sSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.isGLB_sInf vs BetaFilterBasic.Filter.isGLB_sInf\ninfo: Check.lean:7:0: TYPE_OK: Filter.instCompleteLatticeFilter vs BetaFilterBasic.Filter.instCompleteLatticeFilter\ninfo: Check.lean:7:0: TYPE_OK: Filter.instInhabited vs BetaFilterBasic.Filter.instInhabited\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot.ne vs BetaFilterBasic.Filter.NeBot.ne\ninfo: Check.lean:7:0: TYPE_OK: Filter.not_neBot vs BetaFilterBasic.Filter.not_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot.mono vs BetaFilterBasic.Filter.NeBot.mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.neBot_of_le vs BetaFilterBasic.Filter.neBot_of_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.sup_neBot vs BetaFilterBasic.Filter.sup_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.neBot_sup_of_left vs BetaFilterBasic.Filter.neBot_sup_of_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.neBot_sup_of_right vs BetaFilterBasic.Filter.neBot_sup_of_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.not_disjoint_self_iff vs BetaFilterBasic.Filter.not_disjoint_self_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.bot_sets_eq vs BetaFilterBasic.Filter.bot_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.eq_or_neBot vs BetaFilterBasic.Filter.eq_or_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.sup_sets_eq vs BetaFilterBasic.Filter.sup_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.sSup_sets_eq vs BetaFilterBasic.Filter.sSup_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.iSup_sets_eq vs BetaFilterBasic.Filter.iSup_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_empty vs BetaFilterBasic.Filter.generate_empty\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_univ vs BetaFilterBasic.Filter.generate_univ\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_union vs BetaFilterBasic.Filter.generate_union\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_iUnion vs BetaFilterBasic.Filter.generate_iUnion\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_sup vs BetaFilterBasic.Filter.mem_sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.union_mem_sup vs BetaFilterBasic.Filter.union_mem_sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_iSup vs BetaFilterBasic.Filter.mem_iSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.iSup_neBot vs BetaFilterBasic.Filter.iSup_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_eq_generate vs BetaFilterBasic.Filter.iInf_eq_generate\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_iInf_of_mem vs BetaFilterBasic.Filter.mem_iInf_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_sets_induct vs BetaFilterBasic.Filter.iInf_sets_induct\ninfo: Check.lean:7:0: TYPE_OK: Filter.le_principal_iff vs BetaFilterBasic.Filter.le_principal_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.Iic_principal vs BetaFilterBasic.Filter.Iic_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_mono vs BetaFilterBasic.Filter.principal_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.monotone_principal vs BetaFilterBasic.Filter.monotone_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_eq_iff_eq vs BetaFilterBasic.Filter.principal_eq_iff_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_injective vs BetaFilterBasic.Filter.principal_injective\ninfo: Check.lean:7:0: TYPE_OK: Filter.join_principal_eq_sSup vs BetaFilterBasic.Filter.join_principal_eq_sSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_univ vs BetaFilterBasic.Filter.principal_univ\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_empty vs BetaFilterBasic.Filter.principal_empty\ninfo: Check.lean:7:0: TYPE_OK: Filter.generate_eq_biInf vs BetaFilterBasic.Filter.generate_eq_biInf\ninfo: Check.lean:7:0: TYPE_OK: Filter.empty_mem_iff_bot vs BetaFilterBasic.Filter.empty_mem_iff_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.nonempty_of_mem vs BetaFilterBasic.Filter.nonempty_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot.nonempty_of_mem vs BetaFilterBasic.Filter.NeBot.nonempty_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.empty_notMem vs BetaFilterBasic.Filter.empty_notMem\ninfo: Check.lean:7:0: TYPE_OK: Filter.nonempty_of_neBot vs BetaFilterBasic.Filter.nonempty_of_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.compl_notMem vs BetaFilterBasic.Filter.compl_notMem\ninfo: Check.lean:7:0: TYPE_OK: Filter.filter_eq_bot_of_isEmpty vs BetaFilterBasic.Filter.filter_eq_bot_of_isEmpty\ninfo: Check.lean:7:0: TYPE_OK: Filter.disjoint_iff vs BetaFilterBasic.Filter.disjoint_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.disjoint_of_disjoint_of_mem vs BetaFilterBasic.Filter.disjoint_of_disjoint_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot.not_disjoint vs BetaFilterBasic.Filter.NeBot.not_disjoint\ninfo: Check.lean:7:0: TYPE_OK: Filter.inf_eq_bot_iff vs BetaFilterBasic.Filter.inf_eq_bot_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.unique vs BetaFilterBasic.Filter.unique\ninfo: Check.lean:7:0: TYPE_OK: Filter.NeBot.nonempty vs BetaFilterBasic.Filter.NeBot.nonempty\ninfo: Check.lean:7:0: TYPE_OK: Filter.eq_top_of_neBot vs BetaFilterBasic.Filter.eq_top_of_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.forall_mem_nonempty_iff_neBot vs BetaFilterBasic.Filter.forall_mem_nonempty_iff_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.instNeBotTop vs BetaFilterBasic.Filter.instNeBotTop\ninfo: Check.lean:7:0: TYPE_OK: Filter.instNontrivialFilter vs BetaFilterBasic.Filter.instNontrivialFilter\ninfo: Check.lean:7:0: TYPE_OK: Filter.nontrivial_iff_nonempty vs BetaFilterBasic.Filter.nontrivial_iff_nonempty\ninfo: Check.lean:7:0: TYPE_OK: Filter.eq_sInf_of_mem_iff_exists_mem vs BetaFilterBasic.Filter.eq_sInf_of_mem_iff_exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.eq_iInf_of_mem_iff_exists_mem vs BetaFilterBasic.Filter.eq_iInf_of_mem_iff_exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.eq_biInf_of_mem_iff_exists_mem vs BetaFilterBasic.Filter.eq_biInf_of_mem_iff_exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_sets_eq vs BetaFilterBasic.Filter.iInf_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_iInf_of_directed vs BetaFilterBasic.Filter.mem_iInf_of_directed\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_biInf_of_directed vs BetaFilterBasic.Filter.mem_biInf_of_directed\ninfo: Check.lean:7:0: TYPE_OK: Filter.biInf_sets_eq vs BetaFilterBasic.Filter.biInf_sets_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.sup_join vs BetaFilterBasic.Filter.sup_join\ninfo: Check.lean:7:0: TYPE_OK: Filter.iSup_join vs BetaFilterBasic.Filter.iSup_join\ninfo: Check.lean:7:0: TYPE_OK: Filter.instCoframe vs BetaFilterBasic.Filter.instCoframe\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_neBot_of_directed' vs BetaFilterBasic.Filter.iInf_neBot_of_directed'\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_neBot_of_directed vs BetaFilterBasic.Filter.iInf_neBot_of_directed\ninfo: Check.lean:7:0: TYPE_OK: Filter.sInf_neBot_of_directed' vs BetaFilterBasic.Filter.sInf_neBot_of_directed'\ninfo: Check.lean:7:0: TYPE_OK: Filter.sInf_neBot_of_directed vs BetaFilterBasic.Filter.sInf_neBot_of_directed\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_neBot_iff_of_directed' vs BetaFilterBasic.Filter.iInf_neBot_iff_of_directed'\ninfo: Check.lean:7:0: TYPE_OK: Filter.iInf_neBot_iff_of_directed vs BetaFilterBasic.Filter.iInf_neBot_iff_of_directed\ninfo: Check.lean:7:0: TYPE_OK: Filter.inf_principal vs BetaFilterBasic.Filter.inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.sup_principal vs BetaFilterBasic.Filter.sup_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.iSup_principal vs BetaFilterBasic.Filter.iSup_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_sdiff_principal vs BetaFilterBasic.Filter.principal_sdiff_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.hnot_principal vs BetaFilterBasic.Filter.hnot_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_eq_bot_iff vs BetaFilterBasic.Filter.principal_eq_bot_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_neBot_iff vs BetaFilterBasic.Filter.principal_neBot_iff\ninfo: Check.lean:7:0: TYPE_OK: Set.Nonempty.principal_neBot vs BetaFilterBasic.Set.Nonempty.principal_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.isCompl_principal vs BetaFilterBasic.Filter.isCompl_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_principal' vs BetaFilterBasic.Filter.mem_inf_principal'\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_inf_principal vs BetaFilterBasic.Filter.mem_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.iSup_inf_principal vs BetaFilterBasic.Filter.iSup_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.inf_principal_eq_bot vs BetaFilterBasic.Filter.inf_principal_eq_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.mem_of_eq_bot vs BetaFilterBasic.Filter.mem_of_eq_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.sdiff_mem_inf_principal_compl vs BetaFilterBasic.Filter.sdiff_mem_inf_principal_compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.diff_mem_inf_principal_compl vs BetaFilterBasic.Filter.diff_mem_inf_principal_compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.principal_le_iff vs BetaFilterBasic.Filter.principal_le_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.join_mono vs BetaFilterBasic.Filter.join_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_iff vs BetaFilterBasic.Filter.eventually_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_mem_set vs BetaFilterBasic.Filter.eventually_mem_set\ninfo: Check.lean:7:0: TYPE_OK: Filter.ext' vs BetaFilterBasic.Filter.ext'\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.filter_mono vs BetaFilterBasic.Filter.Eventually.filter_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_of_mem vs BetaFilterBasic.Filter.eventually_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.and vs BetaFilterBasic.Filter.Eventually.and\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_true vs BetaFilterBasic.Filter.eventually_true\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.of_forall vs BetaFilterBasic.Filter.Eventually.of_forall\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_false_iff_eq_bot vs BetaFilterBasic.Filter.eventually_false_iff_eq_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_const vs BetaFilterBasic.Filter.eventually_const\ninfo: Check.lean:7:0: TYPE_OK: Filter.const_eventuallyEq' vs BetaFilterBasic.Filter.const_eventuallyEq'\ninfo: Check.lean:7:0: TYPE_OK: Filter.const_eventuallyEq vs BetaFilterBasic.Filter.const_eventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_iff_exists_mem vs BetaFilterBasic.Filter.eventually_iff_exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.exists_mem vs BetaFilterBasic.Filter.Eventually.exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.mp vs BetaFilterBasic.Filter.Eventually.mp\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.mono vs BetaFilterBasic.Filter.Eventually.mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.forall_eventually_of_eventually_forall vs BetaFilterBasic.Filter.forall_eventually_of_eventually_forall\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_and vs BetaFilterBasic.Filter.eventually_and\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.congr vs BetaFilterBasic.Filter.Eventually.congr\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_congr vs BetaFilterBasic.Filter.eventually_congr\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_or_distrib_left vs BetaFilterBasic.Filter.eventually_or_distrib_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_or_distrib_right vs BetaFilterBasic.Filter.eventually_or_distrib_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_imp_distrib_left vs BetaFilterBasic.Filter.eventually_imp_distrib_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_bot vs BetaFilterBasic.Filter.eventually_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_top vs BetaFilterBasic.Filter.eventually_top\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_sup vs BetaFilterBasic.Filter.eventually_sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_sSup vs BetaFilterBasic.Filter.eventually_sSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_iSup vs BetaFilterBasic.Filter.eventually_iSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_principal vs BetaFilterBasic.Filter.eventually_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.forall_mem vs BetaFilterBasic.Filter.Eventually.forall_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_inf vs BetaFilterBasic.Filter.eventually_inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_inf_principal vs BetaFilterBasic.Filter.eventually_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_iff_all_subsets vs BetaFilterBasic.Filter.eventually_iff_all_subsets\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.frequently vs BetaFilterBasic.Filter.Eventually.frequently\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.of_forall vs BetaFilterBasic.Filter.Frequently.of_forall\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.mp vs BetaFilterBasic.Filter.Frequently.mp\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_congr vs BetaFilterBasic.Filter.frequently_congr\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.filter_mono vs BetaFilterBasic.Filter.Frequently.filter_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.mono vs BetaFilterBasic.Filter.Frequently.mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.and_eventually vs BetaFilterBasic.Filter.Frequently.and_eventually\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.and_frequently vs BetaFilterBasic.Filter.Eventually.and_frequently\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.exists vs BetaFilterBasic.Filter.Frequently.exists\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.exists vs BetaFilterBasic.Filter.Eventually.exists\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_iff_neBot vs BetaFilterBasic.Filter.frequently_iff_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_mem_iff_neBot vs BetaFilterBasic.Filter.frequently_mem_iff_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_iff_forall_eventually_exists_and vs BetaFilterBasic.Filter.frequently_iff_forall_eventually_exists_and\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_iff vs BetaFilterBasic.Filter.frequently_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.not_eventually vs BetaFilterBasic.Filter.not_eventually\ninfo: Check.lean:7:0: TYPE_OK: Filter.not_frequently vs BetaFilterBasic.Filter.not_frequently\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_true_iff_neBot vs BetaFilterBasic.Filter.frequently_true_iff_neBot\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_false vs BetaFilterBasic.Filter.frequently_false\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_const vs BetaFilterBasic.Filter.frequently_const\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_or_distrib vs BetaFilterBasic.Filter.frequently_or_distrib\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_or_distrib_left vs BetaFilterBasic.Filter.frequently_or_distrib_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_or_distrib_right vs BetaFilterBasic.Filter.frequently_or_distrib_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_imp_distrib vs BetaFilterBasic.Filter.frequently_imp_distrib\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_imp_distrib_left vs BetaFilterBasic.Filter.frequently_imp_distrib_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_imp_distrib_right vs BetaFilterBasic.Filter.frequently_imp_distrib_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventually_imp_distrib_right vs BetaFilterBasic.Filter.eventually_imp_distrib_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_and_distrib_left vs BetaFilterBasic.Filter.frequently_and_distrib_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_and_distrib_right vs BetaFilterBasic.Filter.frequently_and_distrib_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_bot vs BetaFilterBasic.Filter.frequently_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_top vs BetaFilterBasic.Filter.frequently_top\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_principal vs BetaFilterBasic.Filter.frequently_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_inf_principal vs BetaFilterBasic.Filter.frequently_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.inf_principal vs BetaFilterBasic.Filter.Frequently.inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.Frequently.of_inf_principal vs BetaFilterBasic.Filter.Frequently.of_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_sup vs BetaFilterBasic.Filter.frequently_sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_sSup vs BetaFilterBasic.Filter.frequently_sSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.frequently_iSup vs BetaFilterBasic.Filter.frequently_iSup\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.choice vs BetaFilterBasic.Filter.Eventually.choice\ninfo: Check.lean:7:0: TYPE_OK: Filter.skolem vs BetaFilterBasic.Filter.skolem\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.eventually vs BetaFilterBasic.Filter.EventuallyEq.eventually\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_top vs BetaFilterBasic.Filter.eventuallyEq_top\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.rw vs BetaFilterBasic.Filter.EventuallyEq.rw\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEqSet_iff vs BetaFilterBasic.Filter.eventuallyEqSet_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_set vs BetaFilterBasic.Filter.eventuallyEq_set\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.set_eq vs BetaFilterBasic.Filter.Eventually.set_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.mem_iff vs BetaFilterBasic.Filter.EventuallyEqSet.mem_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEqSet_empty vs BetaFilterBasic.Filter.eventuallyEqSet_empty\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_empty vs BetaFilterBasic.Filter.eventuallyEq_empty\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEqSet_univ vs BetaFilterBasic.Filter.eventuallyEqSet_univ\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_univ vs BetaFilterBasic.Filter.eventuallyEq_univ\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.exists_mem vs BetaFilterBasic.Filter.EventuallyEq.exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_of_mem vs BetaFilterBasic.Filter.eventuallyEq_of_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_iff_exists_mem vs BetaFilterBasic.Filter.eventuallyEq_iff_exists_mem\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.filter_mono vs BetaFilterBasic.Filter.EventuallyEq.filter_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.refl vs BetaFilterBasic.Filter.EventuallyEq.refl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.rfl vs BetaFilterBasic.Filter.EventuallyEq.rfl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.of_eq vs BetaFilterBasic.Filter.EventuallyEq.of_eq\ninfo: Check.lean:7:0: TYPE_OK: Eq.eventuallyEq vs BetaFilterBasic.Eq.eventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.symm vs BetaFilterBasic.Filter.EventuallyEq.symm\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_comm vs BetaFilterBasic.Filter.eventuallyEq_comm\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.trans vs BetaFilterBasic.Filter.EventuallyEq.trans\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.congr_left vs BetaFilterBasic.Filter.EventuallyEq.congr_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.congr_right vs BetaFilterBasic.Filter.EventuallyEq.congr_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransForallEventuallyEq vs BetaFilterBasic.Filter.instTransForallEventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.prodMk vs BetaFilterBasic.Filter.EventuallyEq.prodMk\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_comp vs BetaFilterBasic.Filter.EventuallyEq.fun_comp\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.comp₂ vs BetaFilterBasic.Filter.EventuallyEq.comp₂\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.add vs BetaFilterBasic.Filter.EventuallyEq.add\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_add vs BetaFilterBasic.Filter.EventuallyEq.fun_add\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_mul vs BetaFilterBasic.Filter.EventuallyEq.fun_mul\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.mul vs BetaFilterBasic.Filter.EventuallyEq.mul\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.add_left vs BetaFilterBasic.Filter.EventuallyEq.add_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.mul_left vs BetaFilterBasic.Filter.EventuallyEq.mul_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.add_right vs BetaFilterBasic.Filter.EventuallyEq.add_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.mul_right vs BetaFilterBasic.Filter.EventuallyEq.mul_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.const_smul vs BetaFilterBasic.Filter.EventuallyEq.const_smul\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.const_vadd vs BetaFilterBasic.Filter.EventuallyEq.const_vadd\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_const_smul vs BetaFilterBasic.Filter.EventuallyEq.fun_const_smul\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_const_vadd vs BetaFilterBasic.Filter.EventuallyEq.fun_const_vadd\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_pow_const vs BetaFilterBasic.Filter.EventuallyEq.fun_pow_const\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.pow_const vs BetaFilterBasic.Filter.EventuallyEq.pow_const\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_inv vs BetaFilterBasic.Filter.EventuallyEq.fun_inv\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_neg vs BetaFilterBasic.Filter.EventuallyEq.fun_neg\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.inv vs BetaFilterBasic.Filter.EventuallyEq.inv\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.neg vs BetaFilterBasic.Filter.EventuallyEq.neg\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.div vs BetaFilterBasic.Filter.EventuallyEq.div\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_div vs BetaFilterBasic.Filter.EventuallyEq.fun_div\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_sub vs BetaFilterBasic.Filter.EventuallyEq.fun_sub\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.sub vs BetaFilterBasic.Filter.EventuallyEq.sub\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.smul vs BetaFilterBasic.Filter.EventuallyEq.smul\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.vadd vs BetaFilterBasic.Filter.EventuallyEq.vadd\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.fun_star vs BetaFilterBasic.Filter.EventuallyEq.fun_star\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.star vs BetaFilterBasic.Filter.EventuallyEq.star\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.sup vs BetaFilterBasic.Filter.EventuallyEq.sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.inf vs BetaFilterBasic.Filter.EventuallyEq.inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.preimage vs BetaFilterBasic.Filter.EventuallyEq.preimage\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.filter_mono vs BetaFilterBasic.Filter.EventuallyEqSet.filter_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.refl vs BetaFilterBasic.Filter.EventuallyEqSet.refl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.rfl vs BetaFilterBasic.Filter.EventuallyEqSet.rfl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.of_eq vs BetaFilterBasic.Filter.EventuallyEqSet.of_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.symm vs BetaFilterBasic.Filter.EventuallyEqSet.symm\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.trans vs BetaFilterBasic.Filter.EventuallyEqSet.trans\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.instIsTransSet vs BetaFilterBasic.Filter.EventuallyEqSet.instIsTransSet\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.congr_left vs BetaFilterBasic.Filter.EventuallyEqSet.congr_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.congr_right vs BetaFilterBasic.Filter.EventuallyEqSet.congr_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.subset vs BetaFilterBasic.Filter.EventuallyEqSet.subset\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.superset vs BetaFilterBasic.Filter.EventuallyEqSet.superset\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.inter vs BetaFilterBasic.Filter.EventuallyEqSet.inter\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.union vs BetaFilterBasic.Filter.EventuallyEqSet.union\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.compl vs BetaFilterBasic.Filter.EventuallyEqSet.compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.diff vs BetaFilterBasic.Filter.EventuallyEqSet.diff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEqSet.symmDiff vs BetaFilterBasic.Filter.EventuallyEqSet.symmDiff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.mem_iff vs BetaFilterBasic.Filter.EventuallyEq.mem_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.inter vs BetaFilterBasic.Filter.EventuallyEq.inter\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.union vs BetaFilterBasic.Filter.EventuallyEq.union\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.compl vs BetaFilterBasic.Filter.EventuallyEq.compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.diff vs BetaFilterBasic.Filter.EventuallyEq.diff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.symmDiff vs BetaFilterBasic.Filter.EventuallyEq.symmDiff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEqSet_comm vs BetaFilterBasic.Filter.eventuallyEqSet_comm\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_eventuallyEqSet_left vs BetaFilterBasic.Filter.inter_eventuallyEqSet_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_eventuallyEq_left vs BetaFilterBasic.Filter.inter_eventuallyEq_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_eventuallyEqSet_right vs BetaFilterBasic.Filter.inter_eventuallyEqSet_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.inter_eventuallyEq_right vs BetaFilterBasic.Filter.inter_eventuallyEq_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_principal vs BetaFilterBasic.Filter.eventuallyEq_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_inf_principal_iff vs BetaFilterBasic.Filter.eventuallyEq_inf_principal_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.sub_eq vs BetaFilterBasic.Filter.EventuallyEq.sub_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_iff_sub vs BetaFilterBasic.Filter.eventuallyEq_iff_sub\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEq_iff_all_subsets vs BetaFilterBasic.Filter.eventuallyEq_iff_all_subsets\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.congr vs BetaFilterBasic.Filter.EventuallyLE.congr\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyLE_congr vs BetaFilterBasic.Filter.eventuallyLE_congr\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyLE_iff_all_subsets vs BetaFilterBasic.Filter.eventuallyLE_iff_all_subsets\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.ge vs BetaFilterBasic.Filter.EventuallyEq.ge\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.le vs BetaFilterBasic.Filter.EventuallyEq.le\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.refl vs BetaFilterBasic.Filter.EventuallyLE.refl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.rfl vs BetaFilterBasic.Filter.EventuallyLE.rfl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.trans vs BetaFilterBasic.Filter.EventuallyLE.trans\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransForallEventuallyLE vs BetaFilterBasic.Filter.instTransForallEventuallyLE\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyEq.trans_le vs BetaFilterBasic.Filter.EventuallyEq.trans_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransForallEventuallyEqEventuallyLE vs BetaFilterBasic.Filter.instTransForallEventuallyEqEventuallyLE\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.trans_eq vs BetaFilterBasic.Filter.EventuallyLE.trans_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.instTransForallEventuallyLEEventuallyEq vs BetaFilterBasic.Filter.instTransForallEventuallyLEEventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.antisymm vs BetaFilterBasic.Filter.EventuallyLE.antisymm\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyLE_antisymm_iff vs BetaFilterBasic.Filter.eventuallyLE_antisymm_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.ge_iff_eq vs BetaFilterBasic.Filter.EventuallyLE.ge_iff_eq\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.ge_iff_eq' vs BetaFilterBasic.Filter.EventuallyLE.ge_iff_eq'\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.ne_of_gt vs BetaFilterBasic.Filter.Eventually.ne_of_gt\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.ne_of_lt vs BetaFilterBasic.Filter.Eventually.ne_of_lt\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.ne_bot_of_gt vs BetaFilterBasic.Filter.Eventually.ne_bot_of_gt\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.ne_top_of_lt vs BetaFilterBasic.Filter.Eventually.ne_top_of_lt\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.bot_lt_of_ne vs BetaFilterBasic.Filter.Eventually.bot_lt_of_ne\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.lt_top_of_ne vs BetaFilterBasic.Filter.Eventually.lt_top_of_ne\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.bot_lt_iff_ne_bot vs BetaFilterBasic.Filter.Eventually.bot_lt_iff_ne_bot\ninfo: Check.lean:7:0: TYPE_OK: Filter.Eventually.lt_top_iff_ne_top vs BetaFilterBasic.Filter.Eventually.lt_top_iff_ne_top\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.eventually vs BetaFilterBasic.Filter.EventuallySubset.eventually\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.filter_mono vs BetaFilterBasic.Filter.EventuallySubset.filter_mono\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.refl vs BetaFilterBasic.Filter.EventuallySubset.refl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.rfl vs BetaFilterBasic.Filter.EventuallySubset.rfl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.trans vs BetaFilterBasic.Filter.EventuallySubset.trans\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.instTransSet vs BetaFilterBasic.Filter.EventuallySubset.instTransSet\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.antisymm vs BetaFilterBasic.Filter.EventuallySubset.antisymm\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.inter vs BetaFilterBasic.Filter.EventuallySubset.inter\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.union vs BetaFilterBasic.Filter.EventuallySubset.union\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.compl vs BetaFilterBasic.Filter.EventuallySubset.compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.diff vs BetaFilterBasic.Filter.EventuallySubset.diff\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.inter vs BetaFilterBasic.Filter.EventuallyLE.inter\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.union vs BetaFilterBasic.Filter.EventuallyLE.union\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.compl vs BetaFilterBasic.Filter.EventuallyLE.compl\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.diff vs BetaFilterBasic.Filter.EventuallyLE.diff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallySubset_iff_mem_inf_principal vs BetaFilterBasic.Filter.eventuallySubset_iff_mem_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.set_eventuallyLE_iff_mem_inf_principal vs BetaFilterBasic.Filter.set_eventuallyLE_iff_mem_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallySubset_iff_inf_principal_le vs BetaFilterBasic.Filter.eventuallySubset_iff_inf_principal_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.set_eventuallyLE_iff_inf_principal_le vs BetaFilterBasic.Filter.set_eventuallyLE_iff_inf_principal_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallySubset_antisymm_iff vs BetaFilterBasic.Filter.eventuallySubset_antisymm_iff\ninfo: Check.lean:7:0: TYPE_OK: Filter.eventuallyEqSet_iff_inf_principal vs BetaFilterBasic.Filter.eventuallyEqSet_iff_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.set_eventuallyEq_iff_inf_principal vs BetaFilterBasic.Filter.set_eventuallyEq_iff_inf_principal\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.inf vs BetaFilterBasic.Filter.EventuallyLE.inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.sup vs BetaFilterBasic.Filter.EventuallyLE.sup\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.le_inf vs BetaFilterBasic.Filter.EventuallyLE.le_inf\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.sup_le vs BetaFilterBasic.Filter.EventuallyLE.sup_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.inf_le_of_left_le vs BetaFilterBasic.Filter.EventuallyLE.inf_le_of_left_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.le_sup_of_le_left vs BetaFilterBasic.Filter.EventuallyLE.le_sup_of_le_left\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.inf_le_of_right_le vs BetaFilterBasic.Filter.EventuallyLE.inf_le_of_right_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.le_sup_of_le_right vs BetaFilterBasic.Filter.EventuallyLE.le_sup_of_le_right\ninfo: Check.lean:7:0: TYPE_OK: Filter.join_le vs BetaFilterBasic.Filter.join_le\ninfo: Check.lean:7:0: TYPE_OK: Set.EqOn.eventuallyEq vs BetaFilterBasic.Set.EqOn.eventuallyEq\ninfo: Check.lean:7:0: TYPE_OK: Set.EqOn.eventuallyEq_of_mem vs BetaFilterBasic.Set.EqOn.eventuallyEq_of_mem\ninfo: Check.lean:7:0: TYPE_OK: LE.le.eventuallySubset vs BetaFilterBasic.LE.le.eventuallySubset\ninfo: Check.lean:7:0: TYPE_OK: LE.le.eventuallyLE vs BetaFilterBasic.LE.le.eventuallyLE\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallySubset.of_subset vs BetaFilterBasic.Filter.EventuallySubset.of_subset\ninfo: Check.lean:7:0: TYPE_OK: Filter.EventuallyLE.of_le vs BetaFilterBasic.Filter.EventuallyLE.of_le\ninfo: Check.lean:7:0: TYPE_OK: Filter.compl_mem_comk vs BetaFilterBasic.Filter.compl_mem_comk\ninfo: Check.lean:7:0: TYPE_CHECK_OK: 350 pairs, skipped=0\nBuild completed successfully (490 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n"
+    }
+  ],
+  "all_exit_zero": true
+}

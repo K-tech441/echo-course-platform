@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.AtTopBot.Defs",
+  "pack": "beta-filter-attopbot-defs",
+  "sections": [],
+  "blocks": []
+}

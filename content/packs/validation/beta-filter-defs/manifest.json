@@ -1,0 +1,14 @@
+{
+  "module": "Mathlib.Order.Filter.Defs",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Defs.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.Order.Filter.Defs",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json",
+  "status": "ready",
+  "description": "Filter 的定义、principal、≤、eventually、Tendsto（基本定义层）"
+}

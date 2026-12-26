@@ -1,0 +1,14 @@
+{
+  "title": "Echo Tutor",
+  "description": "Mathlib learning-order tools: area/module/frontier, plan, next, gate, render.",
+  "tools": {
+    "echo_status": "Branch status",
+    "echo_plan": "Learning plan",
+    "echo_next": "Next atoms",
+    "echo_gate": "Criteria gate",
+    "echo_frontier": "Foundation frontier",
+    "echo_coverage": "Reference coverage",
+    "echo_render": "Render lessons",
+    "echo_gen": "Generate drafts"
+  }
+}

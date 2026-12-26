@@ -1,0 +1,46 @@
+{
+  "schema": "echo-course/v1",
+  "id": "measure-theory",
+  "title": "测度论",
+  "subtitle": "从外测度到限制测度",
+  "description": "示例课程靶：以三个 beta pack 为 module 单元，演示 课程 → 模块列表 → 单元列表 → 渲染阅读。部分内容是占位说明，事实基底来自 packs/validation/beta-*。",
+  "level": "intro",
+  "status": "framework-demo",
+  "agent_role": "course-lead",
+  "session_id": "",
+  "notes": "module 顺序来自 module_roadmap.json 的 import/构建顺序；它不等同于完整的教学前置关系。completed_modules 是示例进度。",
+  "completed_modules": [],
+  "modules": [
+    {
+      "id": "outermeasure",
+      "order": 1,
+      "pack": "beta-outermeasure",
+      "title": "外测度与 Carathéodory 构造",
+      "summary": "外测度的基本对象、可测集判据，以及由外测度构造测度的入口。",
+      "status": "ready",
+      "prerequisites": []
+    },
+    {
+      "id": "dirac-def",
+      "order": 2,
+      "pack": "beta-dirac-def",
+      "title": "Dirac 测度",
+      "summary": "单点测度的定义、基本取值性质和规范实例。",
+      "status": "ready",
+      "prerequisites": [
+        "outermeasure"
+      ]
+    },
+    {
+      "id": "trim",
+      "order": 3,
+      "pack": "beta-trim",
+      "title": "子 σ-代数上的限制测度",
+      "summary": "把测度限制到更小的 σ-代数，以及相关的拉回、推前和 σ-有限性性质。",
+      "status": "ready",
+      "prerequisites": [
+        "dirac-def"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Defs.lean",
+  "module": "Mathlib.Order.Filter.Defs",
+  "source_declaration_groups": 91,
+  "unit_count": 66,
+  "backend": "lean_environment",
+  "lean_probe": "D:\\AI4math teaching\\packs\\validation\\beta-filter-defs\\reports\\coverage_probe.lean",
+  "source_groups": [
+    {
+      "name": "Filter",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.Eventually",
+      "unit_id": "U043",
+      "line": 280
+    },
+    {
+      "name": "Filter.EventuallyEq",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.EventuallyEqSet",
+      "unit_id": "U047",
+      "line": 309
+    },
+    {
+      "name": "Filter.EventuallyLE",
+      "unit_id": "U046",
+      "line": 301
+    },
+    {
+      "name": "Filter.EventuallySubset",
+      "unit_id": "U048",
+      "line": 317
+    },
+    {
+      "name": "Filter.Frequently",
+      "unit_id": "U044",
+      "line": 288
+    },
+    {
+      "name": "Filter.IsBounded",
+      "unit_id": "U063",
+      "line": 497
+    },
+    {
+      "name": "Filter.IsBoundedUnder",
+      "unit_id": "U064",
+      "line": 502
+    },
+    {
+      "name": "Filter.IsCobounded",
+      "unit_id": "U065",
+      "line": 515
+    },
+    {
+      "name": "Filter.IsCoboundedUnder",
+      "unit_id": "U066",
+      "line": 521
+    },
+    {
+      "name": "Filter.NeBot",
+      "unit_id": "U041",
+      "line": 270
+    },
+    {
+      "name": "Filter.NeBot.mk",
+      "unit_id": "U041",
+      "line": 270
+    },
+    {
+      "name": "Filter.NeBot.ne'",
+      "unit_id": "U041",
+      "line": 270
+    },
+    {
+      "name": "Filter.NeBot.rec",
+      "unit_id": "U041",
+      "line": 270
+    },
+    {
+      "name": "Filter.Tendsto",
+      "unit_id": "U050",
+      "line": 421
+    },
+    {
+      "name": "Filter.bind",
+      "unit_id": "U056",
+      "line": 459
+    },
+    {
+      "name": "Filter.comap",
+      "unit_id": "U051",
+      "line": 432
+    },
+    {
+      "name": "Filter.comk",
+      "unit_id": "U014",
+      "line": 134
+    },
+    {
+      "name": "Filter.coprod",
+      "unit_id": "U052",
+      "line": 440
+    },
+    {
+      "name": "Filter.copy",
+      "unit_id": "U012",
+      "line": 123
+    },
+    {
+      "name": "Filter.curry",
+      "unit_id": "U058",
+      "line": 476
+    },
+    {
+      "name": "Filter.elabEventuallyEq",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.elabEventuallyLE",
+      "unit_id": "U046",
+      "line": 301
+    },
+    {
+      "name": "Filter.elabEventuallyRelSides",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.eventuallyEqStx",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.eventuallyLEStx",
+      "unit_id": "U046",
+      "line": 301
+    },
+    {
+      "name": "Filter.ext",
+      "unit_id": "U004",
+      "line": 95
+    },
+    {
+      "name": "Filter.ext_iff",
+      "unit_id": "U004",
+      "line": 95
+    },
+    {
+      "name": "Filter.filter_eq",
+      "unit_id": "U002",
+      "line": 88
+    },
+    {
+      "name": "Filter.hnot_def",
+      "unit_id": "U040",
+      "line": 264
+    },
+    {
+      "name": "Filter.instBind",
+      "unit_id": "U059",
+      "line": 479
+    },
+    {
+      "name": "Filter.instBot",
+      "unit_id": "U033",
+      "line": 217
+    },
+    {
+      "name": "Filter.instFunctor",
+      "unit_id": "U060",
+      "line": 482
+    },
+    {
+      "name": "Filter.instHNot",
+      "unit_id": "U038",
+      "line": 259
+    },
+    {
+      "name": "Filter.instInf",
+      "unit_id": "U035",
+      "line": 226
+    },
+    {
+      "name": "Filter.instInfSet",
+      "unit_id": "U028",
+      "line": 201
+    },
+    {
+      "name": "Filter.instMembership",
+      "unit_id": "U003",
+      "line": 92
+    },
+    {
+      "name": "Filter.instPartialOrder",
+      "unit_id": "U023",
+      "line": 181
+    },
+    {
+      "name": "Filter.instPure",
+      "unit_id": "U018",
+      "line": 160
+    },
+    {
+      "name": "Filter.instSDiff",
+      "unit_id": "U037",
+      "line": 246
+    },
+    {
+      "name": "Filter.instSProd",
+      "unit_id": "U053",
+      "line": 445
+    },
+    {
+      "name": "Filter.instSup",
+      "unit_id": "U036",
+      "line": 241
+    },
+    {
+      "name": "Filter.instSupSet",
+      "unit_id": "U025",
+      "line": 190
+    },
+    {
+      "name": "Filter.instTop",
+      "unit_id": "U030",
+      "line": 207
+    },
+    {
+      "name": "Filter.inter_mem",
+      "unit_id": "U010",
+      "line": 116
+    },
+    {
+      "name": "Filter.inter_sets",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.join",
+      "unit_id": "U021",
+      "line": 171
+    },
+    {
+      "name": "Filter.ker",
+      "unit_id": "U020",
+      "line": 168
+    },
+    {
+      "name": "Filter.le_def",
+      "unit_id": "U024",
+      "line": 187
+    },
+    {
+      "name": "Filter.lift",
+      "unit_id": "U061",
+      "line": 486
+    },
+    {
+      "name": "Filter.lift'",
+      "unit_id": "U062",
+      "line": 491
+    },
+    {
+      "name": "Filter.map",
+      "unit_id": "U049",
+      "line": 412
+    },
+    {
+      "name": "Filter.mem_bot",
+      "unit_id": "U034",
+      "line": 221
+    },
+    {
+      "name": "Filter.mem_comk",
+      "unit_id": "U015",
+      "line": 142
+    },
+    {
+      "name": "Filter.mem_copy",
+      "unit_id": "U013",
+      "line": 129
+    },
+    {
+      "name": "Filter.mem_join",
+      "unit_id": "U022",
+      "line": 178
+    },
+    {
+      "name": "Filter.mem_mk",
+      "unit_id": "U005",
+      "line": 98
+    },
+    {
+      "name": "Filter.mem_of_superset",
+      "unit_id": "U008",
+      "line": 110
+    },
+    {
+      "name": "Filter.mem_principal",
+      "unit_id": "U017",
+      "line": 156
+    },
+    {
+      "name": "Filter.mem_pure",
+      "unit_id": "U019",
+      "line": 164
+    },
+    {
+      "name": "Filter.mem_sSup",
+      "unit_id": "U026",
+      "line": 193
+    },
+    {
+      "name": "Filter.mem_sdiff",
+      "unit_id": "U039",
+      "line": 262
+    },
+    {
+      "name": "Filter.mem_sets",
+      "unit_id": "U006",
+      "line": 102
+    },
+    {
+      "name": "Filter.mem_top",
+      "unit_id": "U032",
+      "line": 214
+    },
+    {
+      "name": "Filter.mem_top_iff_forall",
+      "unit_id": "U031",
+      "line": 210
+    },
+    {
+      "name": "Filter.mk",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.mp_mem",
+      "unit_id": "U011",
+      "line": 119
+    },
+    {
+      "name": "Filter.neBot_iff",
+      "unit_id": "U042",
+      "line": 275
+    },
+    {
+      "name": "Filter.pi",
+      "unit_id": "U055",
+      "line": 452
+    },
+    {
+      "name": "Filter.precheckEventuallyEq",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.precheckEventuallyLE",
+      "unit_id": "U046",
+      "line": 301
+    },
+    {
+      "name": "Filter.principal",
+      "unit_id": "U016",
+      "line": 147
+    },
+    {
+      "name": "Filter.prod_eq_inf",
+      "unit_id": "U054",
+      "line": 448
+    },
+    {
+      "name": "Filter.rec",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.sInf",
+      "unit_id": "U027",
+      "line": 199
+    },
+    {
+      "name": "Filter.sSup_lowerBounds",
+      "unit_id": "U029",
+      "line": 204
+    },
+    {
+      "name": "Filter.seq",
+      "unit_id": "U057",
+      "line": 463
+    },
+    {
+      "name": "Filter.sets",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.sets_of_superset",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.term𝓟",
+      "unit_id": "U016",
+      "line": 147
+    },
+    {
+      "name": "Filter.unexpandEventuallyEq",
+      "unit_id": "U045",
+      "line": 296
+    },
+    {
+      "name": "Filter.unexpandEventuallyEqSet",
+      "unit_id": "U047",
+      "line": 309
+    },
+    {
+      "name": "Filter.unexpandEventuallyLE",
+      "unit_id": "U046",
+      "line": 301
+    },
+    {
+      "name": "Filter.unexpandEventuallySubset",
+      "unit_id": "U048",
+      "line": 317
+    },
+    {
+      "name": "Filter.univ_mem",
+      "unit_id": "U007",
+      "line": 106
+    },
+    {
+      "name": "Filter.univ_mem'",
+      "unit_id": "U009",
+      "line": 113
+    },
+    {
+      "name": "Filter.univ_sets",
+      "unit_id": "U001",
+      "line": 74
+    },
+    {
+      "name": "Filter.«term∀ᶠ_In_,_»",
+      "unit_id": "U043",
+      "line": 280
+    },
+    {
+      "name": "Filter.«term∃ᶠ_In_,_»",
+      "unit_id": "U044",
+      "line": 288
+    },
+    {
+      "name": "Mathlib.Tactic.filterUpwards",
+      "unit_id": "U043",
+      "line": 280
+    }
+  ],
+  "generated_count": 25,
+  "source_names_missing_from_units": [],
+  "unit_names_not_in_source": [],
+  "generated_names_not_in_source": [],
+  "coverage_ok": true
+}

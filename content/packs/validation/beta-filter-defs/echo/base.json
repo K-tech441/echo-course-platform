@@ -1,0 +1,1093 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.Defs",
+  "pack": "beta-filter-defs",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "A · 滤子结构与基本 API"
+    },
+    {
+      "id": "S2",
+      "title": "B · 主滤子与纯滤子"
+    },
+    {
+      "id": "S3",
+      "title": "C · 核、并、序与格运算"
+    },
+    {
+      "id": "S4",
+      "title": "D · 非平凡性、最终与频繁"
+    },
+    {
+      "id": "S5",
+      "title": "E · 前推、收敛、拉回与积"
+    },
+    {
+      "id": "S6",
+      "title": "F · 积滤子、绑定、序列与提升"
+    },
+    {
+      "id": "S7",
+      "title": "G · 有界性谓词"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "U001",
+      "kind": "definition",
+      "title": "滤子：含全集、向上封闭、有限交封闭的集合族",
+      "section": "S1",
+      "statement": "设 $\\alpha$ 为类型。$\\alpha$ 上的滤子 $\\mathcal{F}$ 由一族 $\\alpha$ 的子集给出，即一个集合族 $F \\subseteq \\mathcal{P}(\\alpha)$，并满足三条公理：其一，全集 $\\alpha$ 属于 $F$；其二，若 $x \\in F$ 且 $x \\subseteq y$，则 $y \\in F$（向上封闭）；其三，若 $x \\in F$ 且 $y \\in F$，则 $x \\cap y \\in F$（二元交封闭）。这里不排除 $F = \\mathcal{P}(\\alpha)$：允许全体子集构成一个滤子，因此不要求滤子非真。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是结构定义：一个滤子就是四元组（集合族、含全集的证明、向上封闭的证明、交封闭的证明）；除集合族外的三个字段都是命题的证明，因此滤子完全由集合族决定（见外延性一条）。三条公理分别对应滤子作为“大集合族”的封闭性要求。定义本身无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "structure Filter (α : Type*) where\n  sets : Set (Set α)\n  univ_sets : Set.univ ∈ sets\n  sets_of_superset {x y} : x ∈ sets → x ⊆ y → y ∈ sets\n  inter_sets {x y} : x ∈ sets → y ∈ sets → x ∩ y ∈ sets"
+      },
+      "source": "Filter L74"
+    },
+    {
+      "id": "U002",
+      "kind": "theorem",
+      "title": "集合族相同的两个滤子相等",
+      "section": "S1",
+      "statement": "设 $\\mathcal{F}, \\mathcal{G}$ 是 $\\alpha$ 上的滤子。若它们的底层集合族相等，即 $\\mathcal{F}.sets = \\mathcal{G}.sets$，则 $\\mathcal{F} = \\mathcal{G}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "把两个滤子按结构展开为四元组：集合族、含全集的证明、向上封闭的证明、交封闭的证明。假设说两集合族这个第一分量相等；其余三个分量都是命题的证明，由命题证明的无关性，它们不造成区别。于是两个四元组相等，即 $\\mathcal{F} = \\mathcal{G}$。形式化时对两个结构做模式匹配，在集合族相等处化为自反情形。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.filter_eq : ∀ {α : Type*} {f g : Filter α}, f.sets = g.sets → f = g"
+      },
+      "source": "filter_eq L88"
+    },
+    {
+      "id": "U003",
+      "kind": "theorem",
+      "title": "滤子的属于关系",
+      "section": "S1",
+      "statement": "对任意类型 $\\alpha$，在 $\\alpha$ 的子集与 $\\alpha$ 上的滤子之间定义属于关系：对滤子 $\\mathcal{F}$ 与子集 $s$，规定 $s \\in \\mathcal{F}$ 当且仅当 $s$ 属于 $\\mathcal{F}$ 的底层集合族，即 $s \\in \\mathcal{F}.sets$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按定义，属于关系就是底层集合族的属于关系；无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instMembership {α : Type*} : Membership (Set α) (Filter α)"
+      },
+      "source": "instMembership L92"
+    },
+    {
+      "id": "U004",
+      "kind": "theorem",
+      "title": "滤子的外延性",
+      "section": "S1",
+      "statement": "设 $\\mathcal{F}, \\mathcal{G}$ 为 $\\alpha$ 上的滤子。若对每个子集 $s$，$s \\in \\mathcal{F}$ 与 $s \\in \\mathcal{G}$ 等价，则 $\\mathcal{F} = \\mathcal{G}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由假设，两滤子的集合族作为集合具有相同的元素，故由集合外延性得 $\\mathcal{F}.sets = \\mathcal{G}.sets$。再由滤子由集合族决定（U002）得 $\\mathcal{F} = \\mathcal{G}$。形式化中，集合族相等由集合外延性给出，随后应用上一条。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected theorem Filter.ext {α : Type*} {f g : Filter α} (h : ∀ s, s ∈ f ↔ s ∈ g) : f = g"
+      },
+      "source": "ext L95"
+    },
+    {
+      "id": "U005",
+      "kind": "theorem",
+      "title": "由数据构造的滤子之属于判据",
+      "section": "S1",
+      "statement": "设 $t$ 是 $\\alpha$ 的子集族，且 $h_1, h_2, h_3$ 分别是使 $t$ 满足含全集、向上封闭、二元交封闭三条公理的证明。则由这些数据构造出的滤子 $\\mathrm{mk}(t, h_1, h_2, h_3)$ 满足：对每个子集 $s$，$s \\in \\mathrm{mk}(t, h_1, h_2, h_3)$ 当且仅当 $s \\in t$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按定义展开：$\\mathrm{mk}(t, h_1, h_2, h_3)$ 的集合族字段就是 $t$，而滤子的属于关系按定义为底层集合族的属于。于是两边是同一个命题，按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected theorem Filter.mem_mk {α : Type*} {s : Set α} {t : Set (Set α)} {h₁ h₂ h₃} : s ∈ Filter.mk t h₁ h₂ h₃ ↔ s ∈ t"
+      },
+      "source": "mem_mk L98"
+    },
+    {
+      "id": "U006",
+      "kind": "theorem",
+      "title": "属于滤子与属于其集合族等价",
+      "section": "S1",
+      "statement": "对任意滤子 $\\mathcal{F}$ 与子集 $s$，$s$ 属于 $\\mathcal{F}$ 的底层集合族当且仅当 $s$ 属于 $\\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按属于关系的定义，两边是同一个命题；无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected theorem Filter.mem_sets {α : Type*} {f : Filter α} {s : Set α} : s ∈ f.sets ↔ s ∈ f"
+      },
+      "source": "mem_sets L102"
+    },
+    {
+      "id": "U007",
+      "kind": "theorem",
+      "title": "全集属于每个滤子",
+      "section": "S1",
+      "statement": "对 $\\alpha$ 上的任意滤子 $\\mathcal{F}$，全集 $\\alpha$ 属于 $\\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是滤子的第一条公理（含全集），即结构字段给出的证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.univ_mem {α : Type*} {f : Filter α} : univ ∈ f"
+      },
+      "source": "univ_mem L106"
+    },
+    {
+      "id": "U008",
+      "kind": "theorem",
+      "title": "滤子的向上封闭性",
+      "section": "S1",
+      "statement": "设 $x, y$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。若 $x \\in \\mathcal{F}$ 且 $x \\subseteq y$，则 $y \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是滤子的向上封闭公理（结构字段）：由 $x \\in \\mathcal{F}$ 与 $x \\subseteq y$ 直接得 $y \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_of_superset {α : Type*} {f : Filter α} {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f"
+      },
+      "source": "mem_of_superset L110"
+    },
+    {
+      "id": "U009",
+      "kind": "theorem",
+      "title": "含每个元素的集合属于滤子",
+      "section": "S1",
+      "statement": "设 $s$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。若对每个 $a \\in \\alpha$ 都有 $a \\in s$（即 $s$ 是全集），则 $s \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U007，全集 $\\alpha \\in \\mathcal{F}$。由假设，$s$ 含每个元素，故 $\\alpha \\subseteq s$。由向上封闭（U008）得 $s \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.univ_mem' {α : Type*} {f : Filter α} {s : Set α} (h : ∀ a, a ∈ s) : s ∈ f"
+      },
+      "source": "univ_mem' L113"
+    },
+    {
+      "id": "U010",
+      "kind": "theorem",
+      "title": "属于滤子的两集合之交属于滤子",
+      "section": "S1",
+      "statement": "设 $s, t$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。若 $s \\in \\mathcal{F}$ 且 $t \\in \\mathcal{F}$，则 $s \\cap t \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是滤子的二元交封闭公理（结构字段）：由 $s \\in \\mathcal{F}$ 与 $t \\in \\mathcal{F}$ 直接得 $s \\cap t \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.inter_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (ht : t ∈ f) : s ∩ t ∈ f"
+      },
+      "source": "inter_mem L116"
+    },
+    {
+      "id": "U011",
+      "kind": "theorem",
+      "title": "由蕴含集属于滤子推出结论集属于滤子",
+      "section": "S1",
+      "statement": "设 $s, t$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。若 $s \\in \\mathcal{F}$ 且集合 $\\{x \\mid x \\in s \\to x \\in t\\}$ 属于 $\\mathcal{F}$，则 $t \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "记 $u = \\{x \\mid x \\in s \\to x \\in t\\}$。由 $s \\in \\mathcal{F}$、$u \\in \\mathcal{F}$ 与交封闭（U010）得 $s \\cap u \\in \\mathcal{F}$。而 $s \\cap u \\subseteq t$：若 $x \\in s$ 且 $x \\in u$，则 $x \\in s$ 且由 $x \\in s \\to x \\in t$ 得 $x \\in t$。再由向上封闭（U008）得 $t \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mp_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (h : { x | x ∈ s → x ∈ t } ∈ f) : t ∈ f"
+      },
+      "source": "mp_mem L119"
+    },
+    {
+      "id": "U012",
+      "kind": "definition",
+      "title": "改写滤子的集合族",
+      "section": "S1",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$S$ 为 $\\alpha$ 的子集族，且对每个子集 $s$ 有 $s \\in S \\iff s \\in \\mathcal{F}$。则由这些数据可构造 $\\alpha$ 上的滤子 $\\mathrm{copy}(\\mathcal{F}, S)$，其底层集合族恰为 $S$：含全集、向上封闭、二元交封闭三条证明都由等价关系从 $\\mathcal{F}$ 的相应公理搬运得到。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "集合族取 $S$。含全集：由等价关系（取 $s = \\alpha$）与 $\\alpha \\in \\mathcal{F}$ 得 $\\alpha \\in S$。向上封闭：设 $x \\in S$ 且 $x \\subseteq y$；由等价得 $x \\in \\mathcal{F}$，由 $\\mathcal{F}$ 的向上封闭得 $y \\in \\mathcal{F}$，再由等价得 $y \\in S$。交封闭：设 $x, y \\in S$；由等价得 $x, y \\in \\mathcal{F}$，故 $x \\cap y \\in \\mathcal{F}$，再由等价得 $x \\cap y \\in S$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.copy {α : Type*} (f : Filter α) (S : Set (Set α)) (hmem : ∀ s, s ∈ S ↔ s ∈ f) : Filter α"
+      },
+      "source": "copy L123"
+    },
+    {
+      "id": "U013",
+      "kind": "theorem",
+      "title": "改写后滤子的属于判据",
+      "section": "S1",
+      "statement": "设 $\\mathcal{F}$ 为滤子，$S$ 为子集族，$h$ 是 $S$ 与 $\\mathcal{F}$ 的集合族逐点等价的证明。则对子集 $s$，$s \\in \\mathrm{copy}(\\mathcal{F}, S, h)$ 当且仅当 $s \\in S$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按改写滤子的定义，其集合族就是 $S$；故 $s \\in \\mathrm{copy}(\\mathcal{F}, S, h) \\iff s \\in S$ 按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_copy {α : Type*} {f : Filter α} {s : Set α} {S : Set (Set α)} {hmem : ∀ s, s ∈ S ↔ s ∈ f} : s ∈ Filter.copy f S hmem ↔ s ∈ S"
+      },
+      "source": "mem_copy L129"
+    },
+    {
+      "id": "U014",
+      "kind": "definition",
+      "title": "由并封闭性质构造滤子",
+      "section": "S1",
+      "statement": "设 $p$ 是 $\\alpha$ 的子集上的性质，且满足：$p(\\emptyset)$；向下封闭（若 $p(t)$ 且 $s \\subseteq t$，则 $p(s)$）；二元并封闭（若 $p(s)$ 且 $p(t)$，则 $p(s \\cup t)$）。则存在 $\\alpha$ 上的滤子 $\\mathrm{comk}(p)$，其集合族为 $\\{s \\mid p(s^{\\mathrm{c}})\\}$：子集 $s$ 属于该滤子当且仅当 $s$ 的补集满足 $p$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "取集合族 $\\{s \\mid p(s^{\\mathrm{c}})\\}$。含全集：全集的补是空集，由 $p(\\emptyset)$ 成立。向上封闭：若 $x^{\\mathrm{c}}$ 满足 $p$ 且 $x \\subseteq y$，则 $y^{\\mathrm{c}} \\subseteq x^{\\mathrm{c}}$，由向下封闭得 $p(y^{\\mathrm{c}})$。交封闭：若 $x^{\\mathrm{c}}, y^{\\mathrm{c}}$ 满足 $p$，则 $(x \\cap y)^{\\mathrm{c}} = x^{\\mathrm{c}} \\cup y^{\\mathrm{c}}$，由并封闭得 $p((x \\cap y)^{\\mathrm{c}})$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.comk {α : Type*} (p : Set α → Prop) (he : p ∅) (hmono : ∀ t, p t → ∀ s ⊆ t, p s) (hunion : ∀ s, p s → ∀ t, p t → p (s ∪ t)) : Filter α"
+      },
+      "source": "comk L134"
+    },
+    {
+      "id": "U015",
+      "kind": "lemma",
+      "title": "comk 构造的属于判据",
+      "section": "S1",
+      "statement": "设 $p$ 与三条假设如滤子构造 comk 所要求。则对任意子集 $s$，$s \\in \\mathrm{comk}(p)$ 当且仅当 $p(s^{\\mathrm{c}})$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按 comk 的定义，其集合族是 $\\{s \\mid p(s^{\\mathrm{c}})\\}$，故属于关系按定义为 $p(s^{\\mathrm{c}})$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "lemma Filter.mem_comk {α : Type*} {p : Set α → Prop} {he hmono hunion s} : s ∈ Filter.comk p he hmono hunion ↔ p sᶜ"
+      },
+      "source": "mem_comk L142"
+    },
+    {
+      "id": "U016",
+      "kind": "definition",
+      "title": "主滤子：给定集合的所有超集",
+      "section": "S2",
+      "statement": "设 $s$ 为 $\\alpha$ 的子集。$s$ 的主滤子 $\\mathrm{principal}(s)$（记作 $\\mathcal{P}_s$）以 $s$ 的所有超集为集合族：子集 $t$ 属于 $\\mathcal{P}_s$ 当且仅当 $s \\subseteq t$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "取集合族 $\\{t \\mid s \\subseteq t\\}$。含全集：$s \\subseteq \\alpha$。向上封闭：$s \\subseteq x$ 且 $x \\subseteq y$ 给出 $s \\subseteq y$。交封闭：$s \\subseteq x$ 与 $s \\subseteq y$ 给出 $s \\subseteq x \\cap y$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.principal {α : Type*} (s : Set α) : Filter α"
+      },
+      "source": "principal L147"
+    },
+    {
+      "id": "U017",
+      "kind": "theorem",
+      "title": "主滤子的属于判据",
+      "section": "S2",
+      "statement": "设 $s, t$ 为 $\\alpha$ 的子集。则 $s \\in \\mathcal{P}_t$ 当且仅当 $t \\subseteq s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按主滤子的定义，$\\mathcal{P}_t$ 的集合族是 $\\{s \\mid t \\subseteq s\\}$，故 $s \\in \\mathcal{P}_t \\iff t \\subseteq s$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_principal {α : Type*} {s t : Set α} : s ∈ 𝓟 t ↔ t ⊆ s"
+      },
+      "source": "mem_principal L156"
+    },
+    {
+      "id": "U018",
+      "kind": "theorem",
+      "title": "纯滤子：含给定元素的所有集合",
+      "section": "S2",
+      "statement": "$\\alpha$ 上的滤子族带有纯运算：对 $x \\in \\alpha$，$\\mathrm{pure}(x)$ 是以所有含 $x$ 的子集为集合族的滤子，即对子集 $s$ 有 $s \\in \\mathrm{pure}(x) \\iff x \\in s$。它由主滤子 $\\mathcal{P}_{\\{x\\}}$ 的集合族等价改写成 $\\{s \\mid x \\in s\\}$ 得到。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "因为 $\\{x\\} \\subseteq s \\iff x \\in s$，集合族 $\\{s \\mid x \\in s\\}$ 与主滤子 $\\mathcal{P}_{\\{x\\}}$ 的集合族逐点等价；由改写滤子（U012）的构造，含全集、向上封闭、交封闭由主滤子的三条公理搬运。按定义 $s \\in \\mathrm{pure}(x) \\iff x \\in s$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instPure {α : Type*} : Pure Filter"
+      },
+      "source": "instPure L160"
+    },
+    {
+      "id": "U019",
+      "kind": "theorem",
+      "title": "纯滤子的属于判据",
+      "section": "S2",
+      "statement": "对 $a \\in \\alpha$ 与子集 $s$，$s \\in \\mathrm{pure}(a)$ 当且仅当 $a \\in s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按纯运算的定义，$\\mathrm{pure}(a)$ 的集合族是 $\\{s \\mid a \\in s\\}$，故 $s \\in \\mathrm{pure}(a) \\iff a \\in s$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_pure {α : Type*} {a : α} {s : Set α} : s ∈ (pure a : Filter α) ↔ a ∈ s"
+      },
+      "source": "mem_pure L164"
+    },
+    {
+      "id": "U020",
+      "kind": "definition",
+      "title": "滤子的核",
+      "section": "S3",
+      "statement": "滤子 $\\mathcal{F}$ 的核定义为它所有集合的交：$\\ker \\mathcal{F} = \\bigcap_{s \\in \\mathcal{F}} s$，即 $\\bigcap \\mathcal{F}.sets$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：取滤子所有集合的交集。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.ker {α : Type*} (f : Filter α) : Set α"
+      },
+      "source": "ker L168"
+    },
+    {
+      "id": "U021",
+      "kind": "definition",
+      "title": "滤子的滤子的并",
+      "section": "S3",
+      "statement": "设 $\\mathcal{J}$ 是 $\\alpha$ 上滤子的滤子（即 $\\mathcal{J}$ 是滤子空间 $\\mathrm{Filter}(\\alpha)$ 上的滤子）。并 $\\mathrm{join}(\\mathcal{J})$ 是 $\\alpha$ 上的滤子，其集合族为 $\\{s \\mid \\{t \\mid s \\in t\\} \\in \\mathcal{J}\\}$：$s$ 属于并当且仅当“含 $s$ 的滤子全体”属于 $\\mathcal{J}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：对每个滤子 $t$ 都有 $\\alpha \\in t$，故 $\\{t \\mid \\alpha \\in t\\}$ 是滤子空间的全集，属于 $\\mathcal{J}$。向上封闭：若 $s \\in \\mathrm{join}(\\mathcal{J})$ 且 $s \\subseteq s'$，则 $A = \\{t \\mid s \\in t\\} \\in \\mathcal{J}$；对 $t \\in A$ 有 $s \\in t$，由 $t$ 的向上封闭得 $s' \\in t$，故 $A \\subseteq \\{t \\mid s' \\in t\\}$，再由 $\\mathcal{J}$ 的向上封闭得 $\\{t \\mid s' \\in t\\} \\in \\mathcal{J}$。交封闭：若 $\\{t \\mid s \\in t\\} \\in \\mathcal{J}$ 且 $\\{t \\mid s' \\in t\\} \\in \\mathcal{J}$，则它们的交 $\\{t \\mid s \\in t \\wedge s' \\in t\\}$ 属于 $\\mathcal{J}$；而 $s, s' \\in t$ 给出 $s \\cap s' \\in t$，故由 $\\mathcal{J}$ 的向上封闭得 $\\{t \\mid s \\cap s' \\in t\\} \\in \\mathcal{J}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.join {α : Type*} (f : Filter (Filter α)) : Filter α"
+      },
+      "source": "join L171"
+    },
+    {
+      "id": "U022",
+      "kind": "theorem",
+      "title": "并滤子的属于判据",
+      "section": "S3",
+      "statement": "设 $s$ 为 $\\alpha$ 的子集，$\\mathcal{J}$ 为滤子空间上的滤子。则 $s \\in \\mathrm{join}(\\mathcal{J})$ 当且仅当 $\\{t \\mid s \\in t\\} \\in \\mathcal{J}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按并滤子的定义，其集合族是 $\\{s \\mid \\{t \\mid s \\in t\\} \\in \\mathcal{J}\\}$，故属于关系按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_join {α : Type*} {s : Set α} {f : Filter (Filter α)} : s ∈ Filter.join f ↔ { t | s ∈ t } ∈ f"
+      },
+      "source": "mem_join L178"
+    },
+    {
+      "id": "U023",
+      "kind": "theorem",
+      "title": "滤子上的偏序：反包含",
+      "section": "S3",
+      "statement": "$\\alpha$ 上的滤子族带有偏序 $\\le$，定义为：$\\mathcal{F} \\le \\mathcal{G}$ 当且仅当 $\\mathcal{G}$ 的每个集合都属于 $\\mathcal{F}$（即集合族方向的反包含 $\\mathcal{G}.sets \\subseteq \\mathcal{F}.sets$）。此关系自反、传递且反对称。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义 $\\mathcal{F} \\le \\mathcal{G}$ 为 $\\forall U \\subseteq \\alpha,\\ U \\in \\mathcal{G} \\to U \\in \\mathcal{F}$。自反性：若 $U \\in \\mathcal{F}$ 则 $U \\in \\mathcal{F}$。传递性：若 $\\mathcal{F} \\le \\mathcal{G}$ 且 $\\mathcal{G} \\le \\mathcal{H}$，则对 $U \\in \\mathcal{H}$ 有 $U \\in \\mathcal{G}$，进而 $U \\in \\mathcal{F}$。反对称性：若 $\\mathcal{F} \\le \\mathcal{G}$ 且 $\\mathcal{G} \\le \\mathcal{F}$，则两集合族互相包含，由集合外延性两集合族相等，再由滤子由集合族决定（U002）得 $\\mathcal{F} = \\mathcal{G}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instPartialOrder {α : Type*} : PartialOrder (Filter α)"
+      },
+      "source": "instPartialOrder L181"
+    },
+    {
+      "id": "U024",
+      "kind": "theorem",
+      "title": "偏序关系的展开",
+      "section": "S3",
+      "statement": "对滤子 $\\mathcal{F}, \\mathcal{G}$，$\\mathcal{F} \\le \\mathcal{G}$ 当且仅当对每个子集 $x$，$x \\in \\mathcal{G}$ 蕴含 $x \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按滤子偏序实例的定义，$\\mathcal{F} \\le \\mathcal{G}$ 就是 $\\forall x,\\ x \\in \\mathcal{G} \\to x \\in \\mathcal{F}$，故按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.le_def {α : Type*} {f g : Filter α} : f ≤ g ↔ ∀ x ∈ g, x ∈ f"
+      },
+      "source": "le_def L187"
+    },
+    {
+      "id": "U025",
+      "kind": "theorem",
+      "title": "一族滤子的上确界",
+      "section": "S3",
+      "statement": "设 $S$ 为 $\\alpha$ 上滤子的集合（滤子族）。$S$ 的上确界 $\\bigvee S$ 定义为 $\\mathrm{join}(\\mathcal{P}_S)$，其中 $\\mathcal{P}_S$ 是以 $S$ 为主集合、在滤子空间上的主滤子。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：上确界运算取 $\\bigvee S = \\mathrm{join}(\\mathcal{P}_S)$；其成员判据见下一条。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instSupSet {α : Type*} : SupSet (Filter α)"
+      },
+      "source": "instSupSet L190"
+    },
+    {
+      "id": "U026",
+      "kind": "theorem",
+      "title": "一族滤子的上确界之属于判据",
+      "section": "S3",
+      "statement": "设 $s$ 为子集，$S$ 为 $\\alpha$ 上滤子的集合。则 $s \\in \\bigvee S$ 当且仅当对每个 $\\mathcal{F} \\in S$ 有 $s \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "展开 $\\bigvee S = \\mathrm{join}(\\mathcal{P}_S)$：$s \\in \\mathrm{join}(\\mathcal{P}_S) \\iff \\{t \\mid s \\in t\\} \\in \\mathcal{P}_S \\iff S \\subseteq \\{t \\mid s \\in t\\} \\iff \\forall t \\in S,\\ s \\in t$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_sSup {α : Type*} {s : Set α} {S : Set (Filter α)} : s ∈ sSup S ↔ ∀ f ∈ S, s ∈ f"
+      },
+      "source": "mem_sSup L193"
+    },
+    {
+      "id": "U027",
+      "kind": "definition",
+      "title": "一族滤子的下确界",
+      "section": "S3",
+      "statement": "设 $s$ 为 $\\alpha$ 上滤子的集合。其下确界 $\\bigwedge s$ 定义为所有下界组成的滤子族的上确界：$\\bigwedge s = \\bigvee \\{\\mathcal{F} \\mid \\forall \\mathcal{G} \\in s,\\ \\mathcal{F} \\le \\mathcal{G}\\}$。该定义被标记为不可约，以免在类型合一过程中被展开。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：取 $s$ 的所有下界（即满足 $\\mathcal{F} \\le \\mathcal{G}$ 对一切 $\\mathcal{G} \\in s$ 的滤子 $\\mathcal{F}$）所成的集合，再取其上确界。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.sInf {α : Type*} (s : Set (Filter α)) : Filter α"
+      },
+      "source": "sInf L199"
+    },
+    {
+      "id": "U028",
+      "kind": "theorem",
+      "title": "滤子族的任意交运算",
+      "section": "S3",
+      "statement": "$\\alpha$ 上的滤子族带有任意交运算：对滤子族 $s$，$\\bigwedge s$ 由上述下界构造定义（先取 $s$ 的所有下界，再取上确界）。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：把任意交运算的字段指定为上述下确界构造。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instInfSet {α : Type*} : InfSet (Filter α)"
+      },
+      "source": "instInfSet L201"
+    },
+    {
+      "id": "U029",
+      "kind": "theorem",
+      "title": "下界族的上确界等于下确界",
+      "section": "S3",
+      "statement": "设 $s$ 为 $\\alpha$ 上滤子的集合，$\\mathrm{lowerBounds}(s)$ 表示 $s$ 的所有下界之集。则 $\\bigvee \\mathrm{lowerBounds}(s) = \\bigwedge s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按 $\\bigwedge s$ 的定义，$\\bigwedge s$ 就是 $\\bigvee \\mathrm{lowerBounds}(s)$；故等式按定义成立。形式化中展开下确界的定义即得两边相同。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected theorem Filter.sSup_lowerBounds {α : Type*} (s : Set (Filter α)) : sSup (lowerBounds s) = sInf s"
+      },
+      "source": "sSup_lowerBounds L204"
+    },
+    {
+      "id": "U030",
+      "kind": "theorem",
+      "title": "滤子族的最大元（全子集滤子）",
+      "section": "S3",
+      "statement": "$\\alpha$ 上的滤子族有最大元 $\\top$：对子集 $s$，$s \\in \\top$ 当且仅当 $s$ 含每个元素（即 $s = \\alpha$）。构造上，$\\top$ 是 $\\bigvee \\{\\mathrm{pure}(x) \\mid x \\in \\alpha\\}$ 的集合族的等价改写：由任意并的成员判据，$s \\in \\bigvee\\{\\mathrm{pure}(x)\\} \\iff \\forall x,\\ x \\in s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "考虑滤子空间中的族 $\\{\\mathrm{pure}(x) \\mid x \\in \\alpha\\}$，取其上确界。由任意并的成员判据（U026），$s \\in \\bigvee\\{\\mathrm{pure}(x)\\} \\iff \\forall x,\\ s \\in \\mathrm{pure}(x) \\iff \\forall x,\\ x \\in s$。把集合族改写为 $\\{s \\mid \\forall x,\\ x \\in s\\}$，等价性由上述判据验证；再用改写滤子（U012）的构造搬运三条公理，得到最大元 $\\top$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instTop {α : Type*} : Top (Filter α)"
+      },
+      "source": "instTop L207"
+    },
+    {
+      "id": "U031",
+      "kind": "theorem",
+      "title": "最大元的属于判据（逐点形式）",
+      "section": "S3",
+      "statement": "对子集 $s$，$s \\in \\top$ 当且仅当对每个 $x \\in \\alpha$ 有 $x \\in s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按最大元的构造，其集合族是 $\\{s \\mid \\forall x,\\ x \\in s\\}$，故按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_top_iff_forall {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ ∀ x, x ∈ s"
+      },
+      "source": "mem_top_iff_forall L210"
+    },
+    {
+      "id": "U032",
+      "kind": "theorem",
+      "title": "最大元的属于判据（等于全集）",
+      "section": "S3",
+      "statement": "对子集 $s$，$s \\in \\top$ 当且仅当 $s = \\alpha$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由 U031，$s \\in \\top \\iff \\forall x,\\ x \\in s$；由集合外延性，$\\forall x,\\ x \\in s \\iff s = \\alpha$。合起来得 $s \\in \\top \\iff s = \\alpha$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_top {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ s = univ"
+      },
+      "source": "mem_top L214"
+    },
+    {
+      "id": "U033",
+      "kind": "theorem",
+      "title": "滤子族的最小元（全子集滤子）",
+      "section": "S3",
+      "statement": "$\\alpha$ 上的滤子族有最小元 $\\bot$：每个子集都属于 $\\bot$，即其集合族为全体子集。构造上，$\\bot$ 是空族的上确界 $\\bigvee \\emptyset$ 的集合族（它同样是全体子集）的等价改写。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "空族的上确界 $\\bigvee \\emptyset$：由任意并的成员判据（U026），$s \\in \\bigvee \\emptyset \\iff \\forall \\mathcal{F} \\in \\emptyset,\\ s \\in \\mathcal{F}$，右边恒真，故集合族为全体子集；把它改写为全集作为集合族，等价性恒真，再搬运三条公理，得 $\\bot$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instBot {α : Type*} : Bot (Filter α)"
+      },
+      "source": "instBot L217"
+    },
+    {
+      "id": "U034",
+      "kind": "theorem",
+      "title": "最小元的属于判据",
+      "section": "S3",
+      "statement": "对每个子集 $s$，$s \\in \\bot$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按最小元的构造，其集合族是全集，故对每个子集 $s$ 有 $s \\in \\bot$，由真命题的构造直接给出证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_bot {α : Type*} {s : Set α} : s ∈ (⊥ : Filter α)"
+      },
+      "source": "mem_bot L221"
+    },
+    {
+      "id": "U035",
+      "kind": "theorem",
+      "title": "两滤子的交（由集合交生成）",
+      "section": "S3",
+      "statement": "设 $\\mathcal{F}, \\mathcal{G}$ 为 $\\alpha$ 上的滤子。其交 $\\mathcal{F} \\sqcap \\mathcal{G}$ 是 $\\alpha$ 上的滤子，集合族为 $\\{s \\mid \\exists a \\in \\mathcal{F},\\ \\exists b \\in \\mathcal{G},\\ s = a \\cap b\\}$：$s$ 属于交滤子当且仅当 $s$ 是某个 $\\mathcal{F}$-集合与某个 $\\mathcal{G}$-集合的交。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：$\\alpha = \\alpha \\cap \\alpha$，且 $\\alpha \\in \\mathcal{F}$、$\\alpha \\in \\mathcal{G}$。向上封闭：若 $x = a \\cap b$（$a \\in \\mathcal{F}$，$b \\in \\mathcal{G}$）且 $x \\subseteq y$，取 $a \\cup y \\in \\mathcal{F}$ 与 $b \\cup y \\in \\mathcal{G}$；由分配律 $(a \\cup y) \\cap (b \\cup y) = (a \\cap b) \\cup y = y$（因 $a \\cap b \\subseteq y$），故 $y$ 属于集合族。交封闭：若 $x = a \\cap b$ 与 $y = c \\cap d$，则 $x \\cap y = (a \\cap c) \\cap (b \\cap d)$，且 $a \\cap c \\in \\mathcal{F}$、$b \\cap d \\in \\mathcal{G}$，故 $x \\cap y$ 属于集合族。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instInf {α : Type*} : Min (Filter α)"
+      },
+      "source": "instInf L226"
+    },
+    {
+      "id": "U036",
+      "kind": "theorem",
+      "title": "两滤子的并（共同集合）",
+      "section": "S3",
+      "statement": "设 $\\mathcal{F}, \\mathcal{G}$ 为 $\\alpha$ 上的滤子。其并 $\\mathcal{F} \\sqcup \\mathcal{G}$ 是 $\\alpha$ 上的滤子，集合族为 $\\{s \\mid s \\in \\mathcal{F} \\wedge s \\in \\mathcal{G}\\}$：$s$ 属于并滤子当且仅当 $s$ 同时属于 $\\mathcal{F}$ 与 $\\mathcal{G}$。构造上它是 $\\bigvee\\{\\mathcal{F}, \\mathcal{G}\\}$ 的集合族的等价改写。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "由上确界的成员判据（U026），$s \\in \\bigvee\\{\\mathcal{F}, \\mathcal{G}\\} \\iff s \\in \\mathcal{F} \\wedge s \\in \\mathcal{G}$。以 $\\{s \\mid s \\in \\mathcal{F} \\wedge s \\in \\mathcal{G}\\}$ 为集合族改写，三条公理由 $\\mathcal{F}$ 与 $\\mathcal{G}$ 的公理分别验证并经等价搬运。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instSup {α : Type*} : Max (Filter α)"
+      },
+      "source": "instSup L241"
+    },
+    {
+      "id": "U037",
+      "kind": "theorem",
+      "title": "两滤子的相对补",
+      "section": "S3",
+      "statement": "设 $\\mathcal{F}, \\mathcal{G}$ 为 $\\alpha$ 上的滤子。相对补 $\\mathcal{F} \\setminus \\mathcal{G}$ 是 $\\alpha$ 上的滤子，集合族为 $\\{s \\mid \\forall t \\in \\mathcal{G},\\ s \\subseteq t \\to t \\in \\mathcal{F}\\}$：$s$ 属于 $\\mathcal{F} \\setminus \\mathcal{G}$ 当且仅当对 $\\mathcal{G}$ 的每个集合 $t$，只要 $s \\subseteq t$ 就有 $t \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：对 $t \\in \\mathcal{G}$，若 $\\alpha \\subseteq t$ 则 $t = \\alpha$，而 $\\alpha \\in \\mathcal{F}$。向上封闭：若 $s \\in \\mathcal{F} \\setminus \\mathcal{G}$ 且 $s \\subseteq s'$，则对 $t \\in \\mathcal{G}$ 有 $s' \\subseteq t \\Rightarrow s \\subseteq t \\Rightarrow t \\in \\mathcal{F}$。交封闭：设 $s, s' \\in \\mathcal{F} \\setminus \\mathcal{G}$，$t \\in \\mathcal{G}$ 且 $s \\cap s' \\subseteq t$；则 $t = (s \\cap s') \\cup t = (s \\cup t) \\cap (s' \\cup t)$。由 $t \\subseteq s \\cup t$ 与 $\\mathcal{G}$ 的向上封闭得 $s \\cup t \\in \\mathcal{G}$；再由 $s \\subseteq s \\cup t$ 与 $s \\in \\mathcal{F} \\setminus \\mathcal{G}$ 的定义得 $s \\cup t \\in \\mathcal{F}$，同理 $s' \\cup t \\in \\mathcal{F}$；由 $\\mathcal{F}$ 的交封闭得 $(s \\cup t) \\cap (s' \\cup t) = t \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instSDiff {α : Type*} : SDiff (Filter α)"
+      },
+      "source": "instSDiff L246"
+    },
+    {
+      "id": "U038",
+      "kind": "theorem",
+      "title": "滤子的 Heyting 否定",
+      "section": "S3",
+      "statement": "对 $\\alpha$ 上的滤子 $\\mathcal{F}$，其 Heyting 否定（余 Heyting 否定）定义为 $\\neg \\mathcal{F} = \\mathcal{P}_{(\\ker \\mathcal{F})^{\\mathrm{c}}}$：以核的补集为主集合的主滤子。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：取核 $\\ker \\mathcal{F}$，再取其余集的主滤子。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instHNot {α : Type*} : HNot (Filter α)"
+      },
+      "source": "instHNot L259"
+    },
+    {
+      "id": "U039",
+      "kind": "theorem",
+      "title": "相对补的属于判据",
+      "section": "S3",
+      "statement": "对滤子 $\\mathcal{F}, \\mathcal{G}$ 与子集 $s$，$s \\in \\mathcal{F} \\setminus \\mathcal{G}$ 当且仅当对每个 $t \\in \\mathcal{G}$，若 $s \\subseteq t$ 则 $t \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按相对补滤子的定义，其集合族是 $\\{s \\mid \\forall t \\in \\mathcal{G},\\ s \\subseteq t \\to t \\in \\mathcal{F}\\}$，故属于关系按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.mem_sdiff {α : Type*} {f g : Filter α} {s : Set α} : s ∈ f \\ g ↔ ∀ t ∈ g, s ⊆ t → t ∈ f"
+      },
+      "source": "mem_sdiff L262"
+    },
+    {
+      "id": "U040",
+      "kind": "theorem",
+      "title": "否定的展开式",
+      "section": "S3",
+      "statement": "对滤子 $\\mathcal{F}$，$\\neg \\mathcal{F} = \\mathcal{P}_{(\\ker \\mathcal{F})^{\\mathrm{c}}}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按 Heyting 否定的定义，$\\neg \\mathcal{F}$ 就是核的补集的主滤子；故等式按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected theorem Filter.hnot_def {α : Type*} {f : Filter α} : ￢f = 𝓟 f.kerᶜ"
+      },
+      "source": "hnot_def L264"
+    },
+    {
+      "id": "U041",
+      "kind": "definition",
+      "title": "非平凡滤子类",
+      "section": "S4",
+      "statement": "对 $\\alpha$ 上的滤子 $\\mathcal{F}$，命题 $\\mathrm{NeBot}(\\mathcal{F})$ 说 $\\mathcal{F}$ 是非平凡滤子，定义为 $\\mathcal{F} \\ne \\bot$。它是一个类，由一个字段组成：$\\mathcal{F} \\ne \\bot$（等价地，空集不属于 $\\mathcal{F}$）。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "这是类的定义：字段为 $\\mathcal{F} \\ne \\bot$。定义本身无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "class Filter.NeBot {α : Type*} (f : Filter α) : Prop where\n  ne' : f ≠ ⊥"
+      },
+      "source": "NeBot L270"
+    },
+    {
+      "id": "U042",
+      "kind": "theorem",
+      "title": "非平凡性的等价刻画",
+      "section": "S4",
+      "statement": "对 $\\alpha$ 上的滤子 $\\mathcal{F}$，$\\mathrm{NeBot}(\\mathcal{F})$ 当且仅当 $\\mathcal{F} \\ne \\bot$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "若 $\\mathrm{NeBot}(\\mathcal{F})$，取其字段得 $\\mathcal{F} \\ne \\bot$。反之，若 $\\mathcal{F} \\ne \\bot$，以该证明作为字段构造 $\\mathrm{NeBot}(\\mathcal{F})$。两个方向合起来得等价。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.neBot_iff {α : Type*} {f : Filter α} : Filter.NeBot f ↔ f ≠ ⊥"
+      },
+      "source": "neBot_iff L275"
+    },
+    {
+      "id": "U043",
+      "kind": "definition",
+      "title": "最终成立（eventually）",
+      "section": "S4",
+      "statement": "设 $p$ 是 $\\alpha$ 上的谓词，$\\mathcal{F}$ 是 $\\alpha$ 上的滤子。命题“$p$ 沿 $\\mathcal{F}$ 最终成立”，记作 $\\forall^{\\mathcal{F}} x,\\ p(x)$，定义为集合 $\\{x \\mid p(x)\\}$ 属于 $\\mathcal{F}$：$\\forall^{\\mathcal{F}} x,\\ p(x) \\iff \\{x \\mid p(x)\\} \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：最终成立就是把真值集 $\\{x \\mid p(x)\\}$ 送进滤子 $\\mathcal{F}$。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.Eventually {α : Type*} (p : α → Prop) (f : Filter α) : Prop"
+      },
+      "source": "Eventually L280"
+    },
+    {
+      "id": "U044",
+      "kind": "definition",
+      "title": "频繁成立（frequently）",
+      "section": "S4",
+      "statement": "设 $p$ 是 $\\alpha$ 上的谓词，$\\mathcal{F}$ 是 $\\alpha$ 上的滤子。命题“$p$ 沿 $\\mathcal{F}$ 频繁成立”，记作 $\\exists^{\\mathcal{F}} x,\\ p(x)$，定义为并非最终所有点都不满足 $p$：$\\exists^{\\mathcal{F}} x,\\ p(x) \\iff \\neg\\,\\forall^{\\mathcal{F}} x,\\ \\neg p(x)$；等价地，$\\{x \\mid \\neg p(x)\\} \\notin \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：频繁成立是“最终不成立”的否定；按最终成立的定义，即 $\\neg(\\{x \\mid \\neg p(x)\\} \\in \\mathcal{F})$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.Frequently {α : Type*} (p : α → Prop) (f : Filter α) : Prop"
+      },
+      "source": "Frequently L288"
+    },
+    {
+      "id": "U045",
+      "kind": "definition",
+      "title": "最终相等（函数）",
+      "section": "S4",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$f, g : \\alpha \\to \\beta$ 为函数。称 $f$ 与 $g$ 沿 $\\mathcal{F}$ 最终相等，记作 $f =^{\\mathcal{F}} g$，定义为集合 $\\{x \\mid f(x) = g(x)\\}$ 属于 $\\mathcal{F}$，即 $\\forall^{\\mathcal{F}} x,\\ f(x) = g(x)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：最终相等即谓词 $x \\mapsto (f(x) = g(x))$ 沿 $\\mathcal{F}$ 最终成立。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.EventuallyEq {α β : Type*} (l : Filter α) (f g : α → β) : Prop"
+      },
+      "source": "EventuallyEq L296"
+    },
+    {
+      "id": "U046",
+      "kind": "definition",
+      "title": "最终不超过（函数）",
+      "section": "S4",
+      "statement": "设 $\\beta$ 带有二元关系 $\\le$，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$f, g : \\alpha \\to \\beta$。称 $f$ 沿 $\\mathcal{F}$ 最终不超过 $g$，记作 $f \\le^{\\mathcal{F}} g$，定义为 $\\{x \\mid f(x) \\le g(x)\\} \\in \\mathcal{F}$，即 $\\forall^{\\mathcal{F}} x,\\ f(x) \\le g(x)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：最终不超过即谓词 $x \\mapsto (f(x) \\le g(x))$ 沿 $\\mathcal{F}$ 最终成立。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "@[to_dual self (reorder := f g)] def Filter.EventuallyLE {α β : Type*} [LE β] (l : Filter α) (f g : α → β) : Prop"
+      },
+      "source": "EventuallyLE L301"
+    },
+    {
+      "id": "U047",
+      "kind": "definition",
+      "title": "最终相等（集合）",
+      "section": "S4",
+      "statement": "设 $s, t$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。称 $s$ 与 $t$ 沿 $\\mathcal{F}$ 最终相等，定义为集合 $\\{x \\mid (x \\in s \\leftrightarrow x \\in t)\\}$ 属于 $\\mathcal{F}$；即把示性谓词 $x \\mapsto x \\in s$ 与 $x \\mapsto x \\in t$ 视为函数后的最终相等。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：最终相等是函数情形沿同一滤子应用于示性谓词 $x \\mapsto x \\in s$ 与 $x \\mapsto x \\in t$。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.EventuallyEqSet {α : Type*} (l : Filter α) (s t : Set α) : Prop"
+      },
+      "source": "EventuallyEqSet L309"
+    },
+    {
+      "id": "U048",
+      "kind": "definition",
+      "title": "最终包含（集合）",
+      "section": "S4",
+      "statement": "设 $s, t$ 为 $\\alpha$ 的子集，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。称 $s$ 沿 $\\mathcal{F}$ 最终包含于 $t$，定义为集合 $\\{x \\mid x \\in s \\to x \\in t\\}$ 属于 $\\mathcal{F}$；即示性谓词 $x \\mapsto x \\in s$ 沿 $\\mathcal{F}$ 最终不超过 $x \\mapsto x \\in t$（命题之间的序取蕴含）。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：最终包含是最终不超过在示性谓词上的实例，命题之间的 $\\le$ 就是蕴含。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.EventuallySubset {α : Type*} (l : Filter α) (s t : Set α) : Prop"
+      },
+      "source": "EventuallySubset L317"
+    },
+    {
+      "id": "U049",
+      "kind": "definition",
+      "title": "滤子的前推",
+      "section": "S5",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$m : \\alpha \\to \\beta$。$\\mathcal{F}$ 沿 $m$ 的前推（像滤子）$m_*\\mathcal{F}$ 是 $\\beta$ 上的滤子，其集合族为 $\\{s \\mid m^{-1}(s) \\in \\mathcal{F}\\}$：$\\beta$ 的子集 $s$ 属于前推滤子当且仅当 $m^{-1}(s)$ 属于 $\\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：$m^{-1}(\\beta) = \\alpha \\in \\mathcal{F}$。向上封闭：若 $m^{-1}(x) \\in \\mathcal{F}$ 且 $x \\subseteq y$，则 $m^{-1}(x) \\subseteq m^{-1}(y)$，故由 $\\mathcal{F}$ 的向上封闭得 $m^{-1}(y) \\in \\mathcal{F}$。交封闭：$m^{-1}(x \\cap y) = m^{-1}(x) \\cap m^{-1}(y)$，由 $m^{-1}(x), m^{-1}(y) \\in \\mathcal{F}$ 及 $\\mathcal{F}$ 的交封闭得 $m^{-1}(x \\cap y) \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.map {α β : Type*} (m : α → β) (f : Filter α) : Filter β"
+      },
+      "source": "map L412"
+    },
+    {
+      "id": "U050",
+      "kind": "definition",
+      "title": "沿滤子收敛（Tendsto）",
+      "section": "S5",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$\\mathcal{G}$ 为 $\\beta$ 上的滤子，$f : \\alpha \\to \\beta$。命题 $\\mathrm{Tendsto}(f, \\mathcal{F}, \\mathcal{G})$（$f$ 沿 $\\mathcal{F}$ 收敛到 $\\mathcal{G}$）定义为前推滤子满足 $f_*\\mathcal{F} \\le \\mathcal{G}$；按偏序的展开，这等价于：对每个 $t \\in \\mathcal{G}$ 有 $f^{-1}(t) \\in \\mathcal{F}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：收敛是前推与目标滤子之间的序关系 $f_*\\mathcal{F} \\le \\mathcal{G}$。由滤子偏序的展开（U024），它等价于对每个 $t \\in \\mathcal{G}$ 有 $f^{-1}(t) \\in \\mathcal{F}$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.Tendsto {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β)"
+      },
+      "source": "Tendsto L421"
+    },
+    {
+      "id": "U051",
+      "kind": "definition",
+      "title": "滤子的拉回",
+      "section": "S5",
+      "statement": "设 $m : \\alpha \\to \\beta$，$\\mathcal{G}$ 为 $\\beta$ 上的滤子。拉回 $m^*\\mathcal{G}$ 是 $\\alpha$ 上的滤子，其集合族为 $\\{s \\mid \\exists t \\in \\mathcal{G},\\ m^{-1}(t) \\subseteq s\\}$：$s$ 属于拉回滤子当且仅当存在 $\\mathcal{G}$ 中的集合 $t$，使 $m^{-1}(t) \\subseteq s$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：取 $t = \\beta \\in \\mathcal{G}$，则 $m^{-1}(\\beta) = \\alpha \\subseteq \\alpha$。向上封闭：若 $m^{-1}(t) \\subseteq s$ 且 $s \\subseteq s'$，则 $m^{-1}(t) \\subseteq s'$，取同一 $t$。交封闭：若 $m^{-1}(a) \\subseteq s$ 与 $m^{-1}(b) \\subseteq s'$ 分别由 $a, b \\in \\mathcal{G}$ 见证，则 $a \\cap b \\in \\mathcal{G}$ 且 $m^{-1}(a \\cap b) = m^{-1}(a) \\cap m^{-1}(b) \\subseteq s \\cap s'$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.comap {α β : Type*} (m : α → β) (f : Filter β) : Filter α"
+      },
+      "source": "comap L432"
+    },
+    {
+      "id": "U052",
+      "kind": "definition",
+      "title": "两滤子的余积",
+      "section": "S5",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$\\mathcal{G}$ 为 $\\beta$ 上的滤子。余积 $\\mathcal{F} \\oplus \\mathcal{G}$ 是 $\\alpha \\times \\beta$ 上的滤子，定义为两个坐标投影拉回的上确界：$\\mathcal{F} \\oplus \\mathcal{G} = (\\pi_1^*\\mathcal{F}) \\vee (\\pi_2^*\\mathcal{G})$，其中 $\\pi_1 : \\alpha \\times \\beta \\to \\alpha$ 与 $\\pi_2 : \\alpha \\times \\beta \\to \\beta$ 为坐标投影。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：取第一坐标投影的拉回与第二坐标投影的拉回，再取上确界。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.coprod {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)"
+      },
+      "source": "coprod L440"
+    },
+    {
+      "id": "U053",
+      "kind": "theorem",
+      "title": "两滤子的积",
+      "section": "S5",
+      "statement": "对 $\\alpha$ 上的滤子 $\\mathcal{F}$ 与 $\\beta$ 上的滤子 $\\mathcal{G}$，积滤子 $\\mathcal{F} \\times \\mathcal{G}$ 是 $\\alpha \\times \\beta$ 上的滤子，定义为两个坐标投影拉回的交：$\\mathcal{F} \\times \\mathcal{G} = (\\pi_1^*\\mathcal{F}) \\sqcap (\\pi_2^*\\mathcal{G})$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：取两个坐标投影的拉回，再取它们的交（下确界）。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instSProd {α β : Type*} : SProd (Filter α) (Filter β) (Filter (α × β))"
+      },
+      "source": "instSProd L445"
+    },
+    {
+      "id": "U054",
+      "kind": "theorem",
+      "title": "积滤子等于坐标拉回之交",
+      "section": "S5",
+      "statement": "对 $\\alpha$ 上的滤子 $\\mathcal{F}$ 与 $\\beta$ 上的滤子 $\\mathcal{G}$，有 $\\mathcal{F} \\times \\mathcal{G} = (\\pi_1^*\\mathcal{F}) \\sqcap (\\pi_2^*\\mathcal{G})$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "按积滤子的定义，左边就是两个坐标投影拉回的交，与右边相同，故等式按定义成立。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "theorem Filter.prod_eq_inf {α β : Type*} (f : Filter α) (g : Filter β) : f ×ˢ g = f.comap Prod.fst ⊓ g.comap Prod.snd"
+      },
+      "source": "prod_eq_inf L448"
+    },
+    {
+      "id": "U055",
+      "kind": "definition",
+      "title": "一族滤子的积滤子",
+      "section": "S6",
+      "statement": "设 $\\iota$ 为指标类型，$(\\alpha_i)_{i \\in \\iota}$ 为一族类型，$(f_i)_{i \\in \\iota}$ 为每个 $i$ 上 $\\alpha_i$ 的滤子。积滤子 $\\prod_i f_i$ 是 $\\prod_i \\alpha_i$ 上的滤子，定义为 $\\bigwedge_i \\pi_i^*(f_i)$，其中 $\\pi_i : \\prod_j \\alpha_j \\to \\alpha_i$ 为第 $i$ 个坐标投影，$\\pi_i^*(f_i)$ 为其拉回。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：对每个坐标求值映射取拉回，再对指标取下确界。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.pi {ι : Type*} {α : ι → Type*} (f : ∀ i, Filter (α i)) : Filter (∀ i, α i)"
+      },
+      "source": "pi L452"
+    },
+    {
+      "id": "U056",
+      "kind": "definition",
+      "title": "滤子上的绑定（bind）",
+      "section": "S6",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$m : \\alpha \\to \\mathrm{Filter}(\\beta)$ 把每个 $a \\in \\alpha$ 送到 $\\beta$ 上的滤子 $m(a)$。绑定 $\\mathcal{F} \\gg m$ 定义为 $\\mathrm{join}(m_*\\mathcal{F})$：先沿 $m$ 把 $\\mathcal{F}$ 前推为滤子的滤子，再取并。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：绑定是前推与并的复合，$\\mathrm{join}(m_*\\mathcal{F})$。源注释指出这一绑定并不产生预期的应用函子结构，正确的应用序列运算见 U057。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.bind {α β : Type*} (f : Filter α) (m : α → Filter β) : Filter β"
+      },
+      "source": "bind L459"
+    },
+    {
+      "id": "U057",
+      "kind": "definition",
+      "title": "应用序列（seq）",
+      "section": "S6",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha \\to \\beta$ 型函数上的滤子，$\\mathcal{G}$ 为 $\\alpha$ 上的滤子。应用序列 $\\mathcal{F} \\star \\mathcal{G}$ 是 $\\beta$ 上的滤子，其集合族为 $\\{s \\mid \\exists u \\in \\mathcal{F},\\ \\exists t \\in \\mathcal{G},\\ \\forall m \\in u,\\ \\forall x \\in t,\\ m(x) \\in s\\}$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "验证三条公理。含全集：取 $u$ 为全体函数、$t = \\alpha$，所有值都在全集中。向上封闭：若 $s$ 由 $u, t$ 见证且 $s \\subseteq s'$，则同一对 $u, t$ 见证 $s'$。交封闭：若 $s$ 由 $u_0, t_0$ 见证、$s'$ 由 $u_1, t_1$ 见证，则 $u_0 \\cap u_1 \\in \\mathcal{F}$、$t_0 \\cap t_1 \\in \\mathcal{G}$，且对 $m \\in u_0 \\cap u_1$、$x \\in t_0 \\cap t_1$ 有 $m(x) \\in s \\cap s'$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.seq {α β : Type*} (f : Filter (α → β)) (g : Filter α) : Filter β"
+      },
+      "source": "seq L463"
+    },
+    {
+      "id": "U058",
+      "kind": "definition",
+      "title": "curry 滤子",
+      "section": "S6",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$\\mathcal{G}$ 为 $\\beta$ 上的滤子。滤子 $\\mathrm{curry}(\\mathcal{F}, \\mathcal{G})$ 定义在 $\\alpha \\times \\beta$ 上：$\\mathrm{curry}(\\mathcal{F}, \\mathcal{G}) = \\mathrm{bind}(\\mathcal{F},\\ a \\mapsto (b \\mapsto (a, b))_*\\mathcal{G})$，即对 $\\mathcal{F}$ 作绑定，每个 $a$ 处把 $\\mathcal{G}$ 沿 $b \\mapsto (a, b)$ 前推。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：按 $a$ 绑定，绑定函数为 $a \\mapsto$（沿 $b \\mapsto (a,b)$ 前推的 $\\mathcal{G}$）。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.curry {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)"
+      },
+      "source": "curry L476"
+    },
+    {
+      "id": "U059",
+      "kind": "theorem",
+      "title": "滤子的绑定实例",
+      "section": "S6",
+      "statement": "滤子族带有绑定实例：$\\mathcal{F} \\gg m$ 就是上述定义 $\\mathrm{join}(m_*\\mathcal{F})$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "把 U056 的绑定定义登记为绑定类型类的实例；无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instBind : Bind Filter"
+      },
+      "source": "instBind L479"
+    },
+    {
+      "id": "U060",
+      "kind": "theorem",
+      "title": "滤子的函子实例",
+      "section": "S6",
+      "statement": "滤子族带有函子实例：函子映射由前推给出，即 $m \\mapsto (\\mathcal{F} \\mapsto m_*\\mathcal{F})$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "把 U049 的前推定义登记为函子类型类的映射；无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "instance Filter.instFunctor : Functor Filter"
+      },
+      "source": "instFunctor L482"
+    },
+    {
+      "id": "U061",
+      "kind": "definition",
+      "title": "滤子的提升（lift）",
+      "section": "S6",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$g$ 把每个 $\\alpha$ 的子集送到 $\\beta$ 上的滤子。提升 $\\mathrm{lift}(\\mathcal{F}, g)$ 是 $\\beta$ 上的滤子，定义为 $\\bigwedge_{s \\in \\mathcal{F}} g(s)$：对 $\\mathcal{F}$ 中的集合 $s$ 取下确界。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：对所有属于 $\\mathcal{F}$ 的集合 $s$ 取下确界 $\\bigwedge_{s \\in \\mathcal{F}} g(s)$。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.lift {α β : Type*} (f : Filter α) (g : Set α → Filter β)"
+      },
+      "source": "lift L486"
+    },
+    {
+      "id": "U062",
+      "kind": "definition",
+      "title": "集合映射诱导的提升（lift'）",
+      "section": "S6",
+      "statement": "设 $\\mathcal{F}$ 为 $\\alpha$ 上的滤子，$h$ 把 $\\alpha$ 的子集送到 $\\beta$ 的子集。提升 $\\mathrm{lift}'(\\mathcal{F}, h)$ 定义为 $\\mathrm{lift}(\\mathcal{F}, \\mathcal{P} \\circ h)$：对每个 $s \\in \\mathcal{F}$ 取主滤子 $\\mathcal{P}_{h(s)}$，再对 $s \\in \\mathcal{F}$ 取下确界。它可看作前推的推广。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：把 $g$ 取为主滤子映射 $s \\mapsto \\mathcal{P}_{h(s)}$，代入 U061 的提升定义。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "protected def Filter.lift' {α β : Type*} (f : Filter α) (h : Set α → Set β)"
+      },
+      "source": "lift' L491"
+    },
+    {
+      "id": "U063",
+      "kind": "definition",
+      "title": "最终有界性",
+      "section": "S7",
+      "statement": "设 $r$ 为 $\\alpha$ 上的二元关系，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。称 $\\mathcal{F}$ 关于 $r$ 最终有界，记作 $\\mathrm{IsBounded}(r, \\mathcal{F})$，若存在 $b \\in \\alpha$ 使 $r(x, b)$ 对 $\\mathcal{F}$-最终的所有 $x$ 成立：$\\exists b,\\ \\forall^{\\mathcal{F}} x,\\ r(x, b)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：存在统一的界 $b$，使 $x \\mapsto r(x, b)$ 沿 $\\mathcal{F}$ 最终成立。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.IsBounded {α : Type*} (r : α → α → Prop) (f : Filter α)"
+      },
+      "source": "IsBounded L497"
+    },
+    {
+      "id": "U064",
+      "kind": "definition",
+      "title": "沿映射的最终有界性",
+      "section": "S7",
+      "statement": "设 $r$ 为 $\\alpha$ 上的二元关系，$\\mathcal{F}$ 为 $\\beta$ 上的滤子，$u : \\beta \\to \\alpha$。称 $u$ 沿 $\\mathcal{F}$ 关于 $r$ 最终有界，记作 $\\mathrm{IsBoundedUnder}(r, \\mathcal{F}, u)$，若 $u_*\\mathcal{F}$ 关于 $r$ 最终有界；按定义展开即 $\\exists b \\in \\alpha,\\ \\forall^{\\mathcal{F}} x,\\ r(u(x), b)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：$\\mathrm{IsBoundedUnder}(r, \\mathcal{F}, u)$ 就是 $\\mathrm{IsBounded}(r, u_*\\mathcal{F})$。按前推的属于判据，$\\forall^{u_*\\mathcal{F}} y,\\ r(y, b) \\iff \\forall^{\\mathcal{F}} x,\\ r(u(x), b)$，故定义展开为 $\\exists b,\\ \\forall^{\\mathcal{F}} x,\\ r(u(x), b)$。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.IsBoundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)"
+      },
+      "source": "IsBoundedUnder L502"
+    },
+    {
+      "id": "U065",
+      "kind": "definition",
+      "title": "余有界性（频繁有界）",
+      "section": "S7",
+      "statement": "设 $r$ 为 $\\alpha$ 上的二元关系，$\\mathcal{F}$ 为 $\\alpha$ 上的滤子。称 $\\mathcal{F}$ 关于 $r$ 余有界（亦称频繁有界），记作 $\\mathrm{IsCobounded}(r, \\mathcal{F})$，若存在 $b \\in \\alpha$，使得对每个 $a \\in \\alpha$：若 $r(x, a)$ 对 $\\mathcal{F}$-最终的所有 $x$ 成立，则 $r(b, a)$ 成立。即 $\\exists b,\\ \\forall a,\\ (\\forall^{\\mathcal{F}} x,\\ r(x, a)) \\to r(b, a)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：存在 $b \\in \\alpha$，使得对每个 $a \\in \\alpha$，只要 $r(x, a)$ 沿 $\\mathcal{F}$ 最终成立，就有 $r(b, a)$。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.IsCobounded {α : Type*} (r : α → α → Prop) (f : Filter α)"
+      },
+      "source": "IsCobounded L515"
+    },
+    {
+      "id": "U066",
+      "kind": "definition",
+      "title": "沿映射的余有界性",
+      "section": "S7",
+      "statement": "设 $r$ 为 $\\alpha$ 上的二元关系，$\\mathcal{F}$ 为 $\\beta$ 上的滤子，$u : \\beta \\to \\alpha$。称 $u$ 沿 $\\mathcal{F}$ 关于 $r$ 余有界，记作 $\\mathrm{IsCoboundedUnder}(r, \\mathcal{F}, u)$，若 $u_*\\mathcal{F}$ 关于 $r$ 余有界，即 $\\exists b \\in \\alpha,\\ \\forall a,\\ (\\forall^{\\mathcal{F}} x,\\ r(u(x), a)) \\to r(b, a)$。",
+      "proof": {
+        "provenance": "MNL from local Lean proof script",
+        "body": "定义：$\\mathrm{IsCoboundedUnder}(r, \\mathcal{F}, u)$ 就是 $\\mathrm{IsCobounded}(r, u_*\\mathcal{F})$，再按前推的属于判据展开。无需证明。"
+      },
+      "lean": {
+        "label": "Lean evidence (folded)",
+        "code": "def Filter.IsCoboundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)"
+      },
+      "source": "IsCoboundedUnder L521"
+    }
+  ]
+}

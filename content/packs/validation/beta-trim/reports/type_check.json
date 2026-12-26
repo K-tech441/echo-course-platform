@@ -1,0 +1,148 @@
+{
+  "pairs": [
+    {
+      "id": "U001",
+      "source": "MeasureTheory.Measure.trim",
+      "local": "BetaTrim.measureTrim"
+    },
+    {
+      "id": "U002",
+      "source": "MeasureTheory.trim_eq_self",
+      "local": "BetaTrim.trim_eq_self"
+    },
+    {
+      "id": "U003",
+      "source": "MeasureTheory.toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "local": "BetaTrim.toOuterMeasure_trim_eq_trim_toOuterMeasure"
+    },
+    {
+      "id": "U004",
+      "source": "MeasureTheory.zero_trim",
+      "local": "BetaTrim.zero_trim"
+    },
+    {
+      "id": "U005",
+      "source": "MeasureTheory.trim_measurableSet_eq",
+      "local": "BetaTrim.trim_measurableSet_eq"
+    },
+    {
+      "id": "U006",
+      "source": "MeasureTheory.le_trim",
+      "local": "BetaTrim.le_trim"
+    },
+    {
+      "id": "U007",
+      "source": "MeasureTheory.trim_eq_map",
+      "local": "BetaTrim.trim_eq_map"
+    },
+    {
+      "id": "U008",
+      "source": "MeasureTheory.map_trim_comap",
+      "local": "BetaTrim.map_trim_comap"
+    },
+    {
+      "id": "U009",
+      "source": "MeasureTheory.trim_comap_apply",
+      "local": "BetaTrim.trim_comap_apply"
+    },
+    {
+      "id": "U010",
+      "source": "MeasureTheory.ae_map_iff_ae_trim",
+      "local": "BetaTrim.ae_map_iff_ae_trim"
+    },
+    {
+      "id": "U011",
+      "source": "MeasureTheory.trim_add",
+      "local": "BetaTrim.trim_add"
+    },
+    {
+      "id": "U012",
+      "source": "MeasureTheory.measure_eq_zero_of_trim_eq_zero",
+      "local": "BetaTrim.measure_eq_zero_of_trim_eq_zero"
+    },
+    {
+      "id": "U013",
+      "source": "MeasureTheory.measure_trim_toMeasurable_eq_zero",
+      "local": "BetaTrim.measure_trim_toMeasurable_eq_zero"
+    },
+    {
+      "id": "U014",
+      "source": "MeasureTheory.ae_of_ae_trim",
+      "local": "BetaTrim.ae_of_ae_trim"
+    },
+    {
+      "id": "U015",
+      "source": "MeasureTheory.ae_eq_of_ae_eq_trim",
+      "local": "BetaTrim.ae_eq_of_ae_eq_trim"
+    },
+    {
+      "id": "U016",
+      "source": "MeasureTheory.ae_le_of_ae_le_trim",
+      "local": "BetaTrim.ae_le_of_ae_le_trim"
+    },
+    {
+      "id": "U017",
+      "source": "MeasureTheory.trim_trim",
+      "local": "BetaTrim.trim_trim"
+    },
+    {
+      "id": "U018",
+      "source": "MeasureTheory.restrict_trim",
+      "local": "BetaTrim.restrict_trim"
+    },
+    {
+      "id": "U019",
+      "source": "MeasureTheory.measure_spanningSets_trim_lt_top",
+      "local": "BetaTrim.measure_spanningSets_trim_lt_top"
+    },
+    {
+      "id": "U020",
+      "source": "MeasureTheory.instIsFiniteMeasureRestrictSpanningSetsTrim",
+      "local": "BetaTrim.isFiniteMeasure_restrict_spanningSets_trim"
+    },
+    {
+      "id": "U021",
+      "source": "MeasureTheory.isFiniteMeasure_trim",
+      "local": "BetaTrim.isFiniteMeasure_trim"
+    },
+    {
+      "id": "U022",
+      "source": "MeasureTheory.sigmaFiniteTrim_mono",
+      "local": "BetaTrim.sigmaFiniteTrim_mono"
+    },
+    {
+      "id": "U023",
+      "source": "MeasureTheory.SigmaFinite.of_trim",
+      "local": "BetaTrim.SigmaFinite.of_trim"
+    },
+    {
+      "id": "U024",
+      "source": "MeasureTheory.sigmaFinite_trim_bot_iff",
+      "local": "BetaTrim.sigmaFinite_trim_bot_iff"
+    },
+    {
+      "id": "U025",
+      "source": "MeasureTheory.Measure.AbsolutelyContinuous.trim",
+      "local": "BetaTrim.Measure.AbsolutelyContinuous.trim"
+    },
+    {
+      "id": "U026",
+      "source": "ae_eq_trim_of_measurable",
+      "local": "BetaTrim.ae_eq_trim_of_measurable"
+    }
+  ],
+  "skipped": [],
+  "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check\\Check.lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+  "runs": [
+    {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check\\Check.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Check.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [1754/1755] Replayed All\nwarning: All.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1755/1755] Replayed Check\nwarning: Check.lean: imports `Mathlib.MeasureTheory.Measure.Trim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.trim vs BetaTrim.measureTrim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_eq_self vs BetaTrim.trim_eq_self\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.toOuterMeasure_trim_eq_trim_toOuterMeasure vs BetaTrim.toOuterMeasure_trim_eq_trim_toOuterMeasure\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.zero_trim vs BetaTrim.zero_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_measurableSet_eq vs BetaTrim.trim_measurableSet_eq\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.le_trim vs BetaTrim.le_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_eq_map vs BetaTrim.trim_eq_map\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.map_trim_comap vs BetaTrim.map_trim_comap\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_comap_apply vs BetaTrim.trim_comap_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.ae_map_iff_ae_trim vs BetaTrim.ae_map_iff_ae_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_add vs BetaTrim.trim_add\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.measure_eq_zero_of_trim_eq_zero vs BetaTrim.measure_eq_zero_of_trim_eq_zero\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.measure_trim_toMeasurable_eq_zero vs BetaTrim.measure_trim_toMeasurable_eq_zero\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.ae_of_ae_trim vs BetaTrim.ae_of_ae_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.ae_eq_of_ae_eq_trim vs BetaTrim.ae_eq_of_ae_eq_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.ae_le_of_ae_le_trim vs BetaTrim.ae_le_of_ae_le_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.trim_trim vs BetaTrim.trim_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.restrict_trim vs BetaTrim.restrict_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.measure_spanningSets_trim_lt_top vs BetaTrim.measure_spanningSets_trim_lt_top\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.instIsFiniteMeasureRestrictSpanningSetsTrim vs BetaTrim.isFiniteMeasure_restrict_spanningSets_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.isFiniteMeasure_trim vs BetaTrim.isFiniteMeasure_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.sigmaFiniteTrim_mono vs BetaTrim.sigmaFiniteTrim_mono\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.SigmaFinite.of_trim vs BetaTrim.SigmaFinite.of_trim\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.sigmaFinite_trim_bot_iff vs BetaTrim.sigmaFinite_trim_bot_iff\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.AbsolutelyContinuous.trim vs BetaTrim.Measure.AbsolutelyContinuous.trim\ninfo: Check.lean:7:0: TYPE_OK: ae_eq_trim_of_measurable vs BetaTrim.ae_eq_trim_of_measurable\ninfo: Check.lean:7:0: TYPE_CHECK_OK: 26 pairs, skipped=0\nBuild completed successfully (1755 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n"
+    }
+  ],
+  "all_exit_zero": true
+}

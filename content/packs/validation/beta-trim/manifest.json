@@ -1,0 +1,18 @@
+{
+ "module": "Mathlib.MeasureTheory.Measure.Trim",
+ "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\Trim.lean",
+ "lean_project": "D:\\lean\\munkres_lean",
+ "lake": "D:\\lean\\elan\\bin\\lake.exe",
+ "source_import": "Mathlib.MeasureTheory.Measure.Trim",
+ "all_lean": "proof_loop/lean/All.lean",
+ "lean_files": [
+  "proof_loop/lean/AE.lean",
+  "proof_loop/lean/AbsoluteContinuity.lean",
+  "proof_loop/lean/All.lean",
+  "proof_loop/lean/Basic.lean",
+  "proof_loop/lean/Finite.lean",
+  "proof_loop/lean/MapComap.lean",
+  "proof_loop/lean/Restrict.lean"
+ ],
+ "units": "units.json"
+}

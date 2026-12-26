@@ -1,0 +1,1758 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.Trim",
+  "units": [
+    {
+      "id": "U001",
+      "source_name": "Measure.trim",
+      "full_name": "MeasureTheory.Measure.trim",
+      "local_name": "BetaTrim.measureTrim",
+      "kind": "def",
+      "line": 36,
+      "source": "L36",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0)",
+      "statement_formal": "{α : Type*} → {m m0 : MeasurableSpace α} → @Measure α m0 → m ≤ m0 → @Measure α m",
+      "type": "{α : Type*} → {m m0 : MeasurableSpace α} → @Measure α m0 → m ≤ m0 → @Measure α m",
+      "statement_nl": "设 α 为集合，$\\mathcal{M}$⊆$\\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。μ 到 $\\mathcal{M}$ 的限制测度 $\\mu\\upharpoonright\\mathcal{M}$ 定义为：把 μ 的外测度 $\\mu^{\\mathrm{out}}$ 限制到 $\\mathcal{M}$ 后，按 Carathéodory 方式构造出的测度。",
+      "docstring": "Restriction of a measure to a sub-σ-algebra. It is common to see a measure `μ` on a measurable space structure `m0` as being also a measure on any `m ≤ m0`. Since measures in mathlib have to be trimmed to the measurable space, `μ` itself cannot be a measure on `m`, hence the definition of `μ.trim hm`. This notion is related to `OuterMeasure.trim`, see the lemma `toOuterMeasure_trim_eq_trim_toOuterMeasure`.",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [],
+      "type_deps": [],
+      "proof_deps": [],
+      "role": "uncertain",
+      "stage2_role": "math_core",
+      "notes": "源码为 noncomputable def；本地名称 measureTrim，避免与导入的 OuterMeasure.trim 的点记法冲突。",
+      "title_nl": "测度到子 σ-代数的限制",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "设 α 为集合，$\\mathcal{M}$⊆$\\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。记 $\\mu^{\\mathrm{out}}$ 为 μ 诱导的外测度。由于 $\\mathcal{M}$⊆$\\mathcal{M}_0$，而 $\\mathcal{M}_0$ 包含于 $\\mu^{\\mathrm{out}}$ 的 Carathéodory σ-代数，故 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}$ 上满足 Carathéodory 可测性条件。于是把 $\\mu^{\\mathrm{out}}$ 限制到 $\\mathcal{M}$ 后可构造一个测度，记为 $\\mu\\upharpoonright\\mathcal{M}$；这就是本单元定义的 μ 到 $\\mathcal{M}$ 的限制测度。",
+      "compile_status": "compiled",
+      "proof_script": "noncomputable\ndef measureTrim {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0) : @Measure α m :=\n  @OuterMeasure.toMeasure α m μ.toOuterMeasure (hm.trans (le_toOuterMeasure_caratheodory μ))",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.measureTrim",
+      "steps": [
+        {
+          "kind": "formation",
+          "rule": "Measure.trim",
+          "rule_nl": "由外测度限制构造测度",
+          "premises": [
+            "𝓜⊆𝓜₀",
+            "μ 为 (α,𝓜₀) 上的测度"
+          ],
+          "conclusion": "μ↾𝓜 是 (α,𝓜) 上的测度"
+        }
+      ]
+    },
+    {
+      "id": "U002",
+      "source_name": "trim_eq_self",
+      "full_name": "MeasureTheory.trim_eq_self",
+      "local_name": "BetaTrim.trim_eq_self",
+      "kind": "theorem",
+      "line": 40,
+      "source": "L40",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} [MeasurableSpace α] {μ : Measure α}",
+      "statement_formal": "∀ {α : Type*} [MeasurableSpace α] {μ : Measure α}, μ.trim le_rfl = μ",
+      "type": "∀ {α : Type*} [MeasurableSpace α] {μ : Measure α}, μ.trim le_rfl = μ",
+      "statement_nl": "设 α 为集合，$\\mathcal{M}_0$ 为 α 上的 σ-代数，μ 为 (α,$\\mathcal{M}_0$) 上的测度。则 μ 到 $\\mathcal{M}_0$ 的限制测度就是 μ 本身：$\\mu\\upharpoonright\\mathcal{M}_0$=μ。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [
+        "simp"
+      ],
+      "generated": [],
+      "direct_deps": [
+        "U001"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制到原 σ-代数等于自身",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "测度由其在可测集上的取值决定，故只需对 $\\mathcal{M}_0$-可测集 s 验证 $\\mu\\upharpoonright\\mathcal{M}_0$ 与 μ 的取值相等。由定义，$\\mu\\upharpoonright\\mathcal{M}_0$ 是外测度 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}_0$ 上构造的测度；由可测集上的取值公式，s 可测时 ($\\mu\\upharpoonright\\mathcal{M}_0$)(s)=$\\mu^{\\mathrm{out}}$(s)。而 μ(s)=$\\mu^{\\mathrm{out}}$(s)。因此 $\\mu\\upharpoonright\\mathcal{M}_0$=μ。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_eq_self [MeasurableSpace α] {μ : Measure α} : measureTrim μ le_rfl = μ := by\n  refine Measure.ext fun s hs => ?_\n  rw [measureTrim, toMeasure_apply (m := μ.toOuterMeasure) (h := _) hs,\n    Measure.coe_toOuterMeasure]",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.trim_eq_self",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "s 为 𝓜₀-可测集"
+          ],
+          "conclusion": "(μ↾𝓜₀)(s)=μ(s)"
+        },
+        {
+          "kind": "computation",
+          "rule": "Measure.trim",
+          "rule_nl": "展开限制测度定义",
+          "premises": [],
+          "conclusion": "(μ↾𝓜₀)(s)=μ^{out}(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "OuterMeasure.toMeasure_apply",
+          "rule_nl": "可测集上构造测度取原外测度值",
+          "premises": [
+            "s 为 𝓜₀-可测集"
+          ],
+          "conclusion": "(μ↾𝓜₀)(s)=μ^{out}(s)"
+        },
+        {
+          "kind": "equality",
+          "rule": "Measure.coe_toOuterMeasure",
+          "rule_nl": "测度取值即外测度取值",
+          "premises": [],
+          "conclusion": "μ^{out}(s)=μ(s)"
+        }
+      ]
+    },
+    {
+      "id": "U003",
+      "source_name": "toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "full_name": "MeasureTheory.toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "local_name": "BetaTrim.toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "kind": "theorem",
+      "line": 45,
+      "source": "L45",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0), @Measure.toOuterMeasure α m (μ.trim hm) = @OuterMeasure.trim α m μ.toOuterMeasure",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0), @Measure.toOuterMeasure α m (μ.trim hm) = @OuterMeasure.trim α m μ.toOuterMeasure",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。$\\mu\\upharpoonright\\mathcal{M}$ 所对应的外测度等于 μ 的外测度限制到 $\\mathcal{M}$： $(\\mu\\upharpoonright\\mathcal{M})^{\\mathrm{out}}$=$(\\mu^{\\mathrm{out}})\\upharpoonright\\mathcal{M}$。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度的外测度等于外测度的限制",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义：它是由外测度 $\\mu^{\\mathrm{out}}$ 在 $\\mathcal{M}$ 上构造的测度。按构造，该测度所对应的外测度等于原外测度限制到 $\\mathcal{M}$，即 $(\\mu\\upharpoonright\\mathcal{M})^{\\mathrm{out}}$=$(\\mu^{\\mathrm{out}})\\upharpoonright\\mathcal{M}$。",
+      "compile_status": "compiled",
+      "proof_script": "theorem toOuterMeasure_trim_eq_trim_toOuterMeasure {m m0 : MeasurableSpace α}\n    (μ : @Measure α m0) (hm : m ≤ m0) :\n    @Measure.toOuterMeasure α m (measureTrim μ hm) = @OuterMeasure.trim α m μ.toOuterMeasure := by\n  rw [measureTrim, toMeasure_toOuterMeasure (ms := m)]",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "Measure.trim",
+          "rule_nl": "展开限制测度定义",
+          "premises": [],
+          "conclusion": "μ↾𝓜 是由 μ^{out} 在 𝓜 上构造的测度"
+        },
+        {
+          "kind": "derived",
+          "rule": "OuterMeasure.toMeasure_toOuterMeasure",
+          "rule_nl": "构造测度的外测度等于原外测度限制到 σ-代数",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)^{out}=(μ^{out})↾𝓜"
+        }
+      ]
+    },
+    {
+      "id": "U004",
+      "source_name": "zero_trim",
+      "full_name": "MeasureTheory.zero_trim",
+      "local_name": "BetaTrim.zero_trim",
+      "kind": "theorem",
+      "line": 50,
+      "source": "L50",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0), (0 : @Measure α m0).trim hm = (0 : @Measure α m)",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0), (0 : @Measure α m0).trim hm = (0 : @Measure α m)",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。零测度限制到 $\\mathcal{M}$ 仍为零测度：0↾$\\mathcal{M}$=0。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [
+        "simp"
+      ],
+      "generated": [],
+      "direct_deps": [
+        "U001"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "零测度的限制",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀"
+      ],
+      "proof_nl": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义。零测度的外测度是零外测度；零外测度在任意 σ-代数上构造出的测度仍为零测度。因此 0↾$\\mathcal{M}$=0。",
+      "compile_status": "compiled",
+      "proof_script": "theorem zero_trim {m m0 : MeasurableSpace α} (hm : m ≤ m0) :\n    measureTrim (0 : @Measure α m0) hm = (0 : @Measure α m) := by\n  simp [measureTrim, @OuterMeasure.toMeasure_zero _ m]",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.zero_trim",
+      "steps": [
+        {
+          "kind": "automation",
+          "rule": "simp [Measure.trim, OuterMeasure.toMeasure_zero]",
+          "rule_nl": "展开定义并用零外测度构造零测度",
+          "premises": [],
+          "conclusion": "0↾𝓜=0"
+        }
+      ]
+    },
+    {
+      "id": "U005",
+      "source_name": "trim_measurableSet_eq",
+      "full_name": "MeasureTheory.trim_measurableSet_eq",
+      "local_name": "BetaTrim.trim_measurableSet_eq",
+      "kind": "theorem",
+      "line": 53,
+      "source": "L53",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0) (hs : MeasurableSet[m] s)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), @MeasurableSet α m s → μ.trim hm s = μ s",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), @MeasurableSet α m s → μ.trim hm s = μ s",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 是 $\\mathcal{M}$-可测集。则 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度在可测集上的取值",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "s⊆α 为 𝓜-可测集"
+      ],
+      "proof_nl": "设 s 是 $\\mathcal{M}$-可测集。展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义，并用可测集上的取值公式，得 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=$\\mu^{\\mathrm{out}}$(s)。又由 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 也是 $\\mathcal{M}_0$-可测集，故 $\\mu^{\\mathrm{out}}$(s)=μ(s)。因此 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_measurableSet_eq {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α}\n    (hm : m ≤ m0) (hs : @MeasurableSet α m s) : measureTrim μ hm s = μ s := by\n  rw [measureTrim, toMeasure_apply (ms := m) (m := μ.toOuterMeasure) (h := _) hs,\n    Measure.coe_toOuterMeasure]",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.trim_measurableSet_eq",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "Measure.trim",
+          "rule_nl": "展开限制测度定义",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=μ^{out}(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "OuterMeasure.toMeasure_apply",
+          "rule_nl": "可测集上构造测度取原外测度值",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=μ^{out}(s)"
+        },
+        {
+          "kind": "equality",
+          "rule": "Measure.coe_toOuterMeasure",
+          "rule_nl": "μ(s)=μ^{out}(s)",
+          "premises": [
+            "𝓜⊆𝓜₀",
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=μ(s)"
+        }
+      ]
+    },
+    {
+      "id": "U006",
+      "source_name": "le_trim",
+      "full_name": "MeasureTheory.le_trim",
+      "local_name": "BetaTrim.le_trim",
+      "kind": "theorem",
+      "line": 56,
+      "source": "L56",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ s ≤ μ.trim hm s",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ s ≤ μ.trim hm s",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 任意。则 μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "原测度不超过限制测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "s⊆α 任意"
+      ],
+      "proof_nl": "展开 $\\mu\\upharpoonright\\mathcal{M}$ 的定义。对任意外测度 m 与任意子集 s，由外测度构造测度时，可测集上取原值，其余集合取可测超集的下确界；每个可测超集 t⊇s 都满足 m(t)≥m(s)（单调性），故 m(s) 不超过该下确界。取 m=$\\mu^{\\mathrm{out}}$，得 μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。",
+      "compile_status": "compiled",
+      "proof_script": "theorem le_trim {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α}\n    (hm : m ≤ m0) : μ s ≤ measureTrim μ hm s := by\n  rw [measureTrim]\n  exact @le_toMeasure_apply _ m _ _ _",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.le_trim",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "Measure.trim",
+          "rule_nl": "展开限制测度定义",
+          "premises": [],
+          "conclusion": "比较 μ(s) 与 (μ↾𝓜)(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "le_toMeasure_apply",
+          "rule_nl": "原外测度值不超过构造测度值",
+          "premises": [
+            "s⊆α 任意"
+          ],
+          "conclusion": "μ(s)≤(μ↾𝓜)(s)"
+        }
+      ]
+    },
+    {
+      "id": "U007",
+      "source_name": "trim_eq_map",
+      "full_name": "MeasureTheory.trim_eq_map",
+      "local_name": "BetaTrim.trim_eq_map",
+      "kind": "theorem",
+      "line": 60,
+      "source": "L60",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0), μ.trim hm = @Measure.map α α m0 m id μ",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0), μ.trim hm = @Measure.map α α m0 m id μ",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。$\\mu\\upharpoonright\\mathcal{M}$ 等于把 μ 沿恒等映射 id:(α,$\\mathcal{M}_0$)→(α,$\\mathcal{M}$) 推前所得的测度：$\\mu\\upharpoonright\\mathcal{M}$=$\\mathrm{id}_*\\mu$。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001",
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度是恒等映射的推前",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 s 验证。由 U005，左边 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=μ(s)。另一方面，恒等映射 id:(α,$\\mathcal{M}_0$)→(α,$\\mathcal{M}$) 可测；由推前公式，右边 $\\mathrm{id}_*\\mu$ 在 s 上取值 μ($\\mathrm{id}^{-1}$s)=μ(s)。两边相等。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_eq_map {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) :\n    measureTrim μ hm = @Measure.map α α m0 m id μ := by\n  refine @Measure.ext α m _ _ (fun s hs => ?_)\n  rw [Measure.map_apply (measurable_id'' hm) hs, trim_measurableSet_eq hm hs, Set.preimage_id]",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.trim_eq_map",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=(id_*μ)(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.map_apply",
+          "rule_nl": "推前公式（id 可测）",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(id_*μ)(s)=μ(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "限制测度在可测集上取值不变",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=μ(s)"
+        },
+        {
+          "kind": "computation",
+          "rule": "Set.preimage_id",
+          "rule_nl": "id^{-1}s=s",
+          "premises": [],
+          "conclusion": "(id_*μ)(s)=μ(s)"
+        }
+      ]
+    },
+    {
+      "id": "U008",
+      "source_name": "map_trim_comap",
+      "full_name": "MeasureTheory.map_trim_comap",
+      "local_name": "BetaTrim.map_trim_comap",
+      "kind": "lemma",
+      "line": 64,
+      "source": "L64",
+      "section": "MeasureTheory",
+      "gamma": "{α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f)",
+      "statement_formal": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β}, Measurable[m0, mβ] f → @Measure.map α β (mβ.comap f) mβ f (μ.trim hf.comap_le) = @Measure.map α β m0 mβ f μ",
+      "type": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β}, Measurable[m0, mβ] f → @Measure.map α β (mβ.comap f) mβ f (μ.trim hf.comap_le) = @Measure.map α β m0 mβ f μ",
+      "statement_nl": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，记 $f^{-1}\\mathcal{N}$ 为 f 的拉回 σ-代数。则 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001",
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "推前与拉回 σ-代数上的限制可交换",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α,β 为集合",
+        "(α,𝓜₀),(β,𝓝) 为可测空间",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "f:(α,𝓜₀)→(β,𝓝) 可测"
+      ],
+      "proof_nl": "测度由可测集上的取值决定，故只需对 $\\mathcal{N}$-可测集 s 验证。记 $f^{-1}\\mathcal{N}$ 为 f 的拉回 σ-代数。由拉回的定义，$f^{-1}s$∈$f^{-1}\\mathcal{N}$；又 f 关于 $\\mathcal{M}_0$ 可测，故 f 也是从 (α,$f^{-1}\\mathcal{N}$) 到 (β,$\\mathcal{N}$) 的可测映射。由推前公式，左边 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$ 在 s 上取值 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)；由 U005，该值等于 μ($f^{-1}s$)。右边 ($f_*$μ)(s) 同样由推前公式等于 μ($f^{-1}s$)。故两边相等。",
+      "compile_status": "compiled",
+      "proof_script": "theorem map_trim_comap {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0}\n    {f : α → β} (hf : Measurable[m0, mβ] f) :\n    @Measure.map α β (mβ.comap f) mβ f (measureTrim μ hf.comap_le) =\n      @Measure.map α β m0 mβ f μ := by\n  ext s hs\n  rw [Measure.map_apply hf hs, Measure.map_apply _ hs, trim_measurableSet_eq]\n  · exact ⟨s, hs, rfl⟩\n  · exact Measurable.of_comap_le le_rfl",
+      "lean_file": "proof_loop/lean/MapComap.lean",
+      "lean_name": "BetaTrim.map_trim_comap",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "s 为 𝓝-可测集"
+          ],
+          "conclusion": "f_*(μ↾(f^{-1}𝓝))(s)=(f_*μ)(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.map_apply (hf)",
+          "rule_nl": "右侧推前公式",
+          "premises": [
+            "f 可测",
+            "s∈𝓝"
+          ],
+          "conclusion": "(f_*μ)(s)=μ(f^{-1}s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.map_apply (Measurable.of_comap_le le_rfl)",
+          "rule_nl": "左侧推前公式（f 关于拉回 σ-代数可测）",
+          "premises": [
+            "s∈𝓝"
+          ],
+          "conclusion": "f_*(μ↾(f^{-1}𝓝))(s)=(μ↾(f^{-1}𝓝))(f^{-1}s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "限制测度在拉回可测集上取值不变",
+          "premises": [
+            "f^{-1}s∈f^{-1}𝓝"
+          ],
+          "conclusion": "(μ↾(f^{-1}𝓝))(f^{-1}s)=μ(f^{-1}s)"
+        }
+      ]
+    },
+    {
+      "id": "U009",
+      "source_name": "trim_comap_apply",
+      "full_name": "MeasureTheory.trim_comap_apply",
+      "local_name": "BetaTrim.trim_comap_apply",
+      "kind": "lemma",
+      "line": 71,
+      "source": "L71",
+      "section": "MeasureTheory",
+      "gamma": "{α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β} (hs : MeasurableSet[mβ] s)",
+      "statement_formal": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β}, @MeasurableSet β mβ s → μ.trim hf.comap_le (f ⁻¹' s) = @Measure.map α β m0 mβ f μ s",
+      "type": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β}, @MeasurableSet β mβ s → μ.trim hf.comap_le (f ⁻¹' s) = @Measure.map α β m0 mβ f μ s",
+      "statement_nl": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，s∈$\\mathcal{N}$。则 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U008"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U008"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "拉回集上的限制测度等于推前测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α,β 为集合",
+        "(α,𝓜₀),(β,𝓝) 为可测空间",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "f:(α,𝓜₀)→(β,𝓝) 可测",
+        "s∈𝓝"
+      ],
+      "proof_nl": "由 U008，$f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。对 $\\mathcal{N}$-可测集 s 取两边在 s 上的值，并用推前公式 $f_*$ν(s)=ν($f^{-1}s$)，得 ($\\mu\\upharpoonright(f^{-1}\\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_comap_apply {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0}\n    {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β} (hs : @MeasurableSet β mβ s) :\n    measureTrim μ hf.comap_le (f ⁻¹' s) = @Measure.map α β m0 mβ f μ s := by\n  rw [← map_trim_comap hf, Measure.map_apply (Measurable.of_comap_le le_rfl) hs]",
+      "lean_file": "proof_loop/lean/MapComap.lean",
+      "lean_name": "BetaTrim.trim_comap_apply",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "map_trim_comap",
+          "rule_nl": "U008 的等式",
+          "premises": [
+            "f 可测"
+          ],
+          "conclusion": "f_*(μ↾(f^{-1}𝓝))=f_*μ"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.map_apply",
+          "rule_nl": "推前公式",
+          "premises": [
+            "s∈𝓝"
+          ],
+          "conclusion": "(μ↾(f^{-1}𝓝))(f^{-1}s)=(f_*μ)(s)"
+        }
+      ]
+    },
+    {
+      "id": "U010",
+      "source_name": "ae_map_iff_ae_trim",
+      "full_name": "MeasureTheory.ae_map_iff_ae_trim",
+      "local_name": "BetaTrim.ae_map_iff_ae_trim",
+      "kind": "lemma",
+      "line": 75,
+      "source": "L75",
+      "section": "MeasureTheory",
+      "gamma": "{α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop} (hp : MeasurableSet[mβ] {x | p x})",
+      "statement_formal": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop}, @MeasurableSet β mβ {x | p x} → ((∀ᵐ y ∂(@Measure.map α β m0 mβ f μ), p y) ↔ ∀ᵐ x ∂(μ.trim hf.comap_le), p (f x))",
+      "type": "∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop}, @MeasurableSet β mβ {x | p x} → ((∀ᵐ y ∂(@Measure.map α β m0 mβ f μ), p y) ↔ ∀ᵐ x ∂(μ.trim hf.comap_le), p (f x))",
+      "statement_nl": "设 f:(α,$\\mathcal{M}_0$)→(β,$\\mathcal{N}$) 可测，p 为 β 上的性质且 {y:p(y)}∈$\\mathcal{N}$。则 p 关于 $f_*$μ 几乎处处成立，当且仅当 p∘f 关于 $\\mu\\upharpoonright(f^{-1}\\mathcal{N})$ 几乎处处成立。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U008"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U008"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "推前测度与限制测度的几乎处处等价",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α,β 为集合",
+        "(α,𝓜₀),(β,𝓝) 为可测空间",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "f:(α,𝓜₀)→(β,𝓝) 可测",
+        "p 为 β 上的性质，且 {y:p(y)}∈𝓝"
+      ],
+      "proof_nl": "由 U008，$f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$=$f_*$μ。因此 p 关于 $f_*$μ 几乎处处成立，当且仅当 p 关于 $f_*(\\mu\\upharpoonright(f^{-1}\\mathcal{N}))$ 几乎处处成立。由推前的几乎处处公式（需要 {y:p(y)} 可测），后者等价于 p∘f 关于 $\\mu\\upharpoonright(f^{-1}\\mathcal{N})$ 几乎处处成立。故得等价。",
+      "compile_status": "compiled",
+      "proof_script": "theorem ae_map_iff_ae_trim {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0}\n    {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop}\n    (hp : @MeasurableSet β mβ { x | p x }) :\n    (∀ᵐ y ∂(@Measure.map α β m0 mβ f μ), p y) ↔\n      ∀ᵐ x ∂(measureTrim μ hf.comap_le), p (f x) := by\n  rw [← map_trim_comap hf, ae_map_iff (Measurable.of_comap_le le_rfl).aemeasurable hp]",
+      "lean_file": "proof_loop/lean/MapComap.lean",
+      "lean_name": "BetaTrim.ae_map_iff_ae_trim",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "map_trim_comap",
+          "rule_nl": "U008 的等式",
+          "premises": [
+            "f 可测"
+          ],
+          "conclusion": "f_*(μ↾(f^{-1}𝓝))=f_*μ"
+        },
+        {
+          "kind": "derived",
+          "rule": "ae_map_iff",
+          "rule_nl": "推前测度的 a.e. 公式",
+          "premises": [
+            "{y:p(y)}∈𝓝"
+          ],
+          "conclusion": "(∀ᵐ y ∂f_*μ, p y)↔(∀ᵐ x ∂μ↾(f^{-1}𝓝), p(f x))"
+        }
+      ]
+    },
+    {
+      "id": "U011",
+      "source_name": "trim_add",
+      "full_name": "MeasureTheory.trim_add",
+      "local_name": "BetaTrim.trim_add",
+      "kind": "lemma",
+      "line": 80,
+      "source": "L80",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0), (μ + ν).trim hm = μ.trim hm + ν.trim hm",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0), (μ + ν).trim hm = μ.trim hm + ν.trim hm",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，μ,ν 为 (α,$\\mathcal{M}_0$) 上的测度。则 (μ+ν)↾$\\mathcal{M}$=$\\mu\\upharpoonright\\mathcal{M}$+ν↾$\\mathcal{M}$。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制与测度加法可交换",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ,ν 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 s 验证。由 U005（或限制测度在可测集上的取值公式），((μ+ν)↾$\\mathcal{M}$)(s)=(μ+ν)(s)=μ(s)+ν(s)。右边 ($\\mu\\upharpoonright\\mathcal{M}$+ν↾$\\mathcal{M}$)(s)=($\\mu\\upharpoonright\\mathcal{M}$)(s)+(ν↾$\\mathcal{M}$)(s)=μ(s)+ν(s)，再次用 U005。故两边相等。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_add {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0) :\n    measureTrim (μ + ν) hm = measureTrim μ hm + measureTrim ν hm :=\n  @Measure.ext α m _ _ (fun s hs => by simp [trim_measurableSet_eq hm hs])",
+      "lean_file": "proof_loop/lean/Basic.lean",
+      "lean_name": "BetaTrim.trim_add",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "((μ+ν)↾𝓜)(s)=(μ↾𝓜+ν↾𝓜)(s)"
+        },
+        {
+          "kind": "automation",
+          "rule": "simp [trim_measurableSet_eq]",
+          "rule_nl": "用可测集取值公式化简两边",
+          "premises": [
+            "s 为 𝓜-可测集"
+          ],
+          "conclusion": "((μ+ν)↾𝓜)(s)=(μ↾𝓜)(s)+(ν↾𝓜)(s)"
+        }
+      ]
+    },
+    {
+      "id": "U012",
+      "source_name": "measure_eq_zero_of_trim_eq_zero",
+      "full_name": "MeasureTheory.measure_eq_zero_of_trim_eq_zero",
+      "local_name": "BetaTrim.measure_eq_zero_of_trim_eq_zero",
+      "kind": "theorem",
+      "line": 83,
+      "source": "L83",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0) (h : μ.trim hm s = 0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ.trim hm s = 0 → μ s = 0",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ.trim hm s = 0 → μ s = 0",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 任意。若 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，则 μ(s)=0。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U006"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U006"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度为零蕴含原测度为零",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "s⊆α 任意"
+      ],
+      "proof_nl": "由 U006，μ(s)≤($\\mu\\upharpoonright\\mathcal{M}$)(s)。若 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，则 μ(s)≤0。测度取值非负，故 μ(s)=0。",
+      "compile_status": "compiled",
+      "proof_script": "theorem measure_eq_zero_of_trim_eq_zero {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α}\n    (hm : m ≤ m0) (h : measureTrim μ hm s = 0) : μ s = 0 := by\n  have hle : μ s ≤ 0 := by\n    calc\n      μ s ≤ measureTrim μ hm s := le_trim hm\n      _ = 0 := h\n  exact le_antisymm hle zero_le",
+      "lean_file": "proof_loop/lean/AE.lean",
+      "lean_name": "BetaTrim.measure_eq_zero_of_trim_eq_zero",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "le_trim",
+          "rule_nl": "U006 的结论",
+          "premises": [],
+          "conclusion": "μ(s)≤(μ↾𝓜)(s)"
+        },
+        {
+          "kind": "equality",
+          "rule": "calc",
+          "rule_nl": "由假设得到 μ(s)≤0",
+          "premises": [
+            "(μ↾𝓜)(s)=0"
+          ],
+          "conclusion": "μ(s)≤0"
+        },
+        {
+          "kind": "derived",
+          "rule": "le_antisymm + zero_le",
+          "rule_nl": "非负性与上界 0 得等号",
+          "premises": [
+            "μ(s)≤0"
+          ],
+          "conclusion": "μ(s)=0"
+        }
+      ]
+    },
+    {
+      "id": "U013",
+      "source_name": "measure_trim_toMeasurable_eq_zero",
+      "full_name": "MeasureTheory.measure_trim_toMeasurable_eq_zero",
+      "local_name": "BetaTrim.measure_trim_toMeasurable_eq_zero",
+      "kind": "theorem",
+      "line": 86,
+      "source": "L86",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} {hm : m ≤ m0} (hs : μ.trim hm s = 0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} {hm : m ≤ m0}, μ.trim hm s = 0 → μ (@toMeasurable α m (μ.trim hm) s) = 0",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} {hm : m ≤ m0}, μ.trim hm s = 0 → μ (@toMeasurable α m (μ.trim hm) s) = 0",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s⊆α 且 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0。记 T(s) 为 s 关于 $\\mu\\upharpoonright\\mathcal{M}$ 的可测包，则 μ(T(s))=0。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U012"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U012"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_support",
+      "notes": "",
+      "title_nl": "零测集的可测包仍为零测集",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "s⊆α 任意"
+      ],
+      "proof_nl": "记 T(s) 为 s 关于 $\\mu\\upharpoonright\\mathcal{M}$ 的可测包。按可测包的性质，T(s) 是 $\\mathcal{M}$-可测集且 ($\\mu\\upharpoonright\\mathcal{M}$)(T(s))=($\\mu\\upharpoonright\\mathcal{M}$)(s)。由假设 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0，得 ($\\mu\\upharpoonright\\mathcal{M}$)(T(s))=0。对 s=T(s) 应用 U012，得 μ(T(s))=0。",
+      "compile_status": "compiled",
+      "proof_script": "theorem measure_trim_toMeasurable_eq_zero {m m0 : MeasurableSpace α} {μ : @Measure α m0}\n    {s : Set α} {hm : m ≤ m0} (hs : measureTrim μ hm s = 0) :\n    μ (@toMeasurable α m (measureTrim μ hm) s) = 0 := by\n  have h' : measureTrim μ hm (@toMeasurable α m (measureTrim μ hm) s) = 0 := by\n    rwa [@measure_toMeasurable α m (measureTrim μ hm) s]\n  exact measure_eq_zero_of_trim_eq_zero hm h' ",
+      "lean_file": "proof_loop/lean/AE.lean",
+      "lean_name": "BetaTrim.measure_trim_toMeasurable_eq_zero",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "measure_toMeasurable",
+          "rule_nl": "可测包与 s 同测度",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(T(s))=(μ↾𝓜)(s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_eq_zero_of_trim_eq_zero",
+          "rule_nl": "U012",
+          "premises": [
+            "(μ↾𝓜)(T(s))=0"
+          ],
+          "conclusion": "μ(T(s))=0"
+        }
+      ]
+    },
+    {
+      "id": "U014",
+      "source_name": "ae_of_ae_trim",
+      "full_name": "MeasureTheory.ae_of_ae_trim",
+      "local_name": "BetaTrim.ae_of_ae_trim",
+      "kind": "theorem",
+      "line": 90,
+      "source": "L90",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0} {P : α → Prop}",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0} {P : α → Prop}, (∀ᵐ x ∂(μ.trim hm), P x) → ∀ᵐ x ∂μ, P x",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0} {P : α → Prop}, (∀ᵐ x ∂(μ.trim hm), P x) → ∀ᵐ x ∂μ, P x",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，P 为 α 上的性质。若 P 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则 P 关于 μ 几乎处处成立。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U012"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U012"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度上的几乎处处性质可提升到原测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "P 为 α 上的性质"
+      ],
+      "proof_nl": "按几乎处处的定义，假设表示集合 {x:¬P(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集，即 ($\\mu\\upharpoonright\\mathcal{M}$)({x:¬P(x)})=0。由 U012，该集合关于 μ 也为零测集，即 P 关于 μ 几乎处处成立。",
+      "compile_status": "compiled",
+      "proof_script": "theorem ae_of_ae_trim {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0}\n    {P : α → Prop} (h : ∀ᵐ x ∂(measureTrim μ hm), P x) : ∀ᵐ x ∂μ, P x := by\n  have h0 : measureTrim μ hm { x | ¬ P x } = 0 := h\n  exact measure_eq_zero_of_trim_eq_zero hm h0",
+      "lean_file": "proof_loop/lean/AE.lean",
+      "lean_name": "BetaTrim.ae_of_ae_trim",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "ae definition",
+          "rule_nl": "a.e. 即例外集零测",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)({x:¬P(x)})=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_eq_zero_of_trim_eq_zero",
+          "rule_nl": "U012",
+          "premises": [],
+          "conclusion": "μ({x:¬P(x)})=0"
+        }
+      ]
+    },
+    {
+      "id": "U015",
+      "source_name": "ae_eq_of_ae_eq_trim",
+      "full_name": "MeasureTheory.ae_eq_of_ae_eq_trim",
+      "local_name": "BetaTrim.ae_eq_of_ae_eq_trim",
+      "kind": "theorem",
+      "line": 94,
+      "source": "L94",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} {hm : m ≤ m0} {f₁ f₂ : α → E}",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ =ᵐ[μ.trim hm] f₂ → f₁ =ᵐ[μ] f₂",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ =ᵐ[μ.trim hm] f₂ → f₁ =ᵐ[μ] f₂",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，E 为任意集合，f₁,f₂:α→E。若 f₁=f₂ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U012"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U012"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度上的几乎处处相等可提升到原测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "E 为集合，f₁,f₂:α→E"
+      ],
+      "proof_nl": "按几乎处处的定义，假设表示集合 {x:f₁(x)≠f₂(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集。由 U012，该集合关于 μ 也为零测集，即 f₁=f₂ 关于 μ 几乎处处成立。",
+      "compile_status": "compiled",
+      "proof_script": "theorem ae_eq_of_ae_eq_trim {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*}\n    {hm : m ≤ m0} {f₁ f₂ : α → E} (h12 : f₁ =ᵐ[measureTrim μ hm] f₂) : f₁ =ᵐ[μ] f₂ := by\n  have h0 : measureTrim μ hm { x | f₁ x ≠ f₂ x } = 0 := h12\n  exact measure_eq_zero_of_trim_eq_zero hm h0",
+      "lean_file": "proof_loop/lean/AE.lean",
+      "lean_name": "BetaTrim.ae_eq_of_ae_eq_trim",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "ae definition",
+          "rule_nl": "a.e. 相等即差集零测",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)({x:f₁(x)≠f₂(x)})=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_eq_zero_of_trim_eq_zero",
+          "rule_nl": "U012",
+          "premises": [],
+          "conclusion": "μ({x:f₁(x)≠f₂(x)})=0"
+        }
+      ]
+    },
+    {
+      "id": "U016",
+      "source_name": "ae_le_of_ae_le_trim",
+      "full_name": "MeasureTheory.ae_le_of_ae_le_trim",
+      "local_name": "BetaTrim.ae_le_of_ae_le_trim",
+      "kind": "theorem",
+      "line": 98,
+      "source": "L98",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ ≤ᵐ[μ.trim hm] f₂ → f₁ ≤ᵐ[μ] f₂",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ ≤ᵐ[μ.trim hm] f₂ → f₁ ≤ᵐ[μ] f₂",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，E 赋有偏序 ≤，f₁,f₂:α→E。若 f₁≤f₂ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U012"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U012"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度上的几乎处处不等式可提升到原测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜,𝓜₀ 为 α 上的 σ-代数",
+        "𝓜⊆𝓜₀",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "E 赋有偏序 ≤，f₁,f₂:α→E"
+      ],
+      "proof_nl": "按几乎处处的定义，假设表示集合 {x:¬f₁(x)≤f₂(x)} 关于 $\\mu\\upharpoonright\\mathcal{M}$ 为零测集。由 U012，该集合关于 μ 也为零测集，即 f₁≤f₂ 关于 μ 几乎处处成立。",
+      "compile_status": "compiled",
+      "proof_script": "theorem ae_le_of_ae_le_trim {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*}\n    [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}\n    (h12 : f₁ ≤ᵐ[measureTrim μ hm] f₂) : f₁ ≤ᵐ[μ] f₂ := by\n  have h0 : measureTrim μ hm { x | ¬ f₁ x ≤ f₂ x } = 0 := h12\n  exact measure_eq_zero_of_trim_eq_zero hm h0",
+      "lean_file": "proof_loop/lean/AE.lean",
+      "lean_name": "BetaTrim.ae_le_of_ae_le_trim",
+      "steps": [
+        {
+          "kind": "computation",
+          "rule": "ae definition",
+          "rule_nl": "a.e. 不等式即例外集零测",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)({x:¬f₁(x)≤f₂(x)})=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_eq_zero_of_trim_eq_zero",
+          "rule_nl": "U012",
+          "premises": [],
+          "conclusion": "μ({x:¬f₁(x)≤f₂(x)})=0"
+        }
+      ]
+    },
+    {
+      "id": "U017",
+      "source_name": "trim_trim",
+      "full_name": "MeasureTheory.trim_trim",
+      "local_name": "BetaTrim.trim_trim",
+      "kind": "theorem",
+      "line": 102,
+      "source": "L102",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0}",
+      "statement_formal": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0}, (μ.trim hm₂).trim hm₁₂ = μ.trim (hm₁₂.trans hm₂)",
+      "type": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0}, (μ.trim hm₂).trim hm₁₂ = μ.trim (hm₁₂.trans hm₂)",
+      "statement_nl": "设 $\\mathcal{M}_1$⊆$\\mathcal{M}_2$⊆$\\mathcal{M}_0$。则 ($\\mu\\upharpoonright\\mathcal{M}_2$)↾$\\mathcal{M}_1$=$\\mu\\upharpoonright\\mathcal{M}$₁。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U001",
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "三重限制的传递性",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜₁⊆𝓜₂⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度"
+      ],
+      "proof_nl": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}_1$-可测集 t 验证。由 U005，左边 (($\\mu\\upharpoonright\\mathcal{M}_2$)↾$\\mathcal{M}_1$)(t)=($\\mu\\upharpoonright\\mathcal{M}_2$)(t)。因 $\\mathcal{M}_1$⊆$\\mathcal{M}_2$，t 也是 $\\mathcal{M}_2$-可测集，故再由 U005，($\\mu\\upharpoonright\\mathcal{M}_2$)(t)=μ(t)。右边 ($\\mu\\upharpoonright\\mathcal{M}$₁)(t) 也由 U005 等于 μ(t)。故两边相等。",
+      "compile_status": "compiled",
+      "proof_script": "theorem trim_trim {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α}\n    {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0} :\n    measureTrim (measureTrim μ hm₂) hm₁₂ = measureTrim μ (hm₁₂.trans hm₂) := by\n  refine @Measure.ext α m₁ _ _ (fun t ht => ?_)\n  rw [trim_measurableSet_eq hm₁₂ ht, trim_measurableSet_eq (hm₁₂.trans hm₂) ht,\n    trim_measurableSet_eq hm₂ (hm₁₂ t ht)]",
+      "lean_file": "proof_loop/lean/Restrict.lean",
+      "lean_name": "BetaTrim.trim_trim",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "t 为 𝓜₁-可测集"
+          ],
+          "conclusion": "((μ↾𝓜₂)↾𝓜₁)(t)=(μ↾𝓜₁)(t)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq (hm₁₂)",
+          "rule_nl": "左侧在内层可测集上取值",
+          "premises": [],
+          "conclusion": "((μ↾𝓜₂)↾𝓜₁)(t)=(μ↾𝓜₂)(t)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq (hm₁₂.trans hm₂)",
+          "rule_nl": "右侧取值",
+          "premises": [],
+          "conclusion": "(μ↾𝓜₁)(t)=μ(t)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq (hm₂)",
+          "rule_nl": "中间取值",
+          "premises": [
+            "t 为 𝓜₂-可测集"
+          ],
+          "conclusion": "(μ↾𝓜₂)(t)=μ(t)"
+        }
+      ]
+    },
+    {
+      "id": "U018",
+      "source_name": "restrict_trim",
+      "full_name": "MeasureTheory.restrict_trim",
+      "local_name": "BetaTrim.restrict_trim",
+      "kind": "theorem",
+      "line": 108,
+      "source": "L108",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0) (hs : MeasurableSet[m] s)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0), @MeasurableSet α m s → @Measure.restrict α m (μ.trim hm) s = (μ.restrict s).trim hm",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0), @MeasurableSet α m s → @Measure.restrict α m (μ.trim hm) s = (μ.restrict s).trim hm",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，s 是 $\\mathcal{M}$-可测集。则 ($\\mu\\upharpoonright\\mathcal{M}$)|_s=($\\mu|_s$)↾$\\mathcal{M}$。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度与集合限制可交换",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "s 为 𝓜-可测集"
+      ],
+      "proof_nl": "测度由可测集上的取值决定，故只需对 $\\mathcal{M}$-可测集 t 验证。由限制测度的取值公式，左边 ($\\mu\\upharpoonright\\mathcal{M}$)|_s(t)=($\\mu\\upharpoonright\\mathcal{M}$)(t∩s)；t∩s 是 $\\mathcal{M}$-可测集，故由 U005 等于 μ(t∩s)。右边 ($\\mu|_s$)↾$\\mathcal{M}$(t)=($\\mu|_s$)(t)（t 是 $\\mathcal{M}$-可测集）；再由限制测度取值公式 ($\\mu|_s$)(t)=μ(t∩s)。故两边相等。",
+      "compile_status": "compiled",
+      "proof_script": "theorem restrict_trim {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0)\n    (hs : @MeasurableSet α m s) :\n    @Measure.restrict α m (measureTrim μ hm) s = measureTrim (μ.restrict s) hm := by\n  refine @Measure.ext α m _ _ (fun t ht => ?_)\n  rw [@Measure.restrict_apply α m _ _ _ ht, trim_measurableSet_eq hm ht,\n    Measure.restrict_apply (hm t ht),\n    trim_measurableSet_eq hm (@MeasurableSet.inter α m t s ht hs)]",
+      "lean_file": "proof_loop/lean/Restrict.lean",
+      "lean_name": "BetaTrim.restrict_trim",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.ext",
+          "rule_nl": "测度外延",
+          "premises": [
+            "t 为 𝓜-可测集"
+          ],
+          "conclusion": "((μ↾𝓜)|_s)(t)=((μ|_s)↾𝓜)(t)"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.restrict_apply",
+          "rule_nl": "限制到 s 的取值公式",
+          "premises": [],
+          "conclusion": "((μ↾𝓜)|_s)(t)=(μ↾𝓜)(t∩s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "限制测度取值",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(t∩s)=μ(t∩s)"
+        },
+        {
+          "kind": "derived",
+          "rule": "Measure.restrict_apply + trim_measurableSet_eq",
+          "rule_nl": "右侧同样化为 μ(t∩s)",
+          "premises": [],
+          "conclusion": "((μ|_s)↾𝓜)(t)=μ(t∩s)"
+        }
+      ]
+    },
+    {
+      "id": "U019",
+      "source_name": "measure_spanningSets_trim_lt_top",
+      "full_name": "MeasureTheory.measure_spanningSets_trim_lt_top",
+      "local_name": "BetaTrim.measure_spanningSets_trim_lt_top",
+      "kind": "theorem",
+      "line": 115,
+      "source": "L115",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), μ (spanningSets (μ.trim hm) n) < ⊤",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), μ (spanningSets (μ.trim hm) n) < ⊤",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，$\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。记 $A_n$ 为 $\\mu\\upharpoonright\\mathcal{M}$ 的标准 σ-有限覆盖列。则对每个 n，μ($A_n$)<∞。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U006"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U006"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_support",
+      "notes": "",
+      "title_nl": "σ-有限覆盖列在原测度下有限",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "μ↾𝓜 是 σ-有限的",
+        "n 为自然数"
+      ],
+      "proof_nl": "记 $A_n$ 为 $\\mu\\upharpoonright\\mathcal{M}$ 的标准 σ-有限覆盖列。由 U006，μ($A_n$)≤($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)。由 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，$A_n$ 关于 $\\mu\\upharpoonright\\mathcal{M}$ 有限，即 ($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)<∞。因此 μ($A_n$)<∞。",
+      "compile_status": "compiled",
+      "proof_script": "theorem measure_spanningSets_trim_lt_top {m m0 : MeasurableSpace α} (hm : m ≤ m0)\n    (μ : @Measure α m0) [SigmaFinite (measureTrim μ hm)] (n : ℕ) :\n    μ (spanningSets (measureTrim μ hm) n) < ⊤ :=\n  (le_trim hm).trans_lt (measure_spanningSets_lt_top (measureTrim μ hm) n)",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.measure_spanningSets_trim_lt_top",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "le_trim",
+          "rule_nl": "U006",
+          "premises": [],
+          "conclusion": "μ(A_n)≤(μ↾𝓜)(A_n)"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_spanningSets_lt_top",
+          "rule_nl": "覆盖列关于 μ↾𝓜 有限",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(A_n)<∞"
+        },
+        {
+          "kind": "derived",
+          "rule": "lt_of_le_of_lt",
+          "rule_nl": "传递",
+          "premises": [],
+          "conclusion": "μ(A_n)<∞"
+        }
+      ]
+    },
+    {
+      "id": "U020",
+      "source_name": "anonymous instance: IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))",
+      "full_name": "MeasureTheory.instIsFiniteMeasureRestrictSpanningSetsTrim",
+      "local_name": "BetaTrim.isFiniteMeasure_restrict_spanningSets_trim",
+      "kind": "instance",
+      "line": 120,
+      "source": "L120",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，$\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，$A_n$ 为其标准覆盖列。则对每个 n，$\\mu|_{A_n}$ 是有限测度。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [
+        "instance"
+      ],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U019"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U019"
+      ],
+      "role": "uncertain",
+      "stage2_role": "automation",
+      "notes": "源码中为匿名 instance；本地证明命名 isFiniteMeasure_restrict_spanningSets_trim。",
+      "title_nl": "覆盖列上原测度的限制为有限测度",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "μ↾𝓜 是 σ-有限的",
+        "n 为自然数",
+        "A_n 为 μ↾𝓜 的标准覆盖列"
+      ],
+      "proof_nl": "由 U019，μ($A_n$)<∞。对限制测度 $\\mu|_{A_n}$，其在全集 α 上的取值等于 μ(α∩$A_n$)=μ($A_n$)<∞。因此 $\\mu|_{A_n}$ 是有限测度。",
+      "compile_status": "compiled",
+      "proof_script": "instance isFiniteMeasure_restrict_spanningSets_trim {m m0 : MeasurableSpace α} (hm : m ≤ m0)\n    (μ : @Measure α m0) [SigmaFinite (measureTrim μ hm)] (n : ℕ) :\n    IsFiniteMeasure (μ.restrict (spanningSets (measureTrim μ hm) n)) :=\n  isFiniteMeasure_restrict.2 (measure_spanningSets_trim_lt_top hm μ n).ne",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.isFiniteMeasure_restrict_spanningSets_trim",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "measure_spanningSets_trim_lt_top",
+          "rule_nl": "U019",
+          "premises": [],
+          "conclusion": "μ(A_n)<∞"
+        },
+        {
+          "kind": "derived",
+          "rule": "isFiniteMeasure_restrict",
+          "rule_nl": "限制到 s 的测度有限当且仅当 μ(s)<∞",
+          "premises": [],
+          "conclusion": "μ|_A_n 是有限测度"
+        }
+      ]
+    },
+    {
+      "id": "U021",
+      "source_name": "isFiniteMeasure_trim",
+      "full_name": "MeasureTheory.isFiniteMeasure_trim",
+      "local_name": "BetaTrim.isFiniteMeasure_trim",
+      "kind": "instance",
+      "line": 124,
+      "source": "L124",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [IsFiniteMeasure μ]",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [IsFiniteMeasure μ], IsFiniteMeasure (μ.trim hm)",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [IsFiniteMeasure μ], IsFiniteMeasure (μ.trim hm)",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。若 μ 是有限测度，则 $\\mu\\upharpoonright\\mathcal{M}$ 是有限测度。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [
+        "instance"
+      ],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "源码为 instance；作为 math_api 保留。",
+      "title_nl": "有限测度的限制仍有限",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的有限测度"
+      ],
+      "proof_nl": "由 U005（取 s=α，α 是 $\\mathcal{M}$-可测集），($\\mu\\upharpoonright\\mathcal{M}$)(α)=μ(α)。由 μ 有限，μ(α)<∞，故 ($\\mu\\upharpoonright\\mathcal{M}$)(α)<∞，即 $\\mu\\upharpoonright\\mathcal{M}$ 是有限测度。",
+      "compile_status": "compiled",
+      "proof_script": "instance isFiniteMeasure_trim {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0)\n    [IsFiniteMeasure μ] : IsFiniteMeasure (measureTrim μ hm) where\n  measure_univ_lt_top := by\n    rw [trim_measurableSet_eq hm (@MeasurableSet.univ _ m)]\n    exact measure_lt_top _ _",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.isFiniteMeasure_trim",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "在全集上取值",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(α)=μ(α)"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_lt_top",
+          "rule_nl": "μ 有限",
+          "premises": [],
+          "conclusion": "μ(α)<∞"
+        }
+      ]
+    },
+    {
+      "id": "U022",
+      "source_name": "sigmaFiniteTrim_mono",
+      "full_name": "MeasureTheory.sigmaFiniteTrim_mono",
+      "local_name": "BetaTrim.sigmaFiniteTrim_mono",
+      "kind": "theorem",
+      "line": 129,
+      "source": "L129",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))]",
+      "statement_formal": "∀ {α : Type*} {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))], SigmaFinite (μ.trim hm)",
+      "type": "∀ {α : Type*} {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))], SigmaFinite (μ.trim hm)",
+      "statement_nl": "设 $\\mathcal{M}_2$⊆$\\mathcal{M}$⊆$\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}_2$ 是 σ-有限的，则 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U017",
+        "U019"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U017",
+        "U019"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "σ-有限性沿限制映射的单调性",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜₂⊆𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "μ↾𝓜₂ 是 σ-有限的"
+      ],
+      "proof_nl": "记 $\\mathcal{M}_2$⊆$\\mathcal{M}$⊆$\\mathcal{M}_0$。由假设 $\\mu\\upharpoonright\\mathcal{M}_2$ 是 σ-有限的；由 U017，($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$=$\\mu\\upharpoonright\\mathcal{M}_2$，故 ($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$ 也是 σ-有限的。取其 σ-有限覆盖列 $A_n$（关于 ($\\mu\\upharpoonright\\mathcal{M}$)↾$\\mathcal{M}_2$）。把 U019 应用于测度 $\\mu\\upharpoonright\\mathcal{M}$ 与子 σ-代数 $\\mathcal{M}_2$⊆$\\mathcal{M}$，得 ($\\mu\\upharpoonright\\mathcal{M}$)($A_n$)<∞。又 ⋃_n $A_n$=α，故 $A_n$ 是 $\\mu\\upharpoonright\\mathcal{M}$ 的有限覆盖列，从而 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的。",
+      "compile_status": "compiled",
+      "proof_script": "theorem sigmaFiniteTrim_mono {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0)\n    (hm₂ : m₂ ≤ m) [SigmaFinite (measureTrim μ (hm₂.trans hm))] :\n    SigmaFinite (measureTrim μ hm) := by\n  have : SigmaFinite (measureTrim (measureTrim μ hm) hm₂) := by\n    rwa [trim_trim]\n  exact ⟨⟨\n    { set := spanningSets (measureTrim (measureTrim μ hm) hm₂)\n      set_mem := fun _ => Set.mem_univ _\n      finite := fun i => measure_spanningSets_trim_lt_top hm₂ (measureTrim μ hm) i\n      spanning := iUnion_spanningSets _ }⟩⟩",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.sigmaFiniteTrim_mono",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "trim_trim",
+          "rule_nl": "U017",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)↾𝓜₂=μ↾𝓜₂"
+        },
+        {
+          "kind": "introduction",
+          "rule": "SigmaFinite constructor",
+          "rule_nl": "用覆盖列构造 σ-有限性",
+          "premises": [
+            "(μ↾𝓜)↾𝓜₂ σ-有限"
+          ],
+          "conclusion": "μ↾𝓜 σ-有限"
+        },
+        {
+          "kind": "derived",
+          "rule": "measure_spanningSets_trim_lt_top",
+          "rule_nl": "U019 应用于 μ↾𝓜 与 𝓜₂⊆𝓜",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(A_n)<∞"
+        }
+      ]
+    },
+    {
+      "id": "U023",
+      "source_name": "SigmaFinite.of_trim",
+      "full_name": "MeasureTheory.SigmaFinite.of_trim",
+      "local_name": "BetaTrim.SigmaFinite.of_trim",
+      "kind": "theorem",
+      "line": 138,
+      "source": "L138",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)], SigmaFinite μ",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)], SigmaFinite μ",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，则 μ 是 σ-有限的。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U002",
+        "U022"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U002",
+        "U022"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制测度 σ-有限蕴含原测度 σ-有限",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "μ↾𝓜 是 σ-有限的"
+      ],
+      "proof_nl": "由 U002，取 $\\mathcal{M}$=$\\mathcal{M}_0$ 得 μ=$\\mu\\upharpoonright\\mathcal{M}_0$。若 $\\mu\\upharpoonright\\mathcal{M}$ 是 σ-有限的，则由 U022（外层 σ-代数取 $\\mathcal{M}_0$，中间 σ-代数取 $\\mathcal{M}_0$，内层取 $\\mathcal{M}$）得 $\\mu\\upharpoonright\\mathcal{M}_0$ 是 σ-有限的；再由 $\\mu\\upharpoonright\\mathcal{M}_0$=μ，得 μ 是 σ-有限的。",
+      "compile_status": "compiled",
+      "proof_script": "theorem SigmaFinite.of_trim {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0)\n    [SigmaFinite (measureTrim μ hm)] : SigmaFinite μ := by\n  rw [← trim_eq_self (μ := μ)]\n  exact sigmaFiniteTrim_mono le_rfl hm",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.SigmaFinite.of_trim",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "trim_eq_self",
+          "rule_nl": "U002",
+          "premises": [],
+          "conclusion": "μ=μ↾𝓜₀"
+        },
+        {
+          "kind": "derived",
+          "rule": "sigmaFiniteTrim_mono",
+          "rule_nl": "U022",
+          "premises": [
+            "μ↾𝓜 σ-有限"
+          ],
+          "conclusion": "μ↾𝓜₀ σ-有限"
+        }
+      ]
+    },
+    {
+      "id": "U024",
+      "source_name": "sigmaFinite_trim_bot_iff",
+      "full_name": "MeasureTheory.sigmaFinite_trim_bot_iff",
+      "local_name": "BetaTrim.sigmaFinite_trim_bot_iff",
+      "kind": "theorem",
+      "line": 143,
+      "source": "L143",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0}",
+      "statement_formal": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0}, SigmaFinite (μ.trim bot_le) ↔ IsFiniteMeasure μ",
+      "type": "∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0}, SigmaFinite (μ.trim bot_le) ↔ IsFiniteMeasure μ",
+      "statement_nl": "设 μ 为 α 上相对于 $\\mathcal{M}_0$ 的测度，⊥ 为 α 上的平凡 σ-代数。则 μ↾⊥ 是 σ-有限的，当且仅当 μ 是有限测度。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "限制到平凡 σ-代数的 σ-有限性等价于有限性",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "⊥ 为 α 上的平凡 σ-代数"
+      ],
+      "proof_nl": "在平凡 σ-代数 ⊥ 上，可测集只有 ∅ 与 α，故 μ↾⊥ 是 σ-有限的当且仅当它是有限测度。由 U005（α 是 ⊥-可测集），(μ↾⊥)(α)=μ(α)。因此 (μ↾⊥)(α)<∞ 当且仅当 μ(α)<∞，即 μ↾⊥ 有限当且仅当 μ 有限。结合第一步，μ↾⊥ σ-有限当且仅当 μ 有限。",
+      "compile_status": "compiled",
+      "proof_script": "theorem sigmaFinite_trim_bot_iff {m0 : MeasurableSpace α} {μ : @Measure α m0} :\n    SigmaFinite (measureTrim μ bot_le) ↔ IsFiniteMeasure μ := by\n  rw [sigmaFinite_bot_iff]\n  refine ⟨fun h => ⟨?_⟩, fun h => ⟨?_⟩⟩ <;> have h_univ := h.measure_univ_lt_top\n  · rwa [trim_measurableSet_eq bot_le MeasurableSet.univ] at h_univ\n  · rwa [trim_measurableSet_eq bot_le MeasurableSet.univ]",
+      "lean_file": "proof_loop/lean/Finite.lean",
+      "lean_name": "BetaTrim.sigmaFinite_trim_bot_iff",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "sigmaFinite_bot_iff",
+          "rule_nl": "⊥ 上 σ-有限当且仅当有限",
+          "premises": [],
+          "conclusion": "μ↾⊥ σ-有限 iff μ↾⊥ 有限"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "在全集上取值",
+          "premises": [],
+          "conclusion": "(μ↾⊥)(α)=μ(α)"
+        },
+        {
+          "kind": "equality",
+          "rule": "congr",
+          "rule_nl": "有限性等价",
+          "premises": [],
+          "conclusion": "μ↾⊥ 有限 iff μ 有限"
+        }
+      ]
+    },
+    {
+      "id": "U025",
+      "source_name": "Measure.AbsolutelyContinuous.trim",
+      "full_name": "MeasureTheory.Measure.AbsolutelyContinuous.trim",
+      "local_name": "BetaTrim.Measure.AbsolutelyContinuous.trim",
+      "kind": "lemma",
+      "line": 149,
+      "source": "L149",
+      "section": "MeasureTheory",
+      "gamma": "{α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hμν : μ ≪ ν) (hm : m ≤ m0)",
+      "statement_formal": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0}, μ ≪ ν → (hm : m ≤ m0) → μ.trim hm ≪ ν.trim hm",
+      "type": "∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0}, μ ≪ ν → (hm : m ≤ m0) → μ.trim hm ≪ ν.trim hm",
+      "statement_nl": "设 $\\mathcal{M}$⊆$\\mathcal{M}_0$，μ,ν 为 (α,$\\mathcal{M}_0$) 上的测度。若 μ≪ν，则 $\\mu\\upharpoonright\\mathcal{M}$≪ν↾$\\mathcal{M}$。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "",
+      "title_nl": "绝对连续性在限制下保持",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α 为集合",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ,ν 为 (α,𝓜₀) 上的测度",
+        "μ≪ν"
+      ],
+      "proof_nl": "按绝对连续的定义，设 s 是 $\\mathcal{M}$-可测集且 (ν↾$\\mathcal{M}$)(s)=0。由 U005，ν(s)=(ν↾$\\mathcal{M}$)(s)=0。由 μ≪ν，得 μ(s)=0。再由 U005，μ(s)=($\\mu\\upharpoonright\\mathcal{M}$)(s)，故 ($\\mu\\upharpoonright\\mathcal{M}$)(s)=0。由于 s 是任意 $\\mathcal{M}$-可测集，得 $\\mu\\upharpoonright\\mathcal{M}$≪ν↾$\\mathcal{M}$。",
+      "compile_status": "compiled",
+      "proof_script": "theorem Measure.AbsolutelyContinuous.trim {m m0 : MeasurableSpace α} {μ ν : @Measure α m0}\n    (hμν : μ ≪ ν) (hm : m ≤ m0) : measureTrim μ hm ≪ measureTrim ν hm := by\n  refine Measure.AbsolutelyContinuous.mk (fun s hs hsν => ?_)\n  rw [trim_measurableSet_eq hm hs] at hsν ⊢\n  exact hμν hsν",
+      "lean_file": "proof_loop/lean/AbsoluteContinuity.lean",
+      "lean_name": "BetaTrim.Measure.AbsolutelyContinuous.trim",
+      "steps": [
+        {
+          "kind": "introduction",
+          "rule": "Measure.AbsolutelyContinuous.mk",
+          "rule_nl": "按绝对连续定义",
+          "premises": [
+            "s 为 𝓜-可测集",
+            "(ν↾𝓜)(s)=0"
+          ],
+          "conclusion": "(μ↾𝓜)(s)=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "U005",
+          "premises": [],
+          "conclusion": "ν(s)=(ν↾𝓜)(s)=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "hμν",
+          "rule_nl": "μ≪ν",
+          "premises": [
+            "ν(s)=0"
+          ],
+          "conclusion": "μ(s)=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "U005",
+          "premises": [],
+          "conclusion": "(μ↾𝓜)(s)=μ(s)=0"
+        }
+      ]
+    },
+    {
+      "id": "U026",
+      "source_name": "_root_.ae_eq_trim_of_measurable",
+      "full_name": "ae_eq_trim_of_measurable",
+      "local_name": "BetaTrim.ae_eq_trim_of_measurable",
+      "kind": "theorem",
+      "line": 155,
+      "source": "L155",
+      "section": "MeasureTheory",
+      "gamma": "{α β : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β} (hf : Measurable[m] f) (hg : Measurable[m] g) (hfg : f =ᵐ[μ] g)",
+      "statement_formal": "∀ {α β : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β}, Measurable[m] f → Measurable[m] g → f =ᵐ[μ] g → f =ᵐ[μ.trim hm] g",
+      "type": "∀ {α β : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β}, Measurable[m] f → Measurable[m] g → f =ᵐ[μ] g → f =ᵐ[μ.trim hm] g",
+      "statement_nl": "设 (β,$\\mathcal{N}$) 为可测空间且对角线 $\\Delta_\\beta$ 可测，$\\mathcal{M}$⊆$\\mathcal{M}_0$，f,g:(α,$\\mathcal{M}$)→(β,$\\mathcal{N}$) 可测。若 f=g 关于 μ 几乎处处成立，则 f=g 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立。",
+      "docstring": "",
+      "visibility": "public",
+      "attributes": [],
+      "generated": [],
+      "direct_deps": [
+        "U001",
+        "U005"
+      ],
+      "type_deps": [
+        "U001"
+      ],
+      "proof_deps": [
+        "U005"
+      ],
+      "role": "uncertain",
+      "stage2_role": "math_api",
+      "notes": "源码位于 _root_ 命名空间；本地证明置于 BetaTrim。",
+      "title_nl": "可测函数在限制测度下几乎处处相等",
+      "context_items": [],
+      "context_nl_items": [
+        "设 α,β 为集合",
+        "(β,𝓝) 为可测空间且对角线可测",
+        "𝓜⊆𝓜₀ 为 α 上的 σ-代数",
+        "μ 为 (α,𝓜₀) 上的测度",
+        "f,g:(α,𝓜)→(β,𝓝) 可测",
+        "f=g 关于 μ 几乎处处成立"
+      ],
+      "proof_nl": "记 E={x:f(x)≠g(x)}。由于 f,g 关于 $\\mathcal{M}$ 可测，等值集 {x:f(x)=g(x)} 关于 $\\mathcal{M}$ 可测（这里用到 (β,$\\mathcal{N}$) 的对角线可测），故 E 关于 $\\mathcal{M}$ 可测。由假设 f=g 关于 μ 几乎处处成立，即 μ(E)=0。由 U005，E 关于 $\\mathcal{M}$ 可测时 ($\\mu\\upharpoonright\\mathcal{M}$)(E)=μ(E)=0。因此 f=g 关于 $\\mu\\upharpoonright\\mathcal{M}$ 几乎处处成立。",
+      "compile_status": "compiled",
+      "proof_script": "theorem ae_eq_trim_of_measurable {α β : Type*} {m m0 : MeasurableSpace α}\n    {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β}\n    (hf : @Measurable α β m _ f) (hg : @Measurable α β m _ g) (hfg : f =ᵐ[μ] g) :\n    f =ᵐ[measureTrim μ hm] g := by\n  have hmeas : @MeasurableSet α m { x | f x ≠ g x } :=\n    (measurableSet_eq_fun hf hg).compl\n  have h0 : μ { x | f x ≠ g x } = 0 := hfg\n  have htrim : measureTrim μ hm { x | f x ≠ g x } = 0 := by\n    rwa [trim_measurableSet_eq hm hmeas]\n  exact htrim",
+      "lean_file": "proof_loop/lean/AbsoluteContinuity.lean",
+      "lean_name": "BetaTrim.ae_eq_trim_of_measurable",
+      "steps": [
+        {
+          "kind": "derived",
+          "rule": "measurableSet_eq_fun",
+          "rule_nl": "等值集可测（对角线可测）",
+          "premises": [
+            "f,g 关于 𝓜 可测"
+          ],
+          "conclusion": "{x:f(x)=g(x)} 关于 𝓜 可测"
+        },
+        {
+          "kind": "derived",
+          "rule": "hfg",
+          "rule_nl": "f=g μ-a.e.",
+          "premises": [],
+          "conclusion": "μ(E)=0"
+        },
+        {
+          "kind": "derived",
+          "rule": "trim_measurableSet_eq",
+          "rule_nl": "U005",
+          "premises": [
+            "E 关于 𝓜 可测"
+          ],
+          "conclusion": "(μ↾𝓜)(E)=μ(E)=0"
+        }
+      ]
+    }
+  ]
+}

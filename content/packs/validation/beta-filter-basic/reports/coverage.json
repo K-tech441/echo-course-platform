@@ -1,0 +1,1790 @@
+{
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Basic.lean",
+  "module": "Mathlib.Order.Filter.Basic",
+  "source_declaration_groups": 355,
+  "unit_count": 350,
+  "backend": "lean_environment",
+  "lean_probe": "D:\\AI4math teaching\\packs\\validation\\beta-filter-basic\\reports\\coverage_probe.lean",
+  "source_groups": [
+    {
+      "name": "Eq.eventuallyEq",
+      "unit_id": "U217",
+      "line": 993
+    },
+    {
+      "name": "Filter.Eventually.and",
+      "unit_id": "U132",
+      "line": 657
+    },
+    {
+      "name": "Filter.Eventually.and_frequently",
+      "unit_id": "U167",
+      "line": 805
+    },
+    {
+      "name": "Filter.Eventually.bot_lt_iff_ne_bot",
+      "unit_id": "U311",
+      "line": 1270
+    },
+    {
+      "name": "Filter.Eventually.bot_lt_of_ne",
+      "unit_id": "U309",
+      "line": 1265
+    },
+    {
+      "name": "Filter.Eventually.choice",
+      "unit_id": "U197",
+      "line": 920
+    },
+    {
+      "name": "Filter.Eventually.congr",
+      "unit_id": "U145",
+      "line": 707
+    },
+    {
+      "name": "Filter.Eventually.exists",
+      "unit_id": "U169",
+      "line": 814
+    },
+    {
+      "name": "Filter.Eventually.exists_mem",
+      "unit_id": "U140",
+      "line": 685
+    },
+    {
+      "name": "Filter.Eventually.filter_mono",
+      "unit_id": "U130",
+      "line": 649
+    },
+    {
+      "name": "Filter.Eventually.forall_mem",
+      "unit_id": "U156",
+      "line": 756
+    },
+    {
+      "name": "Filter.Eventually.frequently",
+      "unit_id": "U160",
+      "line": 775
+    },
+    {
+      "name": "Filter.Eventually.lt_top_iff_ne_top",
+      "unit_id": "U312",
+      "line": 1270
+    },
+    {
+      "name": "Filter.Eventually.lt_top_of_ne",
+      "unit_id": "U310",
+      "line": 1265
+    },
+    {
+      "name": "Filter.Eventually.mono",
+      "unit_id": "U142",
+      "line": 693
+    },
+    {
+      "name": "Filter.Eventually.mp",
+      "unit_id": "U141",
+      "line": 689
+    },
+    {
+      "name": "Filter.Eventually.ne_bot_of_gt",
+      "unit_id": "U307",
+      "line": 1260
+    },
+    {
+      "name": "Filter.Eventually.ne_of_gt",
+      "unit_id": "U305",
+      "line": 1255
+    },
+    {
+      "name": "Filter.Eventually.ne_of_lt",
+      "unit_id": "U306",
+      "line": 1255
+    },
+    {
+      "name": "Filter.Eventually.ne_top_of_lt",
+      "unit_id": "U308",
+      "line": 1260
+    },
+    {
+      "name": "Filter.Eventually.of_forall",
+      "unit_id": "U134",
+      "line": 663
+    },
+    {
+      "name": "Filter.Eventually.set_eq",
+      "unit_id": "U204",
+      "line": 955
+    },
+    {
+      "name": "Filter.EventuallyEq.add",
+      "unit_id": "U227",
+      "line": 1036
+    },
+    {
+      "name": "Filter.EventuallyEq.add_left",
+      "unit_id": "U231",
+      "line": 1041
+    },
+    {
+      "name": "Filter.EventuallyEq.add_right",
+      "unit_id": "U233",
+      "line": 1045
+    },
+    {
+      "name": "Filter.EventuallyEq.compl",
+      "unit_id": "U275",
+      "line": 1143
+    },
+    {
+      "name": "Filter.EventuallyEq.comp₂",
+      "unit_id": "U226",
+      "line": 1032
+    },
+    {
+      "name": "Filter.EventuallyEq.congr_left",
+      "unit_id": "U221",
+      "line": 1006
+    },
+    {
+      "name": "Filter.EventuallyEq.congr_right",
+      "unit_id": "U222",
+      "line": 1010
+    },
+    {
+      "name": "Filter.EventuallyEq.const_smul",
+      "unit_id": "U235",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.const_vadd",
+      "unit_id": "U236",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.diff",
+      "unit_id": "U276",
+      "line": 1144
+    },
+    {
+      "name": "Filter.EventuallyEq.div",
+      "unit_id": "U245",
+      "line": 1058
+    },
+    {
+      "name": "Filter.EventuallyEq.eventually",
+      "unit_id": "U199",
+      "line": 942
+    },
+    {
+      "name": "Filter.EventuallyEq.exists_mem",
+      "unit_id": "U210",
+      "line": 969
+    },
+    {
+      "name": "Filter.EventuallyEq.filter_mono",
+      "unit_id": "U213",
+      "line": 981
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_add",
+      "unit_id": "U228",
+      "line": 1036
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_comp",
+      "unit_id": "U225",
+      "line": 1025
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_const_smul",
+      "unit_id": "U237",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_const_vadd",
+      "unit_id": "U238",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_div",
+      "unit_id": "U246",
+      "line": 1058
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_inv",
+      "unit_id": "U241",
+      "line": 1054
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_mul",
+      "unit_id": "U229",
+      "line": 1036
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_neg",
+      "unit_id": "U242",
+      "line": 1054
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_pow_const",
+      "unit_id": "U239",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_star",
+      "unit_id": "U251",
+      "line": 1068
+    },
+    {
+      "name": "Filter.EventuallyEq.fun_sub",
+      "unit_id": "U247",
+      "line": 1058
+    },
+    {
+      "name": "Filter.EventuallyEq.ge",
+      "unit_id": "U291",
+      "line": 1206
+    },
+    {
+      "name": "Filter.EventuallyEq.inf",
+      "unit_id": "U254",
+      "line": 1077
+    },
+    {
+      "name": "Filter.EventuallyEq.inter",
+      "unit_id": "U273",
+      "line": 1141
+    },
+    {
+      "name": "Filter.EventuallyEq.inv",
+      "unit_id": "U243",
+      "line": 1054
+    },
+    {
+      "name": "Filter.EventuallyEq.le",
+      "unit_id": "U292",
+      "line": 1206
+    },
+    {
+      "name": "Filter.EventuallyEq.mem_iff",
+      "unit_id": "U272",
+      "line": 1140
+    },
+    {
+      "name": "Filter.EventuallyEq.mul",
+      "unit_id": "U230",
+      "line": 1036
+    },
+    {
+      "name": "Filter.EventuallyEq.mul_left",
+      "unit_id": "U232",
+      "line": 1041
+    },
+    {
+      "name": "Filter.EventuallyEq.mul_right",
+      "unit_id": "U234",
+      "line": 1045
+    },
+    {
+      "name": "Filter.EventuallyEq.neg",
+      "unit_id": "U244",
+      "line": 1054
+    },
+    {
+      "name": "Filter.EventuallyEq.of_eq",
+      "unit_id": "U216",
+      "line": 992
+    },
+    {
+      "name": "Filter.EventuallyEq.pow_const",
+      "unit_id": "U240",
+      "line": 1049
+    },
+    {
+      "name": "Filter.EventuallyEq.preimage",
+      "unit_id": "U255",
+      "line": 1082
+    },
+    {
+      "name": "Filter.EventuallyEq.prodMk",
+      "unit_id": "U224",
+      "line": 1018
+    },
+    {
+      "name": "Filter.EventuallyEq.refl",
+      "unit_id": "U214",
+      "line": 985
+    },
+    {
+      "name": "Filter.EventuallyEq.rfl",
+      "unit_id": "U215",
+      "line": 989
+    },
+    {
+      "name": "Filter.EventuallyEq.rw",
+      "unit_id": "U201",
+      "line": 946
+    },
+    {
+      "name": "Filter.EventuallyEq.smul",
+      "unit_id": "U249",
+      "line": 1063
+    },
+    {
+      "name": "Filter.EventuallyEq.star",
+      "unit_id": "U252",
+      "line": 1068
+    },
+    {
+      "name": "Filter.EventuallyEq.sub",
+      "unit_id": "U248",
+      "line": 1058
+    },
+    {
+      "name": "Filter.EventuallyEq.sub_eq",
+      "unit_id": "U285",
+      "line": 1170
+    },
+    {
+      "name": "Filter.EventuallyEq.sup",
+      "unit_id": "U253",
+      "line": 1072
+    },
+    {
+      "name": "Filter.EventuallyEq.symm",
+      "unit_id": "U218",
+      "line": 995
+    },
+    {
+      "name": "Filter.EventuallyEq.symmDiff",
+      "unit_id": "U277",
+      "line": 1145
+    },
+    {
+      "name": "Filter.EventuallyEq.trans",
+      "unit_id": "U220",
+      "line": 1001
+    },
+    {
+      "name": "Filter.EventuallyEq.trans_le",
+      "unit_id": "U297",
+      "line": 1224
+    },
+    {
+      "name": "Filter.EventuallyEq.union",
+      "unit_id": "U274",
+      "line": 1142
+    },
+    {
+      "name": "Filter.EventuallyEq.vadd",
+      "unit_id": "U250",
+      "line": 1063
+    },
+    {
+      "name": "Filter.EventuallyEqSet.compl",
+      "unit_id": "U269",
+      "line": 1126
+    },
+    {
+      "name": "Filter.EventuallyEqSet.congr_left",
+      "unit_id": "U263",
+      "line": 1110
+    },
+    {
+      "name": "Filter.EventuallyEqSet.congr_right",
+      "unit_id": "U264",
+      "line": 1112
+    },
+    {
+      "name": "Filter.EventuallyEqSet.diff",
+      "unit_id": "U270",
+      "line": 1129
+    },
+    {
+      "name": "Filter.EventuallyEqSet.filter_mono",
+      "unit_id": "U256",
+      "line": 1090
+    },
+    {
+      "name": "Filter.EventuallyEqSet.instIsTransSet",
+      "unit_id": "U262",
+      "line": 1107
+    },
+    {
+      "name": "Filter.EventuallyEqSet.inter",
+      "unit_id": "U267",
+      "line": 1118
+    },
+    {
+      "name": "Filter.EventuallyEqSet.mem_iff",
+      "unit_id": "U205",
+      "line": 955
+    },
+    {
+      "name": "Filter.EventuallyEqSet.of_eq",
+      "unit_id": "U259",
+      "line": 1099
+    },
+    {
+      "name": "Filter.EventuallyEqSet.refl",
+      "unit_id": "U257",
+      "line": 1094
+    },
+    {
+      "name": "Filter.EventuallyEqSet.rfl",
+      "unit_id": "U258",
+      "line": 1097
+    },
+    {
+      "name": "Filter.EventuallyEqSet.subset",
+      "unit_id": "U265",
+      "line": 1114
+    },
+    {
+      "name": "Filter.EventuallyEqSet.superset",
+      "unit_id": "U266",
+      "line": 1116
+    },
+    {
+      "name": "Filter.EventuallyEqSet.symm",
+      "unit_id": "U260",
+      "line": 1101
+    },
+    {
+      "name": "Filter.EventuallyEqSet.symmDiff",
+      "unit_id": "U271",
+      "line": 1133
+    },
+    {
+      "name": "Filter.EventuallyEqSet.trans",
+      "unit_id": "U261",
+      "line": 1104
+    },
+    {
+      "name": "Filter.EventuallyEqSet.union",
+      "unit_id": "U268",
+      "line": 1122
+    },
+    {
+      "name": "Filter.EventuallyLE.antisymm",
+      "unit_id": "U301",
+      "line": 1240
+    },
+    {
+      "name": "Filter.EventuallyLE.compl",
+      "unit_id": "U326",
+      "line": 1317
+    },
+    {
+      "name": "Filter.EventuallyLE.congr",
+      "unit_id": "U288",
+      "line": 1185
+    },
+    {
+      "name": "Filter.EventuallyLE.diff",
+      "unit_id": "U327",
+      "line": 1318
+    },
+    {
+      "name": "Filter.EventuallyLE.ge_iff_eq",
+      "unit_id": "U303",
+      "line": 1250
+    },
+    {
+      "name": "Filter.EventuallyLE.ge_iff_eq'",
+      "unit_id": "U304",
+      "line": 1250
+    },
+    {
+      "name": "Filter.EventuallyLE.inf",
+      "unit_id": "U335",
+      "line": 1346
+    },
+    {
+      "name": "Filter.EventuallyLE.inf_le_of_left_le",
+      "unit_id": "U339",
+      "line": 1356
+    },
+    {
+      "name": "Filter.EventuallyLE.inf_le_of_right_le",
+      "unit_id": "U341",
+      "line": 1361
+    },
+    {
+      "name": "Filter.EventuallyLE.inter",
+      "unit_id": "U324",
+      "line": 1315
+    },
+    {
+      "name": "Filter.EventuallyLE.le_inf",
+      "unit_id": "U337",
+      "line": 1351
+    },
+    {
+      "name": "Filter.EventuallyLE.le_sup_of_le_left",
+      "unit_id": "U340",
+      "line": 1356
+    },
+    {
+      "name": "Filter.EventuallyLE.le_sup_of_le_right",
+      "unit_id": "U342",
+      "line": 1361
+    },
+    {
+      "name": "Filter.EventuallyLE.of_le",
+      "unit_id": "U349",
+      "line": 1389
+    },
+    {
+      "name": "Filter.EventuallyLE.refl",
+      "unit_id": "U293",
+      "line": 1210
+    },
+    {
+      "name": "Filter.EventuallyLE.rfl",
+      "unit_id": "U294",
+      "line": 1214
+    },
+    {
+      "name": "Filter.EventuallyLE.sup",
+      "unit_id": "U336",
+      "line": 1346
+    },
+    {
+      "name": "Filter.EventuallyLE.sup_le",
+      "unit_id": "U338",
+      "line": 1351
+    },
+    {
+      "name": "Filter.EventuallyLE.trans",
+      "unit_id": "U295",
+      "line": 1217
+    },
+    {
+      "name": "Filter.EventuallyLE.trans_eq",
+      "unit_id": "U299",
+      "line": 1230
+    },
+    {
+      "name": "Filter.EventuallyLE.union",
+      "unit_id": "U325",
+      "line": 1316
+    },
+    {
+      "name": "Filter.EventuallySubset.antisymm",
+      "unit_id": "U319",
+      "line": 1296
+    },
+    {
+      "name": "Filter.EventuallySubset.compl",
+      "unit_id": "U322",
+      "line": 1306
+    },
+    {
+      "name": "Filter.EventuallySubset.diff",
+      "unit_id": "U323",
+      "line": 1309
+    },
+    {
+      "name": "Filter.EventuallySubset.eventually",
+      "unit_id": "U313",
+      "line": 1278
+    },
+    {
+      "name": "Filter.EventuallySubset.filter_mono",
+      "unit_id": "U314",
+      "line": 1280
+    },
+    {
+      "name": "Filter.EventuallySubset.instTransSet",
+      "unit_id": "U318",
+      "line": 1292
+    },
+    {
+      "name": "Filter.EventuallySubset.inter",
+      "unit_id": "U320",
+      "line": 1298
+    },
+    {
+      "name": "Filter.EventuallySubset.of_subset",
+      "unit_id": "U348",
+      "line": 1388
+    },
+    {
+      "name": "Filter.EventuallySubset.refl",
+      "unit_id": "U315",
+      "line": 1284
+    },
+    {
+      "name": "Filter.EventuallySubset.rfl",
+      "unit_id": "U316",
+      "line": 1287
+    },
+    {
+      "name": "Filter.EventuallySubset.trans",
+      "unit_id": "U317",
+      "line": 1289
+    },
+    {
+      "name": "Filter.EventuallySubset.union",
+      "unit_id": "U321",
+      "line": 1302
+    },
+    {
+      "name": "Filter.Frequently.and_eventually",
+      "unit_id": "U166",
+      "line": 800
+    },
+    {
+      "name": "Filter.Frequently.exists",
+      "unit_id": "U168",
+      "line": 809
+    },
+    {
+      "name": "Filter.Frequently.filter_mono",
+      "unit_id": "U164",
+      "line": 791
+    },
+    {
+      "name": "Filter.Frequently.inf_principal",
+      "unit_id": "U192",
+      "line": 904
+    },
+    {
+      "name": "Filter.Frequently.mono",
+      "unit_id": "U165",
+      "line": 795
+    },
+    {
+      "name": "Filter.Frequently.mp",
+      "unit_id": "U162",
+      "line": 783
+    },
+    {
+      "name": "Filter.Frequently.of_forall",
+      "unit_id": "U161",
+      "line": 779
+    },
+    {
+      "name": "Filter.Frequently.of_inf_principal",
+      "unit_id": "U193",
+      "line": 904
+    },
+    {
+      "name": "Filter.GenerateSets",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.GenerateSets.basic",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.GenerateSets.inter",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.GenerateSets.rec",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.GenerateSets.superset",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.GenerateSets.univ",
+      "unit_id": "U022",
+      "line": 162
+    },
+    {
+      "name": "Filter.Iic_principal",
+      "unit_id": "U066",
+      "line": 369
+    },
+    {
+      "name": "Filter.NeBot.mono",
+      "unit_id": "U043",
+      "line": 268
+    },
+    {
+      "name": "Filter.NeBot.ne",
+      "unit_id": "U041",
+      "line": 263
+    },
+    {
+      "name": "Filter.NeBot.nonempty",
+      "unit_id": "U087",
+      "line": 439
+    },
+    {
+      "name": "Filter.NeBot.nonempty_of_mem",
+      "unit_id": "U077",
+      "line": 405
+    },
+    {
+      "name": "Filter.NeBot.not_disjoint",
+      "unit_id": "U084",
+      "line": 428
+    },
+    {
+      "name": "Filter.biInf_sets_eq",
+      "unit_id": "U099",
+      "line": 506
+    },
+    {
+      "name": "Filter.biInter_mem'",
+      "unit_id": "U014",
+      "line": 120
+    },
+    {
+      "name": "Filter.bot_sets_eq",
+      "unit_id": "U049",
+      "line": 283
+    },
+    {
+      "name": "Filter.coext",
+      "unit_id": "U005",
+      "line": 88
+    },
+    {
+      "name": "Filter.compl_mem_comk",
+      "unit_id": "U350",
+      "line": 1395
+    },
+    {
+      "name": "Filter.compl_notMem",
+      "unit_id": "U080",
+      "line": 414
+    },
+    {
+      "name": "Filter.congr_sets",
+      "unit_id": "U011",
+      "line": 109
+    },
+    {
+      "name": "Filter.const_eventuallyEq",
+      "unit_id": "U138",
+      "line": 677
+    },
+    {
+      "name": "Filter.const_eventuallyEq'",
+      "unit_id": "U137",
+      "line": 674
+    },
+    {
+      "name": "Filter.copy_eq",
+      "unit_id": "U013",
+      "line": 118
+    },
+    {
+      "name": "Filter.diff_mem",
+      "unit_id": "U010",
+      "line": 107
+    },
+    {
+      "name": "Filter.diff_mem_inf_principal_compl",
+      "unit_id": "U124",
+      "line": 625
+    },
+    {
+      "name": "Filter.disjoint_iff",
+      "unit_id": "U082",
+      "line": 420
+    },
+    {
+      "name": "Filter.disjoint_of_disjoint_of_mem",
+      "unit_id": "U083",
+      "line": 424
+    },
+    {
+      "name": "Filter.empty_mem_iff_bot",
+      "unit_id": "U075",
+      "line": 399
+    },
+    {
+      "name": "Filter.empty_notMem",
+      "unit_id": "U078",
+      "line": 408
+    },
+    {
+      "name": "Filter.eq_biInf_of_mem_iff_exists_mem",
+      "unit_id": "U095",
+      "line": 475
+    },
+    {
+      "name": "Filter.eq_iInf_of_mem_iff_exists_mem",
+      "unit_id": "U094",
+      "line": 471
+    },
+    {
+      "name": "Filter.eq_or_neBot",
+      "unit_id": "U050",
+      "line": 285
+    },
+    {
+      "name": "Filter.eq_sInf_of_mem_iff_exists_mem",
+      "unit_id": "U093",
+      "line": 466
+    },
+    {
+      "name": "Filter.eq_top_of_neBot",
+      "unit_id": "U088",
+      "line": 442
+    },
+    {
+      "name": "Filter.eventuallyEqSet_comm",
+      "unit_id": "U278",
+      "line": 1147
+    },
+    {
+      "name": "Filter.eventuallyEqSet_empty",
+      "unit_id": "U206",
+      "line": 957
+    },
+    {
+      "name": "Filter.eventuallyEqSet_iff",
+      "unit_id": "U202",
+      "line": 950
+    },
+    {
+      "name": "Filter.eventuallyEqSet_iff_inf_principal",
+      "unit_id": "U333",
+      "line": 1339
+    },
+    {
+      "name": "Filter.eventuallyEqSet_univ",
+      "unit_id": "U208",
+      "line": 963
+    },
+    {
+      "name": "Filter.eventuallyEq_comm",
+      "unit_id": "U219",
+      "line": 999
+    },
+    {
+      "name": "Filter.eventuallyEq_empty",
+      "unit_id": "U207",
+      "line": 961
+    },
+    {
+      "name": "Filter.eventuallyEq_iff_all_subsets",
+      "unit_id": "U287",
+      "line": 1177
+    },
+    {
+      "name": "Filter.eventuallyEq_iff_exists_mem",
+      "unit_id": "U212",
+      "line": 977
+    },
+    {
+      "name": "Filter.eventuallyEq_iff_sub",
+      "unit_id": "U286",
+      "line": 1173
+    },
+    {
+      "name": "Filter.eventuallyEq_inf_principal_iff",
+      "unit_id": "U284",
+      "line": 1166
+    },
+    {
+      "name": "Filter.eventuallyEq_of_mem",
+      "unit_id": "U211",
+      "line": 973
+    },
+    {
+      "name": "Filter.eventuallyEq_principal",
+      "unit_id": "U283",
+      "line": 1162
+    },
+    {
+      "name": "Filter.eventuallyEq_set",
+      "unit_id": "U203",
+      "line": 953
+    },
+    {
+      "name": "Filter.eventuallyEq_top",
+      "unit_id": "U200",
+      "line": 944
+    },
+    {
+      "name": "Filter.eventuallyEq_univ",
+      "unit_id": "U209",
+      "line": 967
+    },
+    {
+      "name": "Filter.eventuallyLE_antisymm_iff",
+      "unit_id": "U302",
+      "line": 1245
+    },
+    {
+      "name": "Filter.eventuallyLE_congr",
+      "unit_id": "U289",
+      "line": 1190
+    },
+    {
+      "name": "Filter.eventuallyLE_iff_all_subsets",
+      "unit_id": "U290",
+      "line": 1195
+    },
+    {
+      "name": "Filter.eventuallySubset_antisymm_iff",
+      "unit_id": "U332",
+      "line": 1335
+    },
+    {
+      "name": "Filter.eventuallySubset_iff_inf_principal_le",
+      "unit_id": "U330",
+      "line": 1327
+    },
+    {
+      "name": "Filter.eventuallySubset_iff_mem_inf_principal",
+      "unit_id": "U328",
+      "line": 1320
+    },
+    {
+      "name": "Filter.eventually_and",
+      "unit_id": "U144",
+      "line": 702
+    },
+    {
+      "name": "Filter.eventually_bot",
+      "unit_id": "U150",
+      "line": 729
+    },
+    {
+      "name": "Filter.eventually_congr",
+      "unit_id": "U146",
+      "line": 711
+    },
+    {
+      "name": "Filter.eventually_const",
+      "unit_id": "U136",
+      "line": 670
+    },
+    {
+      "name": "Filter.eventually_false_iff_eq_bot",
+      "unit_id": "U135",
+      "line": 666
+    },
+    {
+      "name": "Filter.eventually_iSup",
+      "unit_id": "U154",
+      "line": 747
+    },
+    {
+      "name": "Filter.eventually_iff",
+      "unit_id": "U127",
+      "line": 638
+    },
+    {
+      "name": "Filter.eventually_iff_all_subsets",
+      "unit_id": "U159",
+      "line": 768
+    },
+    {
+      "name": "Filter.eventually_iff_exists_mem",
+      "unit_id": "U139",
+      "line": 681
+    },
+    {
+      "name": "Filter.eventually_imp_distrib_left",
+      "unit_id": "U149",
+      "line": 725
+    },
+    {
+      "name": "Filter.eventually_imp_distrib_right",
+      "unit_id": "U185",
+      "line": 876
+    },
+    {
+      "name": "Filter.eventually_inf",
+      "unit_id": "U157",
+      "line": 760
+    },
+    {
+      "name": "Filter.eventually_inf_principal",
+      "unit_id": "U158",
+      "line": 764
+    },
+    {
+      "name": "Filter.eventually_mem_principal",
+      "unit_id": "U020",
+      "line": 154
+    },
+    {
+      "name": "Filter.eventually_mem_set",
+      "unit_id": "U128",
+      "line": 641
+    },
+    {
+      "name": "Filter.eventually_of_mem",
+      "unit_id": "U131",
+      "line": 653
+    },
+    {
+      "name": "Filter.eventually_or_distrib_left",
+      "unit_id": "U147",
+      "line": 715
+    },
+    {
+      "name": "Filter.eventually_or_distrib_right",
+      "unit_id": "U148",
+      "line": 720
+    },
+    {
+      "name": "Filter.eventually_principal",
+      "unit_id": "U155",
+      "line": 752
+    },
+    {
+      "name": "Filter.eventually_sSup",
+      "unit_id": "U153",
+      "line": 742
+    },
+    {
+      "name": "Filter.eventually_sup",
+      "unit_id": "U152",
+      "line": 737
+    },
+    {
+      "name": "Filter.eventually_top",
+      "unit_id": "U151",
+      "line": 733
+    },
+    {
+      "name": "Filter.eventually_true",
+      "unit_id": "U133",
+      "line": 661
+    },
+    {
+      "name": "Filter.exists_mem_and_iff",
+      "unit_id": "U018",
+      "line": 136
+    },
+    {
+      "name": "Filter.exists_mem_subset_iff",
+      "unit_id": "U016",
+      "line": 130
+    },
+    {
+      "name": "Filter.ext'",
+      "unit_id": "U129",
+      "line": 645
+    },
+    {
+      "name": "Filter.filter_eq_bot_of_isEmpty",
+      "unit_id": "U081",
+      "line": 417
+    },
+    {
+      "name": "Filter.filter_eq_iff",
+      "unit_id": "U002",
+      "line": 82
+    },
+    {
+      "name": "Filter.forall_eventually_of_eventually_forall",
+      "unit_id": "U143",
+      "line": 698
+    },
+    {
+      "name": "Filter.forall_mem_nonempty_iff_neBot",
+      "unit_id": "U089",
+      "line": 449
+    },
+    {
+      "name": "Filter.frequently_and_distrib_left",
+      "unit_id": "U186",
+      "line": 880
+    },
+    {
+      "name": "Filter.frequently_and_distrib_right",
+      "unit_id": "U187",
+      "line": 885
+    },
+    {
+      "name": "Filter.frequently_bot",
+      "unit_id": "U188",
+      "line": 890
+    },
+    {
+      "name": "Filter.frequently_congr",
+      "unit_id": "U163",
+      "line": 787
+    },
+    {
+      "name": "Filter.frequently_const",
+      "unit_id": "U178",
+      "line": 850
+    },
+    {
+      "name": "Filter.frequently_false",
+      "unit_id": "U177",
+      "line": 847
+    },
+    {
+      "name": "Filter.frequently_iSup",
+      "unit_id": "U196",
+      "line": 915
+    },
+    {
+      "name": "Filter.frequently_iff",
+      "unit_id": "U173",
+      "line": 830
+    },
+    {
+      "name": "Filter.frequently_iff_forall_eventually_exists_and",
+      "unit_id": "U172",
+      "line": 825
+    },
+    {
+      "name": "Filter.frequently_iff_neBot",
+      "unit_id": "U170",
+      "line": 818
+    },
+    {
+      "name": "Filter.frequently_imp_distrib",
+      "unit_id": "U182",
+      "line": 865
+    },
+    {
+      "name": "Filter.frequently_imp_distrib_left",
+      "unit_id": "U183",
+      "line": 869
+    },
+    {
+      "name": "Filter.frequently_imp_distrib_right",
+      "unit_id": "U184",
+      "line": 872
+    },
+    {
+      "name": "Filter.frequently_inf_principal",
+      "unit_id": "U191",
+      "line": 900
+    },
+    {
+      "name": "Filter.frequently_mem_iff_neBot",
+      "unit_id": "U171",
+      "line": 822
+    },
+    {
+      "name": "Filter.frequently_or_distrib",
+      "unit_id": "U179",
+      "line": 854
+    },
+    {
+      "name": "Filter.frequently_or_distrib_left",
+      "unit_id": "U180",
+      "line": 859
+    },
+    {
+      "name": "Filter.frequently_or_distrib_right",
+      "unit_id": "U181",
+      "line": 862
+    },
+    {
+      "name": "Filter.frequently_principal",
+      "unit_id": "U190",
+      "line": 896
+    },
+    {
+      "name": "Filter.frequently_sSup",
+      "unit_id": "U195",
+      "line": 910
+    },
+    {
+      "name": "Filter.frequently_sup",
+      "unit_id": "U194",
+      "line": 906
+    },
+    {
+      "name": "Filter.frequently_top",
+      "unit_id": "U189",
+      "line": 893
+    },
+    {
+      "name": "Filter.frequently_true_iff_neBot",
+      "unit_id": "U176",
+      "line": 843
+    },
+    {
+      "name": "Filter.generate",
+      "unit_id": "U023",
+      "line": 169
+    },
+    {
+      "name": "Filter.generate_empty",
+      "unit_id": "U054",
+      "line": 298
+    },
+    {
+      "name": "Filter.generate_eq_biInf",
+      "unit_id": "U074",
+      "line": 394
+    },
+    {
+      "name": "Filter.generate_iUnion",
+      "unit_id": "U057",
+      "line": 308
+    },
+    {
+      "name": "Filter.generate_singleton",
+      "unit_id": "U026",
+      "line": 184
+    },
+    {
+      "name": "Filter.generate_union",
+      "unit_id": "U056",
+      "line": 304
+    },
+    {
+      "name": "Filter.generate_univ",
+      "unit_id": "U055",
+      "line": 301
+    },
+    {
+      "name": "Filter.giGenerate",
+      "unit_id": "U029",
+      "line": 201
+    },
+    {
+      "name": "Filter.hnot_principal",
+      "unit_id": "U113",
+      "line": 585
+    },
+    {
+      "name": "Filter.iInf_eq_generate",
+      "unit_id": "U062",
+      "line": 327
+    },
+    {
+      "name": "Filter.iInf_neBot_iff_of_directed",
+      "unit_id": "U108",
+      "line": 561
+    },
+    {
+      "name": "Filter.iInf_neBot_iff_of_directed'",
+      "unit_id": "U107",
+      "line": 557
+    },
+    {
+      "name": "Filter.iInf_neBot_of_directed",
+      "unit_id": "U104",
+      "line": 537
+    },
+    {
+      "name": "Filter.iInf_neBot_of_directed'",
+      "unit_id": "U103",
+      "line": 530
+    },
+    {
+      "name": "Filter.iInf_sets_eq",
+      "unit_id": "U096",
+      "line": 480
+    },
+    {
+      "name": "Filter.iInf_sets_induct",
+      "unit_id": "U064",
+      "line": 333
+    },
+    {
+      "name": "Filter.iInter_mem'",
+      "unit_id": "U015",
+      "line": 125
+    },
+    {
+      "name": "Filter.iSup_inf_principal",
+      "unit_id": "U120",
+      "line": 610
+    },
+    {
+      "name": "Filter.iSup_join",
+      "unit_id": "U101",
+      "line": 514
+    },
+    {
+      "name": "Filter.iSup_neBot",
+      "unit_id": "U061",
+      "line": 323
+    },
+    {
+      "name": "Filter.iSup_principal",
+      "unit_id": "U111",
+      "line": 577
+    },
+    {
+      "name": "Filter.iSup_sets_eq",
+      "unit_id": "U053",
+      "line": 295
+    },
+    {
+      "name": "Filter.inf_eq_bot_iff",
+      "unit_id": "U085",
+      "line": 431
+    },
+    {
+      "name": "Filter.inf_principal",
+      "unit_id": "U109",
+      "line": 567
+    },
+    {
+      "name": "Filter.inf_principal_eq_bot",
+      "unit_id": "U121",
+      "line": 614
+    },
+    {
+      "name": "Filter.inhabitedMem",
+      "unit_id": "U001",
+      "line": 79
+    },
+    {
+      "name": "Filter.instCoframe",
+      "unit_id": "U102",
+      "line": 519
+    },
+    {
+      "name": "Filter.instCompleteLatticeFilter",
+      "unit_id": "U039",
+      "line": 244
+    },
+    {
+      "name": "Filter.instInhabited",
+      "unit_id": "U040",
+      "line": 259
+    },
+    {
+      "name": "Filter.instNeBotTop",
+      "unit_id": "U090",
+      "line": 453
+    },
+    {
+      "name": "Filter.instNontrivialFilter",
+      "unit_id": "U091",
+      "line": 456
+    },
+    {
+      "name": "Filter.instTransForallEventuallyEq",
+      "unit_id": "U223",
+      "line": 1014
+    },
+    {
+      "name": "Filter.instTransForallEventuallyEqEventuallyLE",
+      "unit_id": "U298",
+      "line": 1227
+    },
+    {
+      "name": "Filter.instTransForallEventuallyLE",
+      "unit_id": "U296",
+      "line": 1221
+    },
+    {
+      "name": "Filter.instTransForallEventuallyLEEventuallyEq",
+      "unit_id": "U300",
+      "line": 1233
+    },
+    {
+      "name": "Filter.instTransSetMem",
+      "unit_id": "U006",
+      "line": 93
+    },
+    {
+      "name": "Filter.instTransSetMem_1",
+      "unit_id": "U007",
+      "line": 96
+    },
+    {
+      "name": "Filter.inter_eventuallyEqSet_left",
+      "unit_id": "U279",
+      "line": 1150
+    },
+    {
+      "name": "Filter.inter_eventuallyEqSet_right",
+      "unit_id": "U281",
+      "line": 1156
+    },
+    {
+      "name": "Filter.inter_eventuallyEq_left",
+      "unit_id": "U280",
+      "line": 1154
+    },
+    {
+      "name": "Filter.inter_eventuallyEq_right",
+      "unit_id": "U282",
+      "line": 1160
+    },
+    {
+      "name": "Filter.inter_mem_iff",
+      "unit_id": "U008",
+      "line": 99
+    },
+    {
+      "name": "Filter.inter_mem_inf",
+      "unit_id": "U033",
+      "line": 218
+    },
+    {
+      "name": "Filter.isCompl_principal",
+      "unit_id": "U117",
+      "line": 599
+    },
+    {
+      "name": "Filter.isGLB_sInf",
+      "unit_id": "U038",
+      "line": 241
+    },
+    {
+      "name": "Filter.isLUB_sSup",
+      "unit_id": "U037",
+      "line": 238
+    },
+    {
+      "name": "Filter.join_le",
+      "unit_id": "U343",
+      "line": 1366
+    },
+    {
+      "name": "Filter.join_mono",
+      "unit_id": "U126",
+      "line": 633
+    },
+    {
+      "name": "Filter.join_principal_eq_sSup",
+      "unit_id": "U071",
+      "line": 385
+    },
+    {
+      "name": "Filter.le_generate_iff",
+      "unit_id": "U025",
+      "line": 179
+    },
+    {
+      "name": "Filter.le_principal_iff",
+      "unit_id": "U065",
+      "line": 365
+    },
+    {
+      "name": "Filter.mem_biInf_of_directed",
+      "unit_id": "U098",
+      "line": 501
+    },
+    {
+      "name": "Filter.mem_generate_of_mem",
+      "unit_id": "U024",
+      "line": 176
+    },
+    {
+      "name": "Filter.mem_iInf_of_directed",
+      "unit_id": "U097",
+      "line": 497
+    },
+    {
+      "name": "Filter.mem_iInf_of_mem",
+      "unit_id": "U063",
+      "line": 330
+    },
+    {
+      "name": "Filter.mem_iSup",
+      "unit_id": "U060",
+      "line": 319
+    },
+    {
+      "name": "Filter.mem_inf_iff",
+      "unit_id": "U030",
+      "line": 209
+    },
+    {
+      "name": "Filter.mem_inf_iff_superset",
+      "unit_id": "U035",
+      "line": 226
+    },
+    {
+      "name": "Filter.mem_inf_of_inter",
+      "unit_id": "U034",
+      "line": 222
+    },
+    {
+      "name": "Filter.mem_inf_of_left",
+      "unit_id": "U031",
+      "line": 212
+    },
+    {
+      "name": "Filter.mem_inf_of_right",
+      "unit_id": "U032",
+      "line": 215
+    },
+    {
+      "name": "Filter.mem_inf_principal",
+      "unit_id": "U119",
+      "line": 607
+    },
+    {
+      "name": "Filter.mem_inf_principal'",
+      "unit_id": "U118",
+      "line": 603
+    },
+    {
+      "name": "Filter.mem_of_eq_bot",
+      "unit_id": "U122",
+      "line": 618
+    },
+    {
+      "name": "Filter.mem_principal_self",
+      "unit_id": "U019",
+      "line": 152
+    },
+    {
+      "name": "Filter.mem_sdiff_iff_union",
+      "unit_id": "U036",
+      "line": 231
+    },
+    {
+      "name": "Filter.mem_sup",
+      "unit_id": "U058",
+      "line": 312
+    },
+    {
+      "name": "Filter.mkOfClosure",
+      "unit_id": "U027",
+      "line": 188
+    },
+    {
+      "name": "Filter.mkOfClosure_sets",
+      "unit_id": "U028",
+      "line": 196
+    },
+    {
+      "name": "Filter.monotone_mem",
+      "unit_id": "U017",
+      "line": 133
+    },
+    {
+      "name": "Filter.monotone_principal",
+      "unit_id": "U068",
+      "line": 376
+    },
+    {
+      "name": "Filter.neBot_of_le",
+      "unit_id": "U044",
+      "line": 272
+    },
+    {
+      "name": "Filter.neBot_sup_of_left",
+      "unit_id": "U046",
+      "line": 278
+    },
+    {
+      "name": "Filter.neBot_sup_of_right",
+      "unit_id": "U047",
+      "line": 279
+    },
+    {
+      "name": "Filter.nonempty_of_mem",
+      "unit_id": "U076",
+      "line": 402
+    },
+    {
+      "name": "Filter.nonempty_of_neBot",
+      "unit_id": "U079",
+      "line": 411
+    },
+    {
+      "name": "Filter.nontrivial_iff_nonempty",
+      "unit_id": "U092",
+      "line": 459
+    },
+    {
+      "name": "Filter.not_disjoint_self_iff",
+      "unit_id": "U048",
+      "line": 281
+    },
+    {
+      "name": "Filter.not_eventually",
+      "unit_id": "U174",
+      "line": 835
+    },
+    {
+      "name": "Filter.not_frequently",
+      "unit_id": "U175",
+      "line": 839
+    },
+    {
+      "name": "Filter.not_le",
+      "unit_id": "U021",
+      "line": 160
+    },
+    {
+      "name": "Filter.not_neBot",
+      "unit_id": "U042",
+      "line": 265
+    },
+    {
+      "name": "Filter.principal_empty",
+      "unit_id": "U073",
+      "line": 390
+    },
+    {
+      "name": "Filter.principal_eq_bot_iff",
+      "unit_id": "U114",
+      "line": 589
+    },
+    {
+      "name": "Filter.principal_eq_iff_eq",
+      "unit_id": "U069",
+      "line": 379
+    },
+    {
+      "name": "Filter.principal_injective",
+      "unit_id": "U070",
+      "line": 382
+    },
+    {
+      "name": "Filter.principal_le_iff",
+      "unit_id": "U125",
+      "line": 628
+    },
+    {
+      "name": "Filter.principal_mono",
+      "unit_id": "U067",
+      "line": 372
+    },
+    {
+      "name": "Filter.principal_neBot_iff",
+      "unit_id": "U115",
+      "line": 593
+    },
+    {
+      "name": "Filter.principal_sdiff_principal",
+      "unit_id": "U112",
+      "line": 581
+    },
+    {
+      "name": "Filter.principal_univ",
+      "unit_id": "U072",
+      "line": 387
+    },
+    {
+      "name": "Filter.sInf_neBot_of_directed",
+      "unit_id": "U106",
+      "line": 552
+    },
+    {
+      "name": "Filter.sInf_neBot_of_directed'",
+      "unit_id": "U105",
+      "line": 546
+    },
+    {
+      "name": "Filter.sSup_sets_eq",
+      "unit_id": "U052",
+      "line": 292
+    },
+    {
+      "name": "Filter.sdiff_mem",
+      "unit_id": "U009",
+      "line": 104
+    },
+    {
+      "name": "Filter.sdiff_mem_inf_principal_compl",
+      "unit_id": "U123",
+      "line": 621
+    },
+    {
+      "name": "Filter.set_eventuallyEq_iff_inf_principal",
+      "unit_id": "U334",
+      "line": 1343
+    },
+    {
+      "name": "Filter.set_eventuallyLE_iff_inf_principal_le",
+      "unit_id": "U331",
+      "line": 1332
+    },
+    {
+      "name": "Filter.set_eventuallyLE_iff_mem_inf_principal",
+      "unit_id": "U329",
+      "line": 1324
+    },
+    {
+      "name": "Filter.sets_injective",
+      "unit_id": "U012",
+      "line": 113
+    },
+    {
+      "name": "Filter.sets_ssubset_sets",
+      "unit_id": "U004",
+      "line": 86
+    },
+    {
+      "name": "Filter.sets_subset_sets",
+      "unit_id": "U003",
+      "line": 85
+    },
+    {
+      "name": "Filter.skolem",
+      "unit_id": "U198",
+      "line": 926
+    },
+    {
+      "name": "Filter.sup_join",
+      "unit_id": "U100",
+      "line": 510
+    },
+    {
+      "name": "Filter.sup_neBot",
+      "unit_id": "U045",
+      "line": 275
+    },
+    {
+      "name": "Filter.sup_principal",
+      "unit_id": "U110",
+      "line": 573
+    },
+    {
+      "name": "Filter.sup_sets_eq",
+      "unit_id": "U051",
+      "line": 289
+    },
+    {
+      "name": "Filter.union_mem_sup",
+      "unit_id": "U059",
+      "line": 316
+    },
+    {
+      "name": "Filter.unique",
+      "unit_id": "U086",
+      "line": 434
+    },
+    {
+      "name": "LE.le.eventuallyLE",
+      "unit_id": "U347",
+      "line": 1385
+    },
+    {
+      "name": "LE.le.eventuallySubset",
+      "unit_id": "U346",
+      "line": 1382
+    },
+    {
+      "name": "Set.EqOn.eventuallyEq",
+      "unit_id": "U344",
+      "line": 1375
+    },
+    {
+      "name": "Set.EqOn.eventuallyEq_of_mem",
+      "unit_id": "U345",
+      "line": 1378
+    },
+    {
+      "name": "Set.Nonempty.principal_neBot",
+      "unit_id": "U116",
+      "line": 597
+    }
+  ],
+  "generated_count": 5,
+  "source_names_missing_from_units": [],
+  "unit_names_not_in_source": [],
+  "generated_names_not_in_source": [],
+  "coverage_ok": true
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "echo-course-index/v1",
+  "courses": [
+    {
+      "id": "measure-theory",
+      "title": "测度论",
+      "description": "从外测度、Dirac 测度到子 σ-代数上的限制测度。",
+      "path": "measure-theory.json"
+    },
+    {
+      "id": "topology",
+      "title": "拓扑学",
+      "description": "占位课程：等待通过“想学点什么？”完成 intake 立项。",
+      "path": "topology.json"
+    },
+    {
+      "id": "filter-theory",
+      "title": "滤子理论",
+      "description": "以 Mathlib 的 module import 顺序为纲：滤子的定义与 eventually/Tendsto 语言，滤子基、映射与乘积，atTop/atBot，超滤子，最后是 liminf/limsup。前置基础：集合论与量词、偏序与格、Zorn 引理陈述。",
+      "path": "filter-theory.json"
+    }
+  ]
+}

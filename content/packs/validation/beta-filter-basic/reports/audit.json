@@ -1,0 +1,16 @@
+{
+  "module": "Mathlib.Order.Filter.Basic",
+  "coverage_ok": true,
+  "lint_ok": true,
+  "lint_errors": [],
+  "unit_count": 350,
+  "compile_all_exit_zero": true,
+  "compile_forbidden_hits": {},
+  "type_check_all_exit_zero": true,
+  "type_pairs": 350,
+  "type_skipped": [],
+  "reader_issues": [],
+  "missing_artifacts": [],
+  "reader_scan_mode": "warning",
+  "all_checks_ok": true
+}

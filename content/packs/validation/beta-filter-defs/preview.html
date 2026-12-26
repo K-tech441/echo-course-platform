@@ -1,0 +1,1093 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.Order.Filter.Defs · beta reader</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+body{margin:0;background:#f7f8fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 90px}h1{font-size:26px;margin:0 0 4px}h2{margin:30px 0 12px;font-size:20px;border-bottom:2px solid #e5e7eb;padding-bottom:5px}h3{font-size:17px;margin:22px 0 8px}
+.sub{color:#64748b;margin:0 0 18px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 3px;font-size:16px}.meta{color:#64748b;font-size:12px;margin:2px 0 10px}.badge{display:inline-block;background:#eff6ff;color:#2563eb;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:6px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 3px;color:#334155}pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ctx{margin:4px 0 8px 16px;padding:0}.ctx li{margin:2px 0;font-size:13px}details{border:1px dashed #e5e7eb;border-radius:9px;padding:8px 12px;margin-top:8px}summary{cursor:pointer;color:#2563eb;font-size:13px}
+.toc a{color:#2563eb;text-decoration:none}.toc a:hover{text-decoration:underline}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 14px;color:#7c2d12;font-size:13px}
+.back{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;color:#2563eb;cursor:pointer;font-size:13px;margin-bottom:10px}
+#selection-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#111827;color:#f9fafb;padding:6px 10px;border-radius:8px;font-size:12px;display:none;max-width:90vw;z-index:999}
+#selection-bar code{color:#93c5fd}
+</style></head><body><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<h1>Mathlib.Order.Filter.Defs</h1><p class="sub">beta reader · 66 units · MNL / KaTeX</p>
+<div class="note">框选任意正文，底部会显示可用的稳定 anchor；当前只记录 anchor，不发送请求。</div>
+<div class="card" id="U001" data-anchor="Mathlib.Order.Filter.Defs::U001">
+<h4>U001 · 滤子：含全集、向上封闭、有限交封闭的集合族<span class="badge">math_core</span></h4>
+<div class="meta">source: Filter · L74 · local: </div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$F$ 为 $\alpha$ 的子集族，即 $\mathcal{P}(\alpha)$ 的子集</li>
+<li>公理一：$\alpha \in F$</li>
+<li>公理二：$x \in F$ 且 $x \subseteq y$ 蕴含 $y \in F$</li>
+<li>公理三：$x \in F$ 且 $y \in F$ 蕴含 $x \cap y \in F$</li>
+<li>不要求 $F \ne \mathcal{P}(\alpha)$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U001::statement"><p>设 $\alpha$ 为类型。<br>$\alpha$ 上的滤子 $\mathcal{F}$ 由一族 $\alpha$ 的子集给出，即一个集合族 $F \subseteq \mathcal{P}(\alpha)$，并满足三条公理：其一，全集 $\alpha$ 属于 $F$；其二，若 $x \in F$ 且 $x \subseteq y$，则 $y \in F$（向上封闭）；其三，若 $x \in F$ 且 $y \in F$，则 $x \cap y \in F$（二元交封闭）。<br>这里不排除 $F = \mathcal{P}(\alpha)$：允许全体子集构成一个滤子，因此不要求滤子非真。<br></p></div>
+<label>Formal anchor</label><pre>structure Filter (α : Type*) where
+  sets : Set (Set α)
+  univ_sets : Set.univ ∈ sets
+  sets_of_superset {x y} : x ∈ sets → x ⊆ y → y ∈ sets
+  inter_sets {x y} : x ∈ sets → y ∈ sets → x ∩ y ∈ sets</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U001::proof"><p>这是结构定义：一个滤子就是四元组（集合族、含全集的证明、向上封闭的证明、交封闭的证明）；除集合族外的三个字段都是命题的证明，因此滤子完全由集合族决定（见外延性一条）。<br>三条公理分别对应滤子作为“大集合族”的封闭性要求。<br>定义本身无需证明。<br></p></div>
+</div>
+<div class="card" id="U002" data-anchor="Mathlib.Order.Filter.Defs::U002">
+<h4>U002 · 集合族相同的两个滤子相等<span class="badge">math_support</span></h4>
+<div class="meta">source: filter_eq · L88 · local: BetaFilterDefs.filter_eq</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U002::statement"><p>设 $\mathcal{F}, \mathcal{G}$ 是 $\alpha$ 上的滤子。<br>若它们的底层集合族相等，即 $\mathcal{F}.sets = \mathcal{G}.sets$，则 $\mathcal{F} = \mathcal{G}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.filter_eq : ∀ {α : Type*} {f g : Filter α}, f.sets = g.sets → f = g</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U002::proof"><p>把两个滤子按结构展开为四元组：集合族、含全集的证明、向上封闭的证明、交封闭的证明。<br>假设说两集合族这个第一分量相等；其余三个分量都是命题的证明，由命题证明的无关性，它们不造成区别。<br>于是两个四元组相等，即 $\mathcal{F} = \mathcal{G}$。<br>形式化时对两个结构做模式匹配，在集合族相等处化为自反情形。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem filter_eq : ∀ {f g : Filter α}, f.sets = g.sets → f = g
+  | ⟨_, _, _, _⟩, ⟨_, _, _, _⟩, rfl =&gt; rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U003" data-anchor="Mathlib.Order.Filter.Defs::U003">
+<h4>U003 · 滤子的属于关系<span class="badge">math_core</span></h4>
+<div class="meta">source: instMembership · L92 · local: BetaFilterDefs.instMembership</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U003::statement"><p>对任意类型 $\alpha$，在 $\alpha$ 的子集与 $\alpha$ 上的滤子之间定义属于关系：对滤子 $\mathcal{F}$ 与子集 $s$，规定 $s \in \mathcal{F}$ 当且仅当 $s$ 属于 $\mathcal{F}$ 的底层集合族，即 $s \in \mathcal{F}.sets$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instMembership {α : Type*} : Membership (Set α) (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U003::proof"><p>按定义，属于关系就是底层集合族的属于关系；无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instMembership : Membership (Set α) (Filter α) :=
+  ⟨fun F U =&gt; U ∈ F.sets⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U004" data-anchor="Mathlib.Order.Filter.Defs::U004">
+<h4>U004 · 滤子的外延性<span class="badge">math_api</span></h4>
+<div class="meta">source: ext · L95 · local: BetaFilterDefs.ext</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U004::statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>若对每个子集 $s$，$s \in \mathcal{F}$ 与 $s \in \mathcal{G}$ 等价，则 $\mathcal{F} = \mathcal{G}$。<br></p></div>
+<label>Formal anchor</label><pre>protected theorem Filter.ext {α : Type*} {f g : Filter α} (h : ∀ s, s ∈ f ↔ s ∈ g) : f = g</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U004::proof"><p>由假设，两滤子的集合族作为集合具有相同的元素，故由集合外延性得 $\mathcal{F}.sets = \mathcal{G}.sets$。<br>再由滤子由集合族决定（U002）得 $\mathcal{F} = \mathcal{G}$。<br>形式化中，集合族相等由集合外延性给出，随后应用上一条。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[ext]
+protected theorem ext (h : ∀ s, s ∈ f ↔ s ∈ g) : f = g :=
+  filter_eq &lt;| Set.ext h</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U002">U002</a></p>
+</div>
+<div class="card" id="U005" data-anchor="Mathlib.Order.Filter.Defs::U005">
+<h4>U005 · 由数据构造的滤子之属于判据<span class="badge">math_support</span></h4>
+<div class="meta">source: mem_mk · L98 · local: BetaFilterDefs.mem_mk</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+<li>$t$ 为 $\alpha$ 的子集族</li>
+<li>$h_1, h_2, h_3$ 为 $t$ 满足滤子三条公理的证明</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U005::statement"><p>设 $t$ 是 $\alpha$ 的子集族，且 $h_1, h_2, h_3$ 分别是使 $t$ 满足含全集、向上封闭、二元交封闭三条公理的证明。<br>则由这些数据构造出的滤子 $\mathrm{mk}(t, h_1, h_2, h_3)$ 满足：对每个子集 $s$，$s \in \mathrm{mk}(t, h_1, h_2, h_3)$ 当且仅当 $s \in t$。<br></p></div>
+<label>Formal anchor</label><pre>protected theorem Filter.mem_mk {α : Type*} {s : Set α} {t : Set (Set α)} {h₁ h₂ h₃} : s ∈ Filter.mk t h₁ h₂ h₃ ↔ s ∈ t</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U005::proof"><p>按定义展开：$\mathrm{mk}(t, h_1, h_2, h_3)$ 的集合族字段就是 $t$，而滤子的属于关系按定义为底层集合族的属于。<br>于是两边是同一个命题，按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+protected theorem mem_mk {t : Set (Set α)} {h₁ h₂ h₃} :
+    s ∈ Filter.mk t h₁ h₂ h₃ ↔ s ∈ t :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U006" data-anchor="Mathlib.Order.Filter.Defs::U006">
+<h4>U006 · 属于滤子与属于其集合族等价<span class="badge">automation</span></h4>
+<div class="meta">source: mem_sets · L102 · local: BetaFilterDefs.mem_sets</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U006::statement"><p>对任意滤子 $\mathcal{F}$ 与子集 $s$，$s$ 属于 $\mathcal{F}$ 的底层集合族当且仅当 $s$ 属于 $\mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>protected theorem Filter.mem_sets {α : Type*} {f : Filter α} {s : Set α} : s ∈ f.sets ↔ s ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U006::proof"><p>按属于关系的定义，两边是同一个命题；无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+protected theorem mem_sets : s ∈ f.sets ↔ s ∈ f :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U007" data-anchor="Mathlib.Order.Filter.Defs::U007">
+<h4>U007 · 全集属于每个滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: univ_mem · L106 · local: BetaFilterDefs.univ_mem</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U007::statement"><p>对 $\alpha$ 上的任意滤子 $\mathcal{F}$，全集 $\alpha$ 属于 $\mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.univ_mem {α : Type*} {f : Filter α} : univ ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U007::proof"><p>这是滤子的第一条公理（含全集），即结构字段给出的证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem univ_mem : univ ∈ f :=
+  f.univ_sets</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U008" data-anchor="Mathlib.Order.Filter.Defs::U008">
+<h4>U008 · 滤子的向上封闭性<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_of_superset · L110 · local: BetaFilterDefs.mem_of_superset</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$x, y$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U008::statement"><p>设 $x, y$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $x \in \mathcal{F}$ 且 $x \subseteq y$，则 $y \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_of_superset {α : Type*} {f : Filter α} {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U008::proof"><p>这是滤子的向上封闭公理（结构字段）：由 $x \in \mathcal{F}$ 与 $x \subseteq y$ 直接得 $y \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[gcongr]
+theorem mem_of_superset {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f :=
+  f.sets_of_superset hx hxy</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U009" data-anchor="Mathlib.Order.Filter.Defs::U009">
+<h4>U009 · 含每个元素的集合属于滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: univ_mem&#x27; · L113 · local: BetaFilterDefs.univ_mem&#x27;</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+<li>假设：$\forall a,\ a \in s$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U009::statement"><p>设 $s$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若对每个 $a \in \alpha$ 都有 $a \in s$（即 $s$ 是全集），则 $s \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.univ_mem&#x27; {α : Type*} {f : Filter α} {s : Set α} (h : ∀ a, a ∈ s) : s ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U009::proof"><p>由 U007，全集 $\alpha \in \mathcal{F}$。<br>由假设，$s$ 含每个元素，故 $\alpha \subseteq s$。<br>由向上封闭（U008）得 $s \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem univ_mem&#x27; (h : ∀ a, a ∈ s) : s ∈ f :=
+  mem_of_superset univ_mem fun x _ =&gt; h x</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U008">U008</a></p>
+</div>
+<div class="card" id="U010" data-anchor="Mathlib.Order.Filter.Defs::U010">
+<h4>U010 · 属于滤子的两集合之交属于滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: inter_mem · L116 · local: BetaFilterDefs.inter_mem</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U010::statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $s \in \mathcal{F}$ 且 $t \in \mathcal{F}$，则 $s \cap t \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.inter_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (ht : t ∈ f) : s ∩ t ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U010::proof"><p>这是滤子的二元交封闭公理（结构字段）：由 $s \in \mathcal{F}$ 与 $t \in \mathcal{F}$ 直接得 $s \cap t \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem inter_mem (hs : s ∈ f) (ht : t ∈ f) : s ∩ t ∈ f :=
+  f.inter_sets hs ht</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U011" data-anchor="Mathlib.Order.Filter.Defs::U011">
+<h4>U011 · 由蕴含集属于滤子推出结论集属于滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: mp_mem · L119 · local: BetaFilterDefs.mp_mem</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+<li>假设一：$s \in \mathcal{F}$</li>
+<li>假设二：$\{x \mid x \in s \to x \in t\} \in \mathcal{F}$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U011::statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $s \in \mathcal{F}$ 且集合 $\{x \mid x \in s \to x \in t\}$ 属于 $\mathcal{F}$，则 $t \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mp_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (h : { x | x ∈ s → x ∈ t } ∈ f) : t ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U011::proof"><p>记 $u = \{x \mid x \in s \to x \in t\}$。<br>由 $s \in \mathcal{F}$、$u \in \mathcal{F}$ 与交封闭（U010）得 $s \cap u \in \mathcal{F}$。<br>而 $s \cap u \subseteq t$：若 $x \in s$ 且 $x \in u$，则 $x \in s$ 且由 $x \in s \to x \in t$ 得 $x \in t$。<br>再由向上封闭（U008）得 $t \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem mp_mem (hs : s ∈ f) (h : { x | x ∈ s → x ∈ t } ∈ f) : t ∈ f :=
+  mem_of_superset (inter_mem hs h) fun _ ⟨h₁, h₂⟩ =&gt; h₂ h₁</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U012" data-anchor="Mathlib.Order.Filter.Defs::U012">
+<h4>U012 · 改写滤子的集合族<span class="badge">math_support</span></h4>
+<div class="meta">source: copy · L123 · local: BetaFilterDefs.copy</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$S$ 为 $\alpha$ 的子集族</li>
+<li>假设：$\forall s,\ s \in S \leftrightarrow s \in \mathcal{F}$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U012::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$S$ 为 $\alpha$ 的子集族，且对每个子集 $s$ 有 $s \in S \iff s \in \mathcal{F}$。<br>则由这些数据可构造 $\alpha$ 上的滤子 $\mathrm{copy}(\mathcal{F}, S)$，其底层集合族恰为 $S$：含全集、向上封闭、二元交封闭三条证明都由等价关系从 $\mathcal{F}$ 的相应公理搬运得到。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.copy {α : Type*} (f : Filter α) (S : Set (Set α)) (hmem : ∀ s, s ∈ S ↔ s ∈ f) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U012::proof"><p>集合族取 $S$。<br>含全集：由等价关系（取 $s = \alpha$）与 $\alpha \in \mathcal{F}$ 得 $\alpha \in S$。<br>向上封闭：设 $x \in S$ 且 $x \subseteq y$；由等价得 $x \in \mathcal{F}$，由 $\mathcal{F}$ 的向上封闭得 $y \in \mathcal{F}$，再由等价得 $y \in S$。<br>交封闭：设 $x, y \in S$；由等价得 $x, y \in \mathcal{F}$，故 $x \cap y \in \mathcal{F}$，再由等价得 $x \cap y \in S$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def copy (f : Filter α) (S : Set (Set α)) (hmem : ∀ s, s ∈ S ↔ s ∈ f) : Filter α where
+  sets := S
+  univ_sets := (hmem _).2 univ_mem
+  sets_of_superset h hsub := (hmem _).2 &lt;| mem_of_superset ((hmem _).1 h) hsub
+  inter_sets h₁ h₂ := (hmem _).2 &lt;| inter_mem ((hmem _).1 h₁) ((hmem _).1 h₂)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U013" data-anchor="Mathlib.Order.Filter.Defs::U013">
+<h4>U013 · 改写后滤子的属于判据<span class="badge">automation</span></h4>
+<div class="meta">source: mem_copy · L129 · local: BetaFilterDefs.mem_copy</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$S$ 为 $\alpha$ 的子集族</li>
+<li>$h$ 为 $S$ 与 $\mathcal{F}$ 集合族逐点等价的证明</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U013::statement"><p>设 $\mathcal{F}$ 为滤子，$S$ 为子集族，$h$ 是 $S$ 与 $\mathcal{F}$ 的集合族逐点等价的证明。<br>则对子集 $s$，$s \in \mathrm{copy}(\mathcal{F}, S, h)$ 当且仅当 $s \in S$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_copy {α : Type*} {f : Filter α} {s : Set α} {S : Set (Set α)} {hmem : ∀ s, s ∈ S ↔ s ∈ f} : s ∈ Filter.copy f S hmem ↔ s ∈ S</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U013::proof"><p>按改写滤子的定义，其集合族就是 $S$；故 $s \in \mathrm{copy}(\mathcal{F}, S, h) \iff s \in S$ 按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp] theorem mem_copy {S hmem} : s ∈ f.copy S hmem ↔ s ∈ S := Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U012">U012</a></p>
+</div>
+<div class="card" id="U014" data-anchor="Mathlib.Order.Filter.Defs::U014">
+<h4>U014 · 由并封闭性质构造滤子<span class="badge">math_support</span></h4>
+<div class="meta">source: comk · L134 · local: BetaFilterDefs.comk</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$p$ 为 $\alpha$ 的子集上的性质</li>
+<li>$p(\emptyset)$ 成立</li>
+<li>$p$ 对子集向下封闭</li>
+<li>$p$ 对二元并封闭</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U014::statement"><p>设 $p$ 是 $\alpha$ 的子集上的性质，且满足：$p(\emptyset)$；向下封闭（若 $p(t)$ 且 $s \subseteq t$，则 $p(s)$）；二元并封闭（若 $p(s)$ 且 $p(t)$，则 $p(s \cup t)$）。<br>则存在 $\alpha$ 上的滤子 $\mathrm{comk}(p)$，其集合族为 $\{s \mid p(s^{\mathrm{c}})\}$：子集 $s$ 属于该滤子当且仅当 $s$ 的补集满足 $p$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.comk {α : Type*} (p : Set α → Prop) (he : p ∅) (hmono : ∀ t, p t → ∀ s ⊆ t, p s) (hunion : ∀ s, p s → ∀ t, p t → p (s ∪ t)) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U014::proof"><p>取集合族 $\{s \mid p(s^{\mathrm{c}})\}$。<br>含全集：全集的补是空集，由 $p(\emptyset)$ 成立。<br>向上封闭：若 $x^{\mathrm{c}}$ 满足 $p$ 且 $x \subseteq y$，则 $y^{\mathrm{c}} \subseteq x^{\mathrm{c}}$，由向下封闭得 $p(y^{\mathrm{c}})$。<br>交封闭：若 $x^{\mathrm{c}}, y^{\mathrm{c}}$ 满足 $p$，则 $(x \cap y)^{\mathrm{c}} = x^{\mathrm{c}} \cup y^{\mathrm{c}}$，由并封闭得 $p((x \cap y)^{\mathrm{c}})$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def comk (p : Set α → Prop) (he : p ∅) (hmono : ∀ t, p t → ∀ s ⊆ t, p s)
+    (hunion : ∀ s, p s → ∀ t, p t → p (s ∪ t)) : Filter α where
+  sets := {t | p tᶜ}
+  univ_sets := by simpa
+  sets_of_superset := fun ht₁ ht =&gt; hmono _ ht₁ _ (compl_subset_compl.2 ht)
+  inter_sets := fun ht₁ ht₂ =&gt; by simp [compl_inter, hunion _ ht₁ _ ht₂]</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U015" data-anchor="Mathlib.Order.Filter.Defs::U015">
+<h4>U015 · comk 构造的属于判据<span class="badge">automation</span></h4>
+<div class="meta">source: mem_comk · L142 · local: BetaFilterDefs.mem_comk</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$p$ 为 $\alpha$ 的子集上的性质</li>
+<li>$p(\emptyset)$、向下封闭、并封闭三条假设成立</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U015::statement"><p>设 $p$ 与三条假设如滤子构造 comk 所要求。<br>则对任意子集 $s$，$s \in \mathrm{comk}(p)$ 当且仅当 $p(s^{\mathrm{c}})$。<br></p></div>
+<label>Formal anchor</label><pre>lemma Filter.mem_comk {α : Type*} {p : Set α → Prop} {he hmono hunion s} : s ∈ Filter.comk p he hmono hunion ↔ p sᶜ</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U015::proof"><p>按 comk 的定义，其集合族是 $\{s \mid p(s^{\mathrm{c}})\}$，故属于关系按定义为 $p(s^{\mathrm{c}})$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+lemma mem_comk {p : Set α → Prop} {he hmono hunion s} :
+    s ∈ comk p he hmono hunion ↔ p sᶜ :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U014">U014</a></p>
+</div>
+<div class="card" id="U016" data-anchor="Mathlib.Order.Filter.Defs::U016">
+<h4>U016 · 主滤子：给定集合的所有超集<span class="badge">math_core</span></h4>
+<div class="meta">source: principal · L147 · local: BetaFilterDefs.principal</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+<li>$t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U016::statement"><p>设 $s$ 为 $\alpha$ 的子集。<br>$s$ 的主滤子 $\mathrm{principal}(s)$（记作 $\mathcal{P}_s$）以 $s$ 的所有超集为集合族：子集 $t$ 属于 $\mathcal{P}_s$ 当且仅当 $s \subseteq t$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.principal {α : Type*} (s : Set α) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U016::proof"><p>取集合族 $\{t \mid s \subseteq t\}$。<br>含全集：$s \subseteq \alpha$。<br>向上封闭：$s \subseteq x$ 且 $x \subseteq y$ 给出 $s \subseteq y$。<br>交封闭：$s \subseteq x$ 与 $s \subseteq y$ 给出 $s \subseteq x \cap y$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def principal (s : Set α) : Filter α where
+  sets := { t | s ⊆ t }
+  univ_sets := subset_univ s
+  sets_of_superset hx := Subset.trans hx
+  inter_sets := subset_inter</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U017" data-anchor="Mathlib.Order.Filter.Defs::U017">
+<h4>U017 · 主滤子的属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_principal · L156 · local: BetaFilterDefs.mem_principal</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U017::statement"><p>设 $s, t$ 为 $\alpha$ 的子集。<br>则 $s \in \mathcal{P}_t$ 当且仅当 $t \subseteq s$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_principal {α : Type*} {s t : Set α} : s ∈ 𝓟 t ↔ t ⊆ s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U017::proof"><p>按主滤子的定义，$\mathcal{P}_t$ 的集合族是 $\{s \mid t \subseteq s\}$，故 $s \in \mathcal{P}_t \iff t \subseteq s$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp] theorem mem_principal : s ∈ principal t ↔ t ⊆ s := Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U016">U016</a></p>
+</div>
+<div class="card" id="U018" data-anchor="Mathlib.Order.Filter.Defs::U018">
+<h4>U018 · 纯滤子：含给定元素的所有集合<span class="badge">math_core</span></h4>
+<div class="meta">source: instPure · L160 · local: BetaFilterDefs.instPure</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$x \in \alpha$</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U018::statement"><p>$\alpha$ 上的滤子族带有纯运算：对 $x \in \alpha$，$\mathrm{pure}(x)$ 是以所有含 $x$ 的子集为集合族的滤子，即对子集 $s$ 有 $s \in \mathrm{pure}(x) \iff x \in s$。<br>它由主滤子 $\mathcal{P}_{\{x\}}$ 的集合族等价改写成 $\{s \mid x \in s\}$ 得到。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instPure {α : Type*} : Pure Filter</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U018::proof"><p>因为 $\{x\} \subseteq s \iff x \in s$，集合族 $\{s \mid x \in s\}$ 与主滤子 $\mathcal{P}_{\{x\}}$ 的集合族逐点等价；由改写滤子（U012）的构造，含全集、向上封闭、交封闭由主滤子的三条公理搬运。<br>按定义 $s \in \mathrm{pure}(x) \iff x \in s$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instPure : Pure Filter where
+  pure x := Filter.copy (principal {x}) {s | x ∈ s} fun _ =&gt; by simp</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U012">U012</a>, <a href="#U016">U016</a></p>
+</div>
+<div class="card" id="U019" data-anchor="Mathlib.Order.Filter.Defs::U019">
+<h4>U019 · 纯滤子的属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_pure · L164 · local: BetaFilterDefs.mem_pure</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$a \in \alpha$</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U019::statement"><p>对 $a \in \alpha$ 与子集 $s$，$s \in \mathrm{pure}(a)$ 当且仅当 $a \in s$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_pure {α : Type*} {a : α} {s : Set α} : s ∈ (pure a : Filter α) ↔ a ∈ s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U019::proof"><p>按纯运算的定义，$\mathrm{pure}(a)$ 的集合族是 $\{s \mid a \in s\}$，故 $s \in \mathrm{pure}(a) \iff a \in s$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem mem_pure {a : α} {s : Set α} : s ∈ (pure a : Filter α) ↔ a ∈ s :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U020" data-anchor="Mathlib.Order.Filter.Defs::U020">
+<h4>U020 · 滤子的核<span class="badge">math_support</span></h4>
+<div class="meta">source: ker · L168 · local: BetaFilterDefs.ker</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U020::statement"><p>滤子 $\mathcal{F}$ 的核定义为它所有集合的交：$\ker \mathcal{F} = \bigcap_{s \in \mathcal{F}} s$，即 $\bigcap \mathcal{F}.sets$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.ker {α : Type*} (f : Filter α) : Set α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U020::proof"><p>定义：取滤子所有集合的交集。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def ker (f : Filter α) : Set α := ⋂₀ f.sets</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U021" data-anchor="Mathlib.Order.Filter.Defs::U021">
+<h4>U021 · 滤子的滤子的并<span class="badge">math_core</span></h4>
+<div class="meta">source: join · L171 · local: BetaFilterDefs.join</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{J}$ 为滤子空间 $\mathrm{Filter}(\alpha)$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U021::statement"><p>设 $\mathcal{J}$ 是 $\alpha$ 上滤子的滤子（即 $\mathcal{J}$ 是滤子空间 $\mathrm{Filter}(\alpha)$ 上的滤子）。<br>并 $\mathrm{join}(\mathcal{J})$ 是 $\alpha$ 上的滤子，其集合族为 $\{s \mid \{t \mid s \in t\} \in \mathcal{J}\}$：$s$ 属于并当且仅当“含 $s$ 的滤子全体”属于 $\mathcal{J}$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.join {α : Type*} (f : Filter (Filter α)) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U021::proof"><p>验证三条公理。<br>含全集：对每个滤子 $t$ 都有 $\alpha \in t$，故 $\{t \mid \alpha \in t\}$ 是滤子空间的全集，属于 $\mathcal{J}$。<br>向上封闭：若 $s \in \mathrm{join}(\mathcal{J})$ 且 $s \subseteq s&#x27;$，则 $A = \{t \mid s \in t\} \in \mathcal{J}$；对 $t \in A$ 有 $s \in t$，由 $t$ 的向上封闭得 $s&#x27; \in t$，故 $A \subseteq \{t \mid s&#x27; \in t\}$，再由 $\mathcal{J}$ 的向上封闭得 $\{t \mid s&#x27; \in t\} \in \mathcal{J}$。<br>交封闭：若 $\{t \mid s \in t\} \in \mathcal{J}$ 且 $\{t \mid s&#x27; \in t\} \in \mathcal{J}$，则它们的交 $\{t \mid s \in t \wedge s&#x27; \in t\}$ 属于 $\mathcal{J}$；而 $s, s&#x27; \in t$ 给出 $s \cap s&#x27; \in t$，故由 $\mathcal{J}$ 的向上封闭得 $\{t \mid s \cap s&#x27; \in t\} \in \mathcal{J}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def join (f : Filter (Filter α)) : Filter α where
+  sets := { s | { t : Filter α | s ∈ t } ∈ f }
+  univ_sets := by simp only [mem_ofPred_eq, univ_mem, ofPred_true]
+  sets_of_superset hx xy := mem_of_superset hx fun f h =&gt; mem_of_superset h xy
+  inter_sets hx hy := mem_of_superset (inter_mem hx hy) fun f ⟨h₁, h₂⟩ =&gt; inter_mem h₁ h₂</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U022" data-anchor="Mathlib.Order.Filter.Defs::U022">
+<h4>U022 · 并滤子的属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_join · L178 · local: BetaFilterDefs.mem_join</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+<li>$\mathcal{J}$ 为滤子空间上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U022::statement"><p>设 $s$ 为 $\alpha$ 的子集，$\mathcal{J}$ 为滤子空间上的滤子。<br>则 $s \in \mathrm{join}(\mathcal{J})$ 当且仅当 $\{t \mid s \in t\} \in \mathcal{J}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_join {α : Type*} {s : Set α} {f : Filter (Filter α)} : s ∈ Filter.join f ↔ { t | s ∈ t } ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U022::proof"><p>按并滤子的定义，其集合族是 $\{s \mid \{t \mid s \in t\} \in \mathcal{J}\}$，故属于关系按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem mem_join {s : Set α} {f : Filter (Filter α)} : s ∈ join f ↔ { t | s ∈ t } ∈ f :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U021">U021</a></p>
+</div>
+<div class="card" id="U023" data-anchor="Mathlib.Order.Filter.Defs::U023">
+<h4>U023 · 滤子上的偏序：反包含<span class="badge">math_core</span></h4>
+<div class="meta">source: instPartialOrder · L181 · local: BetaFilterDefs.instPartialOrder</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U023::statement"><p>$\alpha$ 上的滤子族带有偏序 $\le$，定义为：$\mathcal{F} \le \mathcal{G}$ 当且仅当 $\mathcal{G}$ 的每个集合都属于 $\mathcal{F}$（即集合族方向的反包含 $\mathcal{G}.sets \subseteq \mathcal{F}.sets$）。<br>此关系自反、传递且反对称。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instPartialOrder {α : Type*} : PartialOrder (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U023::proof"><p>定义 $\mathcal{F} \le \mathcal{G}$ 为 $\forall U \subseteq \alpha,\ U \in \mathcal{G} \to U \in \mathcal{F}$。<br>自反性：若 $U \in \mathcal{F}$ 则 $U \in \mathcal{F}$。<br>传递性：若 $\mathcal{F} \le \mathcal{G}$ 且 $\mathcal{G} \le \mathcal{H}$，则对 $U \in \mathcal{H}$ 有 $U \in \mathcal{G}$，进而 $U \in \mathcal{F}$。<br>反对称性：若 $\mathcal{F} \le \mathcal{G}$ 且 $\mathcal{G} \le \mathcal{F}$，则两集合族互相包含，由集合外延性两集合族相等，再由滤子由集合族决定（U002）得 $\mathcal{F} = \mathcal{G}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instPartialOrder : PartialOrder (Filter α) where
+  le f g := ∀ ⦃U : Set α⦄, U ∈ g → U ∈ f
+  le_antisymm a b h₁ h₂ := filter_eq &lt;| Subset.antisymm h₂ h₁
+  le_refl a := Subset.rfl
+  le_trans a b c h₁ h₂ := Subset.trans h₂ h₁</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U002">U002</a></p>
+</div>
+<div class="card" id="U024" data-anchor="Mathlib.Order.Filter.Defs::U024">
+<h4>U024 · 偏序关系的展开<span class="badge">math_api</span></h4>
+<div class="meta">source: le_def · L187 · local: BetaFilterDefs.le_def</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U024::statement"><p>对滤子 $\mathcal{F}, \mathcal{G}$，$\mathcal{F} \le \mathcal{G}$ 当且仅当对每个子集 $x$，$x \in \mathcal{G}$ 蕴含 $x \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.le_def {α : Type*} {f g : Filter α} : f ≤ g ↔ ∀ x ∈ g, x ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U024::proof"><p>按滤子偏序实例的定义，$\mathcal{F} \le \mathcal{G}$ 就是 $\forall x,\ x \in \mathcal{G} \to x \in \mathcal{F}$，故按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem le_def : f ≤ g ↔ ∀ x ∈ g, x ∈ f :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U025" data-anchor="Mathlib.Order.Filter.Defs::U025">
+<h4>U025 · 一族滤子的上确界<span class="badge">math_core</span></h4>
+<div class="meta">source: instSupSet · L190 · local: BetaFilterDefs.instSupSet</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$S$ 为 $\alpha$ 上滤子的集合</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U025::statement"><p>设 $S$ 为 $\alpha$ 上滤子的集合（滤子族）。<br>$S$ 的上确界 $\bigvee S$ 定义为 $\mathrm{join}(\mathcal{P}_S)$，其中 $\mathcal{P}_S$ 是以 $S$ 为主集合、在滤子空间上的主滤子。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instSupSet {α : Type*} : SupSet (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U025::proof"><p>定义：上确界运算取 $\bigvee S = \mathrm{join}(\mathcal{P}_S)$；其成员判据见下一条。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instSupSet : SupSet (Filter α) where
+  sSup S := join (principal S)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U016">U016</a>, <a href="#U021">U021</a></p>
+</div>
+<div class="card" id="U026" data-anchor="Mathlib.Order.Filter.Defs::U026">
+<h4>U026 · 一族滤子的上确界之属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_sSup · L193 · local: BetaFilterDefs.mem_sSup</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+<li>$S$ 为 $\alpha$ 上滤子的集合</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U026::statement"><p>设 $s$ 为子集，$S$ 为 $\alpha$ 上滤子的集合。<br>则 $s \in \bigvee S$ 当且仅当对每个 $\mathcal{F} \in S$ 有 $s \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_sSup {α : Type*} {s : Set α} {S : Set (Filter α)} : s ∈ sSup S ↔ ∀ f ∈ S, s ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U026::proof"><p>展开 $\bigvee S = \mathrm{join}(\mathcal{P}_S)$：$s \in \mathrm{join}(\mathcal{P}_S) \iff \{t \mid s \in t\} \in \mathcal{P}_S \iff S \subseteq \{t \mid s \in t\} \iff \forall t \in S,\ s \in t$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp] theorem mem_sSup {S : Set (Filter α)} : s ∈ sSup S ↔ ∀ f ∈ S, s ∈ f := Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U027" data-anchor="Mathlib.Order.Filter.Defs::U027">
+<h4>U027 · 一族滤子的下确界<span class="badge">math_core</span></h4>
+<div class="meta">source: sInf · L199 · local: BetaFilterDefs.sInf</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 上滤子的集合</li>
+<li>$\mathrm{lowerBounds}(s) = \{\mathcal{F} \mid \forall \mathcal{G} \in s,\ \mathcal{F} \le \mathcal{G}\}$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U027::statement"><p>设 $s$ 为 $\alpha$ 上滤子的集合。<br>其下确界 $\bigwedge s$ 定义为所有下界组成的滤子族的上确界：$\bigwedge s = \bigvee \{\mathcal{F} \mid \forall \mathcal{G} \in s,\ \mathcal{F} \le \mathcal{G}\}$。<br>该定义被标记为不可约，以免在类型合一过程中被展开。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.sInf {α : Type*} (s : Set (Filter α)) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U027::proof"><p>定义：取 $s$ 的所有下界（即满足 $\mathcal{F} \le \mathcal{G}$ 对一切 $\mathcal{G} \in s$ 的滤子 $\mathcal{F}$）所成的集合，再取其上确界。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[irreducible]
+protected def sInf (s : Set (Filter α)) : Filter α := sSup (lowerBounds s)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U028" data-anchor="Mathlib.Order.Filter.Defs::U028">
+<h4>U028 · 滤子族的任意交运算<span class="badge">math_core</span></h4>
+<div class="meta">source: instInfSet · L201 · local: BetaFilterDefs.instInfSet</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 上滤子的集合</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U028::statement"><p>$\alpha$ 上的滤子族带有任意交运算：对滤子族 $s$，$\bigwedge s$ 由上述下界构造定义（先取 $s$ 的所有下界，再取上确界）。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instInfSet {α : Type*} : InfSet (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U028::proof"><p>定义：把任意交运算的字段指定为上述下确界构造。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instInfSet : InfSet (Filter α) where
+  sInf := BetaFilterDefs.sInf</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U027">U027</a></p>
+</div>
+<div class="card" id="U029" data-anchor="Mathlib.Order.Filter.Defs::U029">
+<h4>U029 · 下界族的上确界等于下确界<span class="badge">math_api</span></h4>
+<div class="meta">source: sSup_lowerBounds · L204 · local: BetaFilterDefs.sSup_lowerBounds</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 上滤子的集合</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U029::statement"><p>设 $s$ 为 $\alpha$ 上滤子的集合，$\mathrm{lowerBounds}(s)$ 表示 $s$ 的所有下界之集。<br>则 $\bigvee \mathrm{lowerBounds}(s) = \bigwedge s$。<br></p></div>
+<label>Formal anchor</label><pre>protected theorem Filter.sSup_lowerBounds {α : Type*} (s : Set (Filter α)) : sSup (lowerBounds s) = sInf s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U029::proof"><p>按 $\bigwedge s$ 的定义，$\bigwedge s$ 就是 $\bigvee \mathrm{lowerBounds}(s)$；故等式按定义成立。<br>形式化中展开下确界的定义即得两边相同。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected theorem sSup_lowerBounds (s : Set (Filter α)) : sSup (lowerBounds s) = sInf s := by
+  simp [sInf, BetaFilterDefs.sInf]</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U027">U027</a></p>
+</div>
+<div class="card" id="U030" data-anchor="Mathlib.Order.Filter.Defs::U030">
+<h4>U030 · 滤子族的最大元（全子集滤子）<span class="badge">math_core</span></h4>
+<div class="meta">source: instTop · L207 · local: BetaFilterDefs.instTop</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U030::statement"><p>$\alpha$ 上的滤子族有最大元 $\top$：对子集 $s$，$s \in \top$ 当且仅当 $s$ 含每个元素（即 $s = \alpha$）。<br>构造上，$\top$ 是 $\bigvee \{\mathrm{pure}(x) \mid x \in \alpha\}$ 的集合族的等价改写：由任意并的成员判据，$s \in \bigvee\{\mathrm{pure}(x)\} \iff \forall x,\ x \in s$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instTop {α : Type*} : Top (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U030::proof"><p>考虑滤子空间中的族 $\{\mathrm{pure}(x) \mid x \in \alpha\}$，取其上确界。<br>由任意并的成员判据（U026），$s \in \bigvee\{\mathrm{pure}(x)\} \iff \forall x,\ s \in \mathrm{pure}(x) \iff \forall x,\ x \in s$。<br>把集合族改写为 $\{s \mid \forall x,\ x \in s\}$，等价性由上述判据验证；再用改写滤子（U012）的构造搬运三条公理，得到最大元 $\top$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instTop : Top (Filter α) where
+  top := Filter.copy (sSup (Set.range pure)) {s | ∀ x, x ∈ s} &lt;| by simp</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U012">U012</a></p>
+</div>
+<div class="card" id="U031" data-anchor="Mathlib.Order.Filter.Defs::U031">
+<h4>U031 · 最大元的属于判据（逐点形式）<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_top_iff_forall · L210 · local: BetaFilterDefs.mem_top_iff_forall</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U031::statement"><p>对子集 $s$，$s \in \top$ 当且仅当对每个 $x \in \alpha$ 有 $x \in s$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_top_iff_forall {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ ∀ x, x ∈ s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U031::proof"><p>按最大元的构造，其集合族是 $\{s \mid \forall x,\ x \in s\}$，故按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem mem_top_iff_forall {s : Set α} : s ∈ (⊤ : Filter α) ↔ ∀ x, x ∈ s :=
+  Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U032" data-anchor="Mathlib.Order.Filter.Defs::U032">
+<h4>U032 · 最大元的属于判据（等于全集）<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_top · L214 · local: BetaFilterDefs.mem_top</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U032::statement"><p>对子集 $s$，$s \in \top$ 当且仅当 $s = \alpha$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_top {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ s = univ</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U032::proof"><p>由 U031，$s \in \top \iff \forall x,\ x \in s$；由集合外延性，$\forall x,\ x \in s \iff s = \alpha$。<br>合起来得 $s \in \top \iff s = \alpha$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem mem_top {s : Set α} : s ∈ (⊤ : Filter α) ↔ s = univ := by
+  rw [mem_top_iff_forall, eq_univ_iff_forall]</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U031">U031</a></p>
+</div>
+<div class="card" id="U033" data-anchor="Mathlib.Order.Filter.Defs::U033">
+<h4>U033 · 滤子族的最小元（全子集滤子）<span class="badge">math_core</span></h4>
+<div class="meta">source: instBot · L217 · local: BetaFilterDefs.instBot</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U033::statement"><p>$\alpha$ 上的滤子族有最小元 $\bot$：每个子集都属于 $\bot$，即其集合族为全体子集。<br>构造上，$\bot$ 是空族的上确界 $\bigvee \emptyset$ 的集合族（它同样是全体子集）的等价改写。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instBot {α : Type*} : Bot (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U033::proof"><p>空族的上确界 $\bigvee \emptyset$：由任意并的成员判据（U026），$s \in \bigvee \emptyset \iff \forall \mathcal{F} \in \emptyset,\ s \in \mathcal{F}$，右边恒真，故集合族为全体子集；把它改写为全集作为集合族，等价性恒真，再搬运三条公理，得 $\bot$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instBot : Bot (Filter α) where
+  bot := Filter.copy (sSup ∅) univ &lt;| by simp</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U012">U012</a></p>
+</div>
+<div class="card" id="U034" data-anchor="Mathlib.Order.Filter.Defs::U034">
+<h4>U034 · 最小元的属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_bot · L221 · local: BetaFilterDefs.mem_bot</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U034::statement"><p>对每个子集 $s$，$s \in \bot$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_bot {α : Type*} {s : Set α} : s ∈ (⊥ : Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U034::proof"><p>按最小元的构造，其集合族是全集，故对每个子集 $s$ 有 $s \in \bot$，由真命题的构造直接给出证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem mem_bot {s : Set α} : s ∈ (⊥ : Filter α) :=
+  trivial</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U035" data-anchor="Mathlib.Order.Filter.Defs::U035">
+<h4>U035 · 两滤子的交（由集合交生成）<span class="badge">math_core</span></h4>
+<div class="meta">source: instInf · L226 · local: BetaFilterDefs.instInf</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U035::statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>其交 $\mathcal{F} \sqcap \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid \exists a \in \mathcal{F},\ \exists b \in \mathcal{G},\ s = a \cap b\}$：$s$ 属于交滤子当且仅当 $s$ 是某个 $\mathcal{F}$-集合与某个 $\mathcal{G}$-集合的交。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instInf {α : Type*} : Min (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U035::proof"><p>验证三条公理。<br>含全集：$\alpha = \alpha \cap \alpha$，且 $\alpha \in \mathcal{F}$、$\alpha \in \mathcal{G}$。<br>向上封闭：若 $x = a \cap b$（$a \in \mathcal{F}$，$b \in \mathcal{G}$）且 $x \subseteq y$，取 $a \cup y \in \mathcal{F}$ 与 $b \cup y \in \mathcal{G}$；由分配律 $(a \cup y) \cap (b \cup y) = (a \cap b) \cup y = y$（因 $a \cap b \subseteq y$），故 $y$ 属于集合族。<br>交封闭：若 $x = a \cap b$ 与 $y = c \cap d$，则 $x \cap y = (a \cap c) \cap (b \cap d)$，且 $a \cap c \in \mathcal{F}$、$b \cap d \in \mathcal{G}$，故 $x \cap y$ 属于集合族。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instInf : Min (Filter α) :=
+  ⟨fun f g : Filter α =&gt;
+    { sets := { s | ∃ a ∈ f, ∃ b ∈ g, s = a ∩ b }
+      univ_sets := ⟨_, univ_mem, _, univ_mem, by simp⟩
+      sets_of_superset := by
+        rintro x y ⟨a, ha, b, hb, rfl⟩ xy
+        refine ⟨a ∪ y, mem_of_superset ha subset_union_left, b ∪ y,
+          mem_of_superset hb subset_union_left, ?_⟩
+        rw [← inter_union_distrib_right, union_eq_self_of_subset_left xy]
+      inter_sets := by
+        rintro x y ⟨a, ha, b, hb, rfl⟩ ⟨c, hc, d, hd, rfl⟩
+        refine ⟨a ∩ c, inter_mem ha hc, b ∩ d, inter_mem hb hd, ?_⟩
+        ac_rfl }⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U036" data-anchor="Mathlib.Order.Filter.Defs::U036">
+<h4>U036 · 两滤子的并（共同集合）<span class="badge">math_core</span></h4>
+<div class="meta">source: instSup · L241 · local: BetaFilterDefs.instSup</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+<li>$s$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U036::statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>其并 $\mathcal{F} \sqcup \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid s \in \mathcal{F} \wedge s \in \mathcal{G}\}$：$s$ 属于并滤子当且仅当 $s$ 同时属于 $\mathcal{F}$ 与 $\mathcal{G}$。<br>构造上它是 $\bigvee\{\mathcal{F}, \mathcal{G}\}$ 的集合族的等价改写。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instSup {α : Type*} : Max (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U036::proof"><p>由上确界的成员判据（U026），$s \in \bigvee\{\mathcal{F}, \mathcal{G}\} \iff s \in \mathcal{F} \wedge s \in \mathcal{G}$。<br>以 $\{s \mid s \in \mathcal{F} \wedge s \in \mathcal{G}\}$ 为集合族改写，三条公理由 $\mathcal{F}$ 与 $\mathcal{G}$ 的公理分别验证并经等价搬运。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instSup : Max (Filter α) where
+  max f g := Filter.copy (sSup {f, g}) {s | s ∈ f ∧ s ∈ g} &lt;| by simp</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U012">U012</a></p>
+</div>
+<div class="card" id="U037" data-anchor="Mathlib.Order.Filter.Defs::U037">
+<h4>U037 · 两滤子的相对补<span class="badge">math_core</span></h4>
+<div class="meta">source: instSDiff · L246 · local: BetaFilterDefs.instSDiff</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U037::statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>相对补 $\mathcal{F} \setminus \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid \forall t \in \mathcal{G},\ s \subseteq t \to t \in \mathcal{F}\}$：$s$ 属于 $\mathcal{F} \setminus \mathcal{G}$ 当且仅当对 $\mathcal{G}$ 的每个集合 $t$，只要 $s \subseteq t$ 就有 $t \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instSDiff {α : Type*} : SDiff (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U037::proof"><p>验证三条公理。<br>含全集：对 $t \in \mathcal{G}$，若 $\alpha \subseteq t$ 则 $t = \alpha$，而 $\alpha \in \mathcal{F}$。<br>向上封闭：若 $s \in \mathcal{F} \setminus \mathcal{G}$ 且 $s \subseteq s&#x27;$，则对 $t \in \mathcal{G}$ 有 $s&#x27; \subseteq t \Rightarrow s \subseteq t \Rightarrow t \in \mathcal{F}$。<br>交封闭：设 $s, s&#x27; \in \mathcal{F} \setminus \mathcal{G}$，$t \in \mathcal{G}$ 且 $s \cap s&#x27; \subseteq t$；则 $t = (s \cap s&#x27;) \cup t = (s \cup t) \cap (s&#x27; \cup t)$。<br>由 $t \subseteq s \cup t$ 与 $\mathcal{G}$ 的向上封闭得 $s \cup t \in \mathcal{G}$；再由 $s \subseteq s \cup t$ 与 $s \in \mathcal{F} \setminus \mathcal{G}$ 的定义得 $s \cup t \in \mathcal{F}$，同理 $s&#x27; \cup t \in \mathcal{F}$；由 $\mathcal{F}$ 的交封闭得 $(s \cup t) \cap (s&#x27; \cup t) = t \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instSDiff : SDiff (Filter α) where
+  sdiff f g := {
+    sets := {s | ∀ ⦃t⦄, t ∈ g → s ⊆ t → t ∈ f}
+    univ_sets := by simp +contextual
+    sets_of_superset hx hxy t ht hyt := hx ht (hxy.trans hyt)
+    inter_sets hx hy t htg ht := by
+      rw [← union_eq_right.2 ht, inter_union_distrib_right]
+      apply inter_mem
+      · exact hx (mem_of_superset htg subset_union_right) subset_union_left
+      · exact hy (mem_of_superset htg subset_union_right) subset_union_left
+  }</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U038" data-anchor="Mathlib.Order.Filter.Defs::U038">
+<h4>U038 · 滤子的 Heyting 否定<span class="badge">math_core</span></h4>
+<div class="meta">source: instHNot · L259 · local: BetaFilterDefs.instHNot</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\ker \mathcal{F}$ 为 $\mathcal{F}$ 所有集合之交</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U038::statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，其 Heyting 否定（余 Heyting 否定）定义为 $\neg \mathcal{F} = \mathcal{P}_{(\ker \mathcal{F})^{\mathrm{c}}}$：以核的补集为主集合的主滤子。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instHNot {α : Type*} : HNot (Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U038::proof"><p>定义：取核 $\ker \mathcal{F}$，再取其余集的主滤子。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instHNot : HNot (Filter α) where
+  hnot f := principal (ker f)ᶜ</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U016">U016</a>, <a href="#U020">U020</a></p>
+</div>
+<div class="card" id="U039" data-anchor="Mathlib.Order.Filter.Defs::U039">
+<h4>U039 · 相对补的属于判据<span class="badge">math_api</span></h4>
+<div class="meta">source: mem_sdiff · L262 · local: BetaFilterDefs.mem_sdiff</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U039::statement"><p>对滤子 $\mathcal{F}, \mathcal{G}$ 与子集 $s$，$s \in \mathcal{F} \setminus \mathcal{G}$ 当且仅当对每个 $t \in \mathcal{G}$，若 $s \subseteq t$ 则 $t \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.mem_sdiff {α : Type*} {f g : Filter α} {s : Set α} : s ∈ f \ g ↔ ∀ t ∈ g, s ⊆ t → t ∈ f</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U039::proof"><p>按相对补滤子的定义，其集合族是 $\{s \mid \forall t \in \mathcal{G},\ s \subseteq t \to t \in \mathcal{F}\}$，故属于关系按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem mem_sdiff : s ∈ f \ g ↔ ∀ t ∈ g, s ⊆ t → t ∈ f := Iff.rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U040" data-anchor="Mathlib.Order.Filter.Defs::U040">
+<h4>U040 · 否定的展开式<span class="badge">math_api</span></h4>
+<div class="meta">source: hnot_def · L264 · local: BetaFilterDefs.hnot_def</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U040::statement"><p>对滤子 $\mathcal{F}$，$\neg \mathcal{F} = \mathcal{P}_{(\ker \mathcal{F})^{\mathrm{c}}}$。<br></p></div>
+<label>Formal anchor</label><pre>protected theorem Filter.hnot_def {α : Type*} {f : Filter α} : ￢f = 𝓟 f.kerᶜ</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U040::proof"><p>按 Heyting 否定的定义，$\neg \mathcal{F}$ 就是核的补集的主滤子；故等式按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected theorem hnot_def : ￢f = principal (ker f)ᶜ := rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U016">U016</a>, <a href="#U020">U020</a></p>
+</div>
+<div class="card" id="U041" data-anchor="Mathlib.Order.Filter.Defs::U041">
+<h4>U041 · 非平凡滤子类<span class="badge">math_core</span></h4>
+<div class="meta">source: NeBot · L270 · local: BetaFilterDefs.NeBot</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>唯一字段：$\mathcal{F} \ne \bot$</li>
+<li>背景：此形式化不把非平凡性并入滤子定义，而用类型类假设在引理中按需引入</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U041::statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，命题 $\mathrm{NeBot}(\mathcal{F})$ 说 $\mathcal{F}$ 是非平凡滤子，定义为 $\mathcal{F} \ne \bot$。<br>它是一个类，由一个字段组成：$\mathcal{F} \ne \bot$（等价地，空集不属于 $\mathcal{F}$）。<br></p></div>
+<label>Formal anchor</label><pre>class Filter.NeBot {α : Type*} (f : Filter α) : Prop where
+  ne&#x27; : f ≠ ⊥</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U041::proof"><p>这是类的定义：字段为 $\mathcal{F} \ne \bot$。<br>定义本身无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>class NeBot (f : Filter α) : Prop where
+  ne&#x27; : f ≠ ⊥</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U042" data-anchor="Mathlib.Order.Filter.Defs::U042">
+<h4>U042 · 非平凡性的等价刻画<span class="badge">math_api</span></h4>
+<div class="meta">source: neBot_iff · L275 · local: BetaFilterDefs.neBot_iff</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U042::statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，$\mathrm{NeBot}(\mathcal{F})$ 当且仅当 $\mathcal{F} \ne \bot$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.neBot_iff {α : Type*} {f : Filter α} : Filter.NeBot f ↔ f ≠ ⊥</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U042::proof"><p>若 $\mathrm{NeBot}(\mathcal{F})$，取其字段得 $\mathcal{F} \ne \bot$。<br>反之，若 $\mathcal{F} \ne \bot$，以该证明作为字段构造 $\mathrm{NeBot}(\mathcal{F})$。<br>两个方向合起来得等价。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[push ←]
+theorem neBot_iff {f : Filter α} : Filter.NeBot f ↔ f ≠ ⊥ :=
+  ⟨fun h =&gt; h.1, fun h =&gt; ⟨h⟩⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U041">U041</a></p>
+</div>
+<div class="card" id="U043" data-anchor="Mathlib.Order.Filter.Defs::U043">
+<h4>U043 · 最终成立（eventually）<span class="badge">math_core</span></h4>
+<div class="meta">source: Eventually · L280 · local: BetaFilterDefs.Eventually</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$p$ 为 $\alpha$ 上的谓词</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U043::statement"><p>设 $p$ 是 $\alpha$ 上的谓词，$\mathcal{F}$ 是 $\alpha$ 上的滤子。<br>命题“$p$ 沿 $\mathcal{F}$ 最终成立”，记作 $\forall^{\mathcal{F}} x,\ p(x)$，定义为集合 $\{x \mid p(x)\}$ 属于 $\mathcal{F}$：$\forall^{\mathcal{F}} x,\ p(x) \iff \{x \mid p(x)\} \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.Eventually {α : Type*} (p : α → Prop) (f : Filter α) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U043::proof"><p>定义：最终成立就是把真值集 $\{x \mid p(x)\}$ 送进滤子 $\mathcal{F}$。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def Eventually (p : α → Prop) (f : Filter α) : Prop :=
+  { x | p x } ∈ f</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U044" data-anchor="Mathlib.Order.Filter.Defs::U044">
+<h4>U044 · 频繁成立（frequently）<span class="badge">math_core</span></h4>
+<div class="meta">source: Frequently · L288 · local: BetaFilterDefs.Frequently</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$p$ 为 $\alpha$ 上的谓词</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U044::statement"><p>设 $p$ 是 $\alpha$ 上的谓词，$\mathcal{F}$ 是 $\alpha$ 上的滤子。<br>命题“$p$ 沿 $\mathcal{F}$ 频繁成立”，记作 $\exists^{\mathcal{F}} x,\ p(x)$，定义为并非最终所有点都不满足 $p$：$\exists^{\mathcal{F}} x,\ p(x) \iff \neg\,\forall^{\mathcal{F}} x,\ \neg p(x)$；等价地，$\{x \mid \neg p(x)\} \notin \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.Frequently {α : Type*} (p : α → Prop) (f : Filter α) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U044::proof"><p>定义：频繁成立是“最终不成立”的否定；按最终成立的定义，即 $\neg(\{x \mid \neg p(x)\} \in \mathcal{F})$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def Frequently (p : α → Prop) (f : Filter α) : Prop :=
+  ¬∀ᶠ x in f, ¬p x</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U045" data-anchor="Mathlib.Order.Filter.Defs::U045">
+<h4>U045 · 最终相等（函数）<span class="badge">math_core</span></h4>
+<div class="meta">source: EventuallyEq · L296 · local: BetaFilterDefs.EventuallyEq</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$f, g : \alpha \to \beta$ 为函数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U045::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$f, g : \alpha \to \beta$ 为函数。<br>称 $f$ 与 $g$ 沿 $\mathcal{F}$ 最终相等，记作 $f =^{\mathcal{F}} g$，定义为集合 $\{x \mid f(x) = g(x)\}$ 属于 $\mathcal{F}$，即 $\forall^{\mathcal{F}} x,\ f(x) = g(x)$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.EventuallyEq {α β : Type*} (l : Filter α) (f g : α → β) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U045::proof"><p>定义：最终相等即谓词 $x \mapsto (f(x) = g(x))$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def EventuallyEq (l : Filter α) (f g : α → β) : Prop :=
+  ∀ᶠ x in l, f x = g x</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U046" data-anchor="Mathlib.Order.Filter.Defs::U046">
+<h4>U046 · 最终不超过（函数）<span class="badge">math_core</span></h4>
+<div class="meta">source: EventuallyLE · L301 · local: BetaFilterDefs.EventuallyLE</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\beta$ 带二元关系 $\le$</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$f, g : \alpha \to \beta$ 为函数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U046::statement"><p>设 $\beta$ 带有二元关系 $\le$，$\mathcal{F}$ 为 $\alpha$ 上的滤子，$f, g : \alpha \to \beta$。<br>称 $f$ 沿 $\mathcal{F}$ 最终不超过 $g$，记作 $f \le^{\mathcal{F}} g$，定义为 $\{x \mid f(x) \le g(x)\} \in \mathcal{F}$，即 $\forall^{\mathcal{F}} x,\ f(x) \le g(x)$。<br></p></div>
+<label>Formal anchor</label><pre>@[to_dual self (reorder := f g)] def Filter.EventuallyLE {α β : Type*} [LE β] (l : Filter α) (f g : α → β) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U046::proof"><p>定义：最终不超过即谓词 $x \mapsto (f(x) \le g(x))$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[to_dual self (reorder := f g)]
+def EventuallyLE [LE β] (l : Filter α) (f g : α → β) : Prop :=
+  ∀ᶠ x in l, f x ≤ g x</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U047" data-anchor="Mathlib.Order.Filter.Defs::U047">
+<h4>U047 · 最终相等（集合）<span class="badge">math_api</span></h4>
+<div class="meta">source: EventuallyEqSet · L309 · local: BetaFilterDefs.EventuallyEqSet</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U047::statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $s$ 与 $t$ 沿 $\mathcal{F}$ 最终相等，定义为集合 $\{x \mid (x \in s \leftrightarrow x \in t)\}$ 属于 $\mathcal{F}$；即把示性谓词 $x \mapsto x \in s$ 与 $x \mapsto x \in t$ 视为函数后的最终相等。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.EventuallyEqSet {α : Type*} (l : Filter α) (s t : Set α) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U047::proof"><p>定义：最终相等是函数情形沿同一滤子应用于示性谓词 $x \mapsto x \in s$ 与 $x \mapsto x \in t$。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def EventuallyEqSet (l : Filter α) (s t : Set α) : Prop :=
+  EventuallyEq l (fun x =&gt; x ∈ s) (fun x =&gt; x ∈ t)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U045">U045</a></p>
+</div>
+<div class="card" id="U048" data-anchor="Mathlib.Order.Filter.Defs::U048">
+<h4>U048 · 最终包含（集合）<span class="badge">math_api</span></h4>
+<div class="meta">source: EventuallySubset · L317 · local: BetaFilterDefs.EventuallySubset</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$s, t$ 为 $\alpha$ 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U048::statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $s$ 沿 $\mathcal{F}$ 最终包含于 $t$，定义为集合 $\{x \mid x \in s \to x \in t\}$ 属于 $\mathcal{F}$；即示性谓词 $x \mapsto x \in s$ 沿 $\mathcal{F}$ 最终不超过 $x \mapsto x \in t$（命题之间的序取蕴含）。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.EventuallySubset {α : Type*} (l : Filter α) (s t : Set α) : Prop</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U048::proof"><p>定义：最终包含是最终不超过在示性谓词上的实例，命题之间的 $\le$ 就是蕴含。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def EventuallySubset (l : Filter α) (s t : Set α) : Prop :=
+  EventuallyLE l (fun x =&gt; x ∈ s) (fun x =&gt; x ∈ t)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U046">U046</a></p>
+</div>
+<div class="card" id="U049" data-anchor="Mathlib.Order.Filter.Defs::U049">
+<h4>U049 · 滤子的前推<span class="badge">math_core</span></h4>
+<div class="meta">source: map · L412 · local: BetaFilterDefs.map</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$m : \alpha \to \beta$</li>
+<li>$m^{-1}(s) = \{x \mid m(x) \in s\}$ 为原像</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U049::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$m : \alpha \to \beta$。<br>$\mathcal{F}$ 沿 $m$ 的前推（像滤子）$m_*\mathcal{F}$ 是 $\beta$ 上的滤子，其集合族为 $\{s \mid m^{-1}(s) \in \mathcal{F}\}$：$\beta$ 的子集 $s$ 属于前推滤子当且仅当 $m^{-1}(s)$ 属于 $\mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.map {α β : Type*} (m : α → β) (f : Filter α) : Filter β</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U049::proof"><p>验证三条公理。<br>含全集：$m^{-1}(\beta) = \alpha \in \mathcal{F}$。<br>向上封闭：若 $m^{-1}(x) \in \mathcal{F}$ 且 $x \subseteq y$，则 $m^{-1}(x) \subseteq m^{-1}(y)$，故由 $\mathcal{F}$ 的向上封闭得 $m^{-1}(y) \in \mathcal{F}$。<br>交封闭：$m^{-1}(x \cap y) = m^{-1}(x) \cap m^{-1}(y)$，由 $m^{-1}(x), m^{-1}(y) \in \mathcal{F}$ 及 $\mathcal{F}$ 的交封闭得 $m^{-1}(x \cap y) \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def map (m : α → β) (f : Filter α) : Filter β where
+  sets := preimage m ⁻¹&#x27; f.sets
+  univ_sets := univ_mem
+  sets_of_superset hs st := mem_of_superset hs fun _x hx =&gt; st hx
+  inter_sets hs ht := inter_mem hs ht</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U008">U008</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U050" data-anchor="Mathlib.Order.Filter.Defs::U050">
+<h4>U050 · 沿滤子收敛（Tendsto）<span class="badge">math_core</span></h4>
+<div class="meta">source: Tendsto · L421 · local: BetaFilterDefs.Tendsto</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+<li>$f : \alpha \to \beta$ 为函数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U050::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子，$f : \alpha \to \beta$。<br>命题 $\mathrm{Tendsto}(f, \mathcal{F}, \mathcal{G})$（$f$ 沿 $\mathcal{F}$ 收敛到 $\mathcal{G}$）定义为前推滤子满足 $f_*\mathcal{F} \le \mathcal{G}$；按偏序的展开，这等价于：对每个 $t \in \mathcal{G}$ 有 $f^{-1}(t) \in \mathcal{F}$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.Tendsto {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U050::proof"><p>定义：收敛是前推与目标滤子之间的序关系 $f_*\mathcal{F} \le \mathcal{G}$。<br>由滤子偏序的展开（U024），它等价于对每个 $t \in \mathcal{G}$ 有 $f^{-1}(t) \in \mathcal{F}$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def Tendsto (f : α → β) (l₁ : Filter α) (l₂ : Filter β) :=
+  BetaFilterDefs.map f l₁ ≤ l₂</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U049">U049</a></p>
+</div>
+<div class="card" id="U051" data-anchor="Mathlib.Order.Filter.Defs::U051">
+<h4>U051 · 滤子的拉回<span class="badge">math_core</span></h4>
+<div class="meta">source: comap · L432 · local: BetaFilterDefs.comap</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+<li>$m : \alpha \to \beta$</li>
+<li>$m^{-1}(t)$ 为原像</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U051::statement"><p>设 $m : \alpha \to \beta$，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>拉回 $m^*\mathcal{G}$ 是 $\alpha$ 上的滤子，其集合族为 $\{s \mid \exists t \in \mathcal{G},\ m^{-1}(t) \subseteq s\}$：$s$ 属于拉回滤子当且仅当存在 $\mathcal{G}$ 中的集合 $t$，使 $m^{-1}(t) \subseteq s$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.comap {α β : Type*} (m : α → β) (f : Filter β) : Filter α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U051::proof"><p>验证三条公理。<br>含全集：取 $t = \beta \in \mathcal{G}$，则 $m^{-1}(\beta) = \alpha \subseteq \alpha$。<br>向上封闭：若 $m^{-1}(t) \subseteq s$ 且 $s \subseteq s&#x27;$，则 $m^{-1}(t) \subseteq s&#x27;$，取同一 $t$。<br>交封闭：若 $m^{-1}(a) \subseteq s$ 与 $m^{-1}(b) \subseteq s&#x27;$ 分别由 $a, b \in \mathcal{G}$ 见证，则 $a \cap b \in \mathcal{G}$ 且 $m^{-1}(a \cap b) = m^{-1}(a) \cap m^{-1}(b) \subseteq s \cap s&#x27;$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def comap (m : α → β) (f : Filter β) : Filter α where
+  sets := { s | ∃ t ∈ f, m ⁻¹&#x27; t ⊆ s }
+  univ_sets := ⟨univ, univ_mem, subset_univ _⟩
+  sets_of_superset := fun ⟨a&#x27;, ha&#x27;, ma&#x27;a⟩ ab =&gt; ⟨a&#x27;, ha&#x27;, ma&#x27;a.trans ab⟩
+  inter_sets := fun ⟨a&#x27;, ha₁, ha₂⟩ ⟨b&#x27;, hb₁, hb₂⟩ =&gt;
+    ⟨a&#x27; ∩ b&#x27;, inter_mem ha₁ hb₁, inter_subset_inter ha₂ hb₂⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U052" data-anchor="Mathlib.Order.Filter.Defs::U052">
+<h4>U052 · 两滤子的余积<span class="badge">math_api</span></h4>
+<div class="meta">source: coprod · L440 · local: BetaFilterDefs.coprod</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U052::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>余积 $\mathcal{F} \oplus \mathcal{G}$ 是 $\alpha \times \beta$ 上的滤子，定义为两个坐标投影拉回的上确界：$\mathcal{F} \oplus \mathcal{G} = (\pi_1^*\mathcal{F}) \vee (\pi_2^*\mathcal{G})$，其中 $\pi_1 : \alpha \times \beta \to \alpha$ 与 $\pi_2 : \alpha \times \beta \to \beta$ 为坐标投影。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.coprod {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U052::proof"><p>定义：取第一坐标投影的拉回与第二坐标投影的拉回，再取上确界。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def coprod (f : Filter α) (g : Filter β) : Filter (α × β) :=
+  BetaFilterDefs.comap Prod.fst f ⊔ BetaFilterDefs.comap Prod.snd g</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U051">U051</a></p>
+</div>
+<div class="card" id="U053" data-anchor="Mathlib.Order.Filter.Defs::U053">
+<h4>U053 · 两滤子的积<span class="badge">math_core</span></h4>
+<div class="meta">source: instSProd · L445 · local: BetaFilterDefs.instSProd</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U053::statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$ 与 $\beta$ 上的滤子 $\mathcal{G}$，积滤子 $\mathcal{F} \times \mathcal{G}$ 是 $\alpha \times \beta$ 上的滤子，定义为两个坐标投影拉回的交：$\mathcal{F} \times \mathcal{G} = (\pi_1^*\mathcal{F}) \sqcap (\pi_2^*\mathcal{G})$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instSProd {α β : Type*} : SProd (Filter α) (Filter β) (Filter (α × β))</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U053::proof"><p>定义：取两个坐标投影的拉回，再取它们的交（下确界）。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instSProd : SProd (Filter α) (Filter β) (Filter (α × β)) where
+  sprod f g := BetaFilterDefs.comap Prod.fst f ⊓ BetaFilterDefs.comap Prod.snd g</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U051">U051</a></p>
+</div>
+<div class="card" id="U054" data-anchor="Mathlib.Order.Filter.Defs::U054">
+<h4>U054 · 积滤子等于坐标拉回之交<span class="badge">math_api</span></h4>
+<div class="meta">source: prod_eq_inf · L448 · local: BetaFilterDefs.prod_eq_inf</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U054::statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$ 与 $\beta$ 上的滤子 $\mathcal{G}$，有 $\mathcal{F} \times \mathcal{G} = (\pi_1^*\mathcal{F}) \sqcap (\pi_2^*\mathcal{G})$。<br></p></div>
+<label>Formal anchor</label><pre>theorem Filter.prod_eq_inf {α β : Type*} (f : Filter α) (g : Filter β) : f ×ˢ g = f.comap Prod.fst ⊓ g.comap Prod.snd</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U054::proof"><p>按积滤子的定义，左边就是两个坐标投影拉回的交，与右边相同，故等式按定义成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem prod_eq_inf (f : Filter α) (g : Filter β) :
+    f ×ˢ g = BetaFilterDefs.comap Prod.fst f ⊓ BetaFilterDefs.comap Prod.snd g :=
+  rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U051">U051</a></p>
+</div>
+<div class="card" id="U055" data-anchor="Mathlib.Order.Filter.Defs::U055">
+<h4>U055 · 一族滤子的积滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: pi · L452 · local: BetaFilterDefs.pi</div>
+<label>Context</label><ul class="ctx">
+<li>$\iota$ 为指标类型</li>
+<li>$\alpha : \iota \to$ 类型为一族类型</li>
+<li>$f$ 为每个 $i$ 指定 $\alpha_i$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U055::statement"><p>设 $\iota$ 为指标类型，$(\alpha_i)_{i \in \iota}$ 为一族类型，$(f_i)_{i \in \iota}$ 为每个 $i$ 上 $\alpha_i$ 的滤子。<br>积滤子 $\prod_i f_i$ 是 $\prod_i \alpha_i$ 上的滤子，定义为 $\bigwedge_i \pi_i^*(f_i)$，其中 $\pi_i : \prod_j \alpha_j \to \alpha_i$ 为第 $i$ 个坐标投影，$\pi_i^*(f_i)$ 为其拉回。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.pi {ι : Type*} {α : ι → Type*} (f : ∀ i, Filter (α i)) : Filter (∀ i, α i)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U055::proof"><p>定义：对每个坐标求值映射取拉回，再对指标取下确界。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def pi {ι : Type*} {α : ι → Type*} (f : ∀ i, Filter (α i)) : Filter (∀ i, α i) :=
+  ⨅ i, BetaFilterDefs.comap (Function.eval i) (f i)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U051">U051</a></p>
+</div>
+<div class="card" id="U056" data-anchor="Mathlib.Order.Filter.Defs::U056">
+<h4>U056 · 滤子上的绑定（bind）<span class="badge">math_core</span></h4>
+<div class="meta">source: bind · L459 · local: BetaFilterDefs.bind</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$m : \alpha \to \mathrm{Filter}(\beta)$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U056::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$m : \alpha \to \mathrm{Filter}(\beta)$ 把每个 $a \in \alpha$ 送到 $\beta$ 上的滤子 $m(a)$。<br>绑定 $\mathcal{F} \gg m$ 定义为 $\mathrm{join}(m_*\mathcal{F})$：先沿 $m$ 把 $\mathcal{F}$ 前推为滤子的滤子，再取并。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.bind {α β : Type*} (f : Filter α) (m : α → Filter β) : Filter β</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U056::proof"><p>定义：绑定是前推与并的复合，$\mathrm{join}(m_*\mathcal{F})$。<br>源注释指出这一绑定并不产生预期的应用函子结构，正确的应用序列运算见 U057。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def bind (f : Filter α) (m : α → Filter β) : Filter β :=
+  BetaFilterDefs.join (BetaFilterDefs.map m f)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U021">U021</a>, <a href="#U049">U049</a></p>
+</div>
+<div class="card" id="U057" data-anchor="Mathlib.Order.Filter.Defs::U057">
+<h4>U057 · 应用序列（seq）<span class="badge">math_api</span></h4>
+<div class="meta">source: seq · L463 · local: BetaFilterDefs.seq</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha \to \beta$ 型函数上的滤子</li>
+<li>$\mathcal{G}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U057::statement"><p>设 $\mathcal{F}$ 为 $\alpha \to \beta$ 型函数上的滤子，$\mathcal{G}$ 为 $\alpha$ 上的滤子。<br>应用序列 $\mathcal{F} \star \mathcal{G}$ 是 $\beta$ 上的滤子，其集合族为 $\{s \mid \exists u \in \mathcal{F},\ \exists t \in \mathcal{G},\ \forall m \in u,\ \forall x \in t,\ m(x) \in s\}$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.seq {α β : Type*} (f : Filter (α → β)) (g : Filter α) : Filter β</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U057::proof"><p>验证三条公理。<br>含全集：取 $u$ 为全体函数、$t = \alpha$，所有值都在全集中。<br>向上封闭：若 $s$ 由 $u, t$ 见证且 $s \subseteq s&#x27;$，则同一对 $u, t$ 见证 $s&#x27;$。<br>交封闭：若 $s$ 由 $u_0, t_0$ 见证、$s&#x27;$ 由 $u_1, t_1$ 见证，则 $u_0 \cap u_1 \in \mathcal{F}$、$t_0 \cap t_1 \in \mathcal{G}$，且对 $m \in u_0 \cap u_1$、$x \in t_0 \cap t_1$ 有 $m(x) \in s \cap s&#x27;$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def seq (f : Filter (α → β)) (g : Filter α) : Filter β where
+  sets := { s | ∃ u ∈ f, ∃ t ∈ g, ∀ m ∈ u, ∀ x ∈ t, (m : α → β) x ∈ s }
+  univ_sets := ⟨univ, univ_mem, univ, univ_mem, fun _ _ _ _ =&gt; trivial⟩
+  sets_of_superset := fun ⟨t₀, t₁, h₀, h₁, h⟩ hst =&gt;
+    ⟨t₀, t₁, h₀, h₁, fun _ hx _ hy =&gt; hst &lt;| h _ hx _ hy⟩
+  inter_sets := fun ⟨t₀, ht₀, t₁, ht₁, ht⟩ ⟨u₀, hu₀, u₁, hu₁, hu⟩ =&gt;
+    ⟨t₀ ∩ u₀, inter_mem ht₀ hu₀, t₁ ∩ u₁, inter_mem ht₁ hu₁, fun _ ⟨hx₀, hx₁⟩ _ ⟨hy₀, hy₁⟩ =&gt;
+      ⟨ht _ hx₀ _ hy₀, hu _ hx₁ _ hy₁⟩⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U007">U007</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U058" data-anchor="Mathlib.Order.Filter.Defs::U058">
+<h4>U058 · curry 滤子<span class="badge">math_api</span></h4>
+<div class="meta">source: curry · L476 · local: BetaFilterDefs.curry</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$\mathcal{G}$ 为 $\beta$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U058::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>滤子 $\mathrm{curry}(\mathcal{F}, \mathcal{G})$ 定义在 $\alpha \times \beta$ 上：$\mathrm{curry}(\mathcal{F}, \mathcal{G}) = \mathrm{bind}(\mathcal{F},\ a \mapsto (b \mapsto (a, b))_*\mathcal{G})$，即对 $\mathcal{F}$ 作绑定，每个 $a$ 处把 $\mathcal{G}$ 沿 $b \mapsto (a, b)$ 前推。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.curry {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U058::proof"><p>定义：按 $a$ 绑定，绑定函数为 $a \mapsto$（沿 $b \mapsto (a,b)$ 前推的 $\mathcal{G}$）。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def curry (f : Filter α) (g : Filter β) : Filter (α × β) :=
+  BetaFilterDefs.bind f fun a =&gt; BetaFilterDefs.map (a, ·) g</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U049">U049</a>, <a href="#U056">U056</a></p>
+</div>
+<div class="card" id="U059" data-anchor="Mathlib.Order.Filter.Defs::U059">
+<h4>U059 · 滤子的绑定实例<span class="badge">automation</span></h4>
+<div class="meta">source: instBind · L479 · local: BetaFilterDefs.instBind</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$m : \alpha \to \mathrm{Filter}(\beta)$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U059::statement"><p>滤子族带有绑定实例：$\mathcal{F} \gg m$ 就是上述定义 $\mathrm{join}(m_*\mathcal{F})$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instBind : Bind Filter</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U059::proof"><p>把 U056 的绑定定义登记为绑定类型类的实例；无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instBind : Bind Filter :=
+  ⟨@BetaFilterDefs.bind⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U056">U056</a></p>
+</div>
+<div class="card" id="U060" data-anchor="Mathlib.Order.Filter.Defs::U060">
+<h4>U060 · 滤子的函子实例<span class="badge">automation</span></h4>
+<div class="meta">source: instFunctor · L482 · local: BetaFilterDefs.instFunctor</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$m : \alpha \to \beta$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U060::statement"><p>滤子族带有函子实例：函子映射由前推给出，即 $m \mapsto (\mathcal{F} \mapsto m_*\mathcal{F})$。<br></p></div>
+<label>Formal anchor</label><pre>instance Filter.instFunctor : Functor Filter</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U060::proof"><p>把 U049 的前推定义登记为函子类型类的映射；无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instFunctor : Functor Filter where
+  map := @BetaFilterDefs.map</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U049">U049</a></p>
+</div>
+<div class="card" id="U061" data-anchor="Mathlib.Order.Filter.Defs::U061">
+<h4>U061 · 滤子的提升（lift）<span class="badge">math_api</span></h4>
+<div class="meta">source: lift · L486 · local: BetaFilterDefs.lift</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$g : \mathcal{P}(\alpha) \to \mathrm{Filter}(\beta)$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U061::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$g$ 把每个 $\alpha$ 的子集送到 $\beta$ 上的滤子。<br>提升 $\mathrm{lift}(\mathcal{F}, g)$ 是 $\beta$ 上的滤子，定义为 $\bigwedge_{s \in \mathcal{F}} g(s)$：对 $\mathcal{F}$ 中的集合 $s$ 取下确界。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.lift {α β : Type*} (f : Filter α) (g : Set α → Filter β)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U061::proof"><p>定义：对所有属于 $\mathcal{F}$ 的集合 $s$ 取下确界 $\bigwedge_{s \in \mathcal{F}} g(s)$。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def lift (f : Filter α) (g : Set α → Filter β) :=
+  ⨅ s ∈ f, g s</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U062" data-anchor="Mathlib.Order.Filter.Defs::U062">
+<h4>U062 · 集合映射诱导的提升（lift&#x27;）<span class="badge">math_api</span></h4>
+<div class="meta">source: lift&#x27; · L491 · local: BetaFilterDefs.lift&#x27;</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+<li>$h : \mathcal{P}(\alpha) \to \mathcal{P}(\beta)$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U062::statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$h$ 把 $\alpha$ 的子集送到 $\beta$ 的子集。<br>提升 $\mathrm{lift}&#x27;(\mathcal{F}, h)$ 定义为 $\mathrm{lift}(\mathcal{F}, \mathcal{P} \circ h)$：对每个 $s \in \mathcal{F}$ 取主滤子 $\mathcal{P}_{h(s)}$，再对 $s \in \mathcal{F}$ 取下确界。<br>它可看作前推的推广。<br></p></div>
+<label>Formal anchor</label><pre>protected def Filter.lift&#x27; {α β : Type*} (f : Filter α) (h : Set α → Set β)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U062::proof"><p>定义：把 $g$ 取为主滤子映射 $s \mapsto \mathcal{P}_{h(s)}$，代入 U061 的提升定义。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>protected def lift&#x27; (f : Filter α) (h : Set α → Set β) :=
+  BetaFilterDefs.lift f (principal ∘ h)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U016">U016</a>, <a href="#U061">U061</a></p>
+</div>
+<div class="card" id="U063" data-anchor="Mathlib.Order.Filter.Defs::U063">
+<h4>U063 · 最终有界性<span class="badge">math_core</span></h4>
+<div class="meta">source: IsBounded · L497 · local: BetaFilterDefs.IsBounded</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$r : \alpha \to \alpha \to$ 命题为二元关系</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U063::statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $\mathcal{F}$ 关于 $r$ 最终有界，记作 $\mathrm{IsBounded}(r, \mathcal{F})$，若存在 $b \in \alpha$ 使 $r(x, b)$ 对 $\mathcal{F}$-最终的所有 $x$ 成立：$\exists b,\ \forall^{\mathcal{F}} x,\ r(x, b)$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.IsBounded {α : Type*} (r : α → α → Prop) (f : Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U063::proof"><p>定义：存在统一的界 $b$，使 $x \mapsto r(x, b)$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def IsBounded (r : α → α → Prop) (f : Filter α) :=
+  ∃ b, ∀ᶠ x in f, r x b</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U064" data-anchor="Mathlib.Order.Filter.Defs::U064">
+<h4>U064 · 沿映射的最终有界性<span class="badge">math_core</span></h4>
+<div class="meta">source: IsBoundedUnder · L502 · local: BetaFilterDefs.IsBoundedUnder</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$r$ 为 $\alpha$ 上的二元关系</li>
+<li>$\mathcal{F}$ 为 $\beta$ 上的滤子</li>
+<li>$u : \beta \to \alpha$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U064::statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\beta$ 上的滤子，$u : \beta \to \alpha$。<br>称 $u$ 沿 $\mathcal{F}$ 关于 $r$ 最终有界，记作 $\mathrm{IsBoundedUnder}(r, \mathcal{F}, u)$，若 $u_*\mathcal{F}$ 关于 $r$ 最终有界；按定义展开即 $\exists b \in \alpha,\ \forall^{\mathcal{F}} x,\ r(u(x), b)$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.IsBoundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U064::proof"><p>定义：$\mathrm{IsBoundedUnder}(r, \mathcal{F}, u)$ 就是 $\mathrm{IsBounded}(r, u_*\mathcal{F})$。<br>按前推的属于判据，$\forall^{u_*\mathcal{F}} y,\ r(y, b) \iff \forall^{\mathcal{F}} x,\ r(u(x), b)$，故定义展开为 $\exists b,\ \forall^{\mathcal{F}} x,\ r(u(x), b)$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def IsBoundedUnder (r : α → α → Prop) (f : Filter β) (u : β → α) :=
+  BetaFilterDefs.IsBounded r (BetaFilterDefs.map u f)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U049">U049</a>, <a href="#U063">U063</a></p>
+</div>
+<div class="card" id="U065" data-anchor="Mathlib.Order.Filter.Defs::U065">
+<h4>U065 · 余有界性（频繁有界）<span class="badge">math_core</span></h4>
+<div class="meta">source: IsCobounded · L515 · local: BetaFilterDefs.IsCobounded</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha$ 为类型</li>
+<li>$r$ 为 $\alpha$ 上的二元关系</li>
+<li>$\mathcal{F}$ 为 $\alpha$ 上的滤子</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U065::statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $\mathcal{F}$ 关于 $r$ 余有界（亦称频繁有界），记作 $\mathrm{IsCobounded}(r, \mathcal{F})$，若存在 $b \in \alpha$，使得对每个 $a \in \alpha$：若 $r(x, a)$ 对 $\mathcal{F}$-最终的所有 $x$ 成立，则 $r(b, a)$ 成立。<br>即 $\exists b,\ \forall a,\ (\forall^{\mathcal{F}} x,\ r(x, a)) \to r(b, a)$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.IsCobounded {α : Type*} (r : α → α → Prop) (f : Filter α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U065::proof"><p>定义：存在 $b \in \alpha$，使得对每个 $a \in \alpha$，只要 $r(x, a)$ 沿 $\mathcal{F}$ 最终成立，就有 $r(b, a)$。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def IsCobounded (r : α → α → Prop) (f : Filter α) :=
+  ∃ b, ∀ a, (∀ᶠ x in f, r x a) → r b a</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U066" data-anchor="Mathlib.Order.Filter.Defs::U066">
+<h4>U066 · 沿映射的余有界性<span class="badge">math_core</span></h4>
+<div class="meta">source: IsCoboundedUnder · L521 · local: BetaFilterDefs.IsCoboundedUnder</div>
+<label>Context</label><ul class="ctx">
+<li>$\alpha, \beta$ 为类型</li>
+<li>$r$ 为 $\alpha$ 上的二元关系</li>
+<li>$\mathcal{F}$ 为 $\beta$ 上的滤子</li>
+<li>$u : \beta \to \alpha$</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U066::statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\beta$ 上的滤子，$u : \beta \to \alpha$。<br>称 $u$ 沿 $\mathcal{F}$ 关于 $r$ 余有界，记作 $\mathrm{IsCoboundedUnder}(r, \mathcal{F}, u)$，若 $u_*\mathcal{F}$ 关于 $r$ 余有界，即 $\exists b \in \alpha,\ \forall a,\ (\forall^{\mathcal{F}} x,\ r(u(x), a)) \to r(b, a)$。<br></p></div>
+<label>Formal anchor</label><pre>def Filter.IsCoboundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.Order.Filter.Defs::U066::proof"><p>定义：$\mathrm{IsCoboundedUnder}(r, \mathcal{F}, u)$ 就是 $\mathrm{IsCobounded}(r, u_*\mathcal{F})$，再按前推的属于判据展开。<br>无需证明。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>def IsCoboundedUnder (r : α → α → Prop) (f : Filter β) (u : β → α) :=
+  BetaFilterDefs.IsCobounded r (BetaFilterDefs.map u f)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U049">U049</a>, <a href="#U065">U065</a></p>
+</div>
+<div id="selection-bar">anchor: <code id="selection-anchor"></code></div>
+<script>
+function updateSelectionAnchor() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+  const node = sel.anchorNode;
+  const el = node && node.nodeType === 1 ? node : node && node.parentElement;
+  const anchor = el && el.closest ? el.closest('[data-anchor]') : null;
+  document.getElementById('selection-anchor').textContent = anchor ? anchor.dataset.anchor : 'unknown';
+  document.getElementById('selection-bar').style.display = 'block';
+}
+document.addEventListener('mouseup', updateSelectionAnchor);
+</script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+    {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
+  ignoredTags: ['script','noscript','style','textarea','pre','code'],
+  throwOnError: false
+});
+</script></div></body></html>

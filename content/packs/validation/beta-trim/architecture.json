@@ -1,0 +1,335 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.Trim",
+  "module_goal": "Restriction of a measure to a sub-σ-algebra",
+  "role_counts": {
+    "math_core": 1,
+    "math_api": 22,
+    "math_support": 2,
+    "automation": 1
+  },
+  "sections": [
+    {
+      "id": "S1",
+      "title": "定义与基本求值",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U001",
+          "title_nl": "测度到子 σ-代数的限制",
+          "role": "math_core",
+          "source_name": "Measure.trim",
+          "line": 36,
+          "depends_on": []
+        },
+        {
+          "id": "U002",
+          "title_nl": "限制到原 σ-代数等于自身",
+          "role": "math_api",
+          "source_name": "trim_eq_self",
+          "line": 40,
+          "depends_on": [
+            "U001"
+          ]
+        },
+        {
+          "id": "U003",
+          "title_nl": "限制测度的外测度等于外测度的限制",
+          "role": "math_api",
+          "source_name": "toOuterMeasure_trim_eq_trim_toOuterMeasure",
+          "line": 45,
+          "depends_on": [
+            "U001"
+          ]
+        },
+        {
+          "id": "U004",
+          "title_nl": "零测度的限制",
+          "role": "math_api",
+          "source_name": "zero_trim",
+          "line": 50,
+          "depends_on": [
+            "U001"
+          ]
+        },
+        {
+          "id": "U005",
+          "title_nl": "限制测度在可测集上的取值",
+          "role": "math_api",
+          "source_name": "trim_measurableSet_eq",
+          "line": 53,
+          "depends_on": [
+            "U001"
+          ]
+        },
+        {
+          "id": "U006",
+          "title_nl": "原测度不超过限制测度",
+          "role": "math_api",
+          "source_name": "le_trim",
+          "line": 56,
+          "depends_on": [
+            "U001"
+          ]
+        },
+        {
+          "id": "U007",
+          "title_nl": "限制测度是恒等映射的推前",
+          "role": "math_api",
+          "source_name": "trim_eq_map",
+          "line": 60,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        },
+        {
+          "id": "U011",
+          "title_nl": "限制与测度加法可交换",
+          "role": "math_api",
+          "source_name": "trim_add",
+          "line": 80,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "推前、拉回与几乎处处搬运",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U008",
+          "title_nl": "推前与拉回 σ-代数上的限制可交换",
+          "role": "math_api",
+          "source_name": "map_trim_comap",
+          "line": 64,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        },
+        {
+          "id": "U009",
+          "title_nl": "拉回集上的限制测度等于推前测度",
+          "role": "math_api",
+          "source_name": "trim_comap_apply",
+          "line": 71,
+          "depends_on": [
+            "U001",
+            "U008"
+          ]
+        },
+        {
+          "id": "U010",
+          "title_nl": "推前测度与限制测度的几乎处处等价",
+          "role": "math_api",
+          "source_name": "ae_map_iff_ae_trim",
+          "line": 75,
+          "depends_on": [
+            "U001",
+            "U008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "零测集与几乎处处性质",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U012",
+          "title_nl": "限制测度为零蕴含原测度为零",
+          "role": "math_api",
+          "source_name": "measure_eq_zero_of_trim_eq_zero",
+          "line": 83,
+          "depends_on": [
+            "U001",
+            "U006"
+          ]
+        },
+        {
+          "id": "U013",
+          "title_nl": "零测集的可测包仍为零测集",
+          "role": "math_support",
+          "source_name": "measure_trim_toMeasurable_eq_zero",
+          "line": 86,
+          "depends_on": [
+            "U001",
+            "U012"
+          ]
+        },
+        {
+          "id": "U014",
+          "title_nl": "限制测度上的几乎处处性质可提升到原测度",
+          "role": "math_api",
+          "source_name": "ae_of_ae_trim",
+          "line": 90,
+          "depends_on": [
+            "U001",
+            "U012"
+          ]
+        },
+        {
+          "id": "U015",
+          "title_nl": "限制测度上的几乎处处相等可提升到原测度",
+          "role": "math_api",
+          "source_name": "ae_eq_of_ae_eq_trim",
+          "line": 94,
+          "depends_on": [
+            "U001",
+            "U012"
+          ]
+        },
+        {
+          "id": "U016",
+          "title_nl": "限制测度上的几乎处处不等式可提升到原测度",
+          "role": "math_api",
+          "source_name": "ae_le_of_ae_le_trim",
+          "line": 98,
+          "depends_on": [
+            "U001",
+            "U012"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "塔性与集合限制",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U017",
+          "title_nl": "三重限制的传递性",
+          "role": "math_api",
+          "source_name": "trim_trim",
+          "line": 102,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        },
+        {
+          "id": "U018",
+          "title_nl": "限制测度与集合限制可交换",
+          "role": "math_api",
+          "source_name": "restrict_trim",
+          "line": 108,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "σ-有限性与有限性",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U019",
+          "title_nl": "σ-有限覆盖列在原测度下有限",
+          "role": "math_support",
+          "source_name": "measure_spanningSets_trim_lt_top",
+          "line": 115,
+          "depends_on": [
+            "U001",
+            "U006"
+          ]
+        },
+        {
+          "id": "U020",
+          "title_nl": "覆盖列上原测度的限制为有限测度",
+          "role": "automation",
+          "source_name": "anonymous instance: IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))",
+          "line": 120,
+          "depends_on": [
+            "U001",
+            "U019"
+          ]
+        },
+        {
+          "id": "U021",
+          "title_nl": "有限测度的限制仍有限",
+          "role": "math_api",
+          "source_name": "isFiniteMeasure_trim",
+          "line": 124,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        },
+        {
+          "id": "U022",
+          "title_nl": "σ-有限性沿限制映射的单调性",
+          "role": "math_api",
+          "source_name": "sigmaFiniteTrim_mono",
+          "line": 129,
+          "depends_on": [
+            "U001",
+            "U017",
+            "U019"
+          ]
+        },
+        {
+          "id": "U023",
+          "title_nl": "限制测度 σ-有限蕴含原测度 σ-有限",
+          "role": "math_api",
+          "source_name": "SigmaFinite.of_trim",
+          "line": 138,
+          "depends_on": [
+            "U001",
+            "U002",
+            "U022"
+          ]
+        },
+        {
+          "id": "U024",
+          "title_nl": "限制到平凡 σ-代数的 σ-有限性等价于有限性",
+          "role": "math_api",
+          "source_name": "sigmaFinite_trim_bot_iff",
+          "line": 143,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "绝对连续性与可测函数的几乎处处相等",
+      "source_group": "MeasureTheory (Trim)",
+      "units": [
+        {
+          "id": "U025",
+          "title_nl": "绝对连续性在限制下保持",
+          "role": "math_api",
+          "source_name": "Measure.AbsolutelyContinuous.trim",
+          "line": 149,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        },
+        {
+          "id": "U026",
+          "title_nl": "可测函数在限制测度下几乎处处相等",
+          "role": "math_api",
+          "source_name": "_root_.ae_eq_trim_of_measurable",
+          "line": 155,
+          "depends_on": [
+            "U001",
+            "U005"
+          ]
+        }
+      ]
+    }
+  ],
+  "human_view_note": "pure automation/plumbing units do not occupy a separate mathematical section; automation stays in the full DAG"
+}

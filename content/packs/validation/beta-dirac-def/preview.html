@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.MeasureTheory.Measure.Dirac.Def · beta reader</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+body{margin:0;background:#f7f8fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 90px}h1{font-size:26px;margin:0 0 4px}h2{margin:30px 0 12px;font-size:20px;border-bottom:2px solid #e5e7eb;padding-bottom:5px}h3{font-size:17px;margin:22px 0 8px}
+.sub{color:#64748b;margin:0 0 18px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 3px;font-size:16px}.meta{color:#64748b;font-size:12px;margin:2px 0 10px}.badge{display:inline-block;background:#eff6ff;color:#2563eb;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:6px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 3px;color:#334155}pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ctx{margin:4px 0 8px 16px;padding:0}.ctx li{margin:2px 0;font-size:13px}details{border:1px dashed #e5e7eb;border-radius:9px;padding:8px 12px;margin-top:8px}summary{cursor:pointer;color:#2563eb;font-size:13px}
+.toc a{color:#2563eb;text-decoration:none}.toc a:hover{text-decoration:underline}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 14px;color:#7c2d12;font-size:13px}
+.back{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;color:#2563eb;cursor:pointer;font-size:13px;margin-bottom:10px}
+#selection-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#111827;color:#f9fafb;padding:6px 10px;border-radius:8px;font-size:12px;display:none;max-width:90vw;z-index:999}
+#selection-bar code{color:#93c5fd}
+</style></head><body><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<h1>Mathlib.MeasureTheory.Measure.Dirac.Def</h1><p class="sub">beta reader · 12 units · MNL / KaTeX</p>
+<div class="note">框选任意正文，底部会显示可用的稳定 anchor；当前只记录 anchor，不发送请求。</div>
+<div class="card" id="U001" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U001">
+<h4>U001 · Dirac 测度的定义<span class="badge">math_core</span></h4>
+<div class="meta">source: dirac · L30 · local: BetaDirac.dirac</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点</li>
+<li>δ_a^out 为 α 上的 Dirac 外测度：对任意子集 t，a ∈ t 时取 1，否则取 0</li>
+<li>诱导测度的构造条件是：𝓜 的每个集合都满足 δ_a^out 的卡拉泰奥多里判据</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U001::statement"><p>设 α 为类型，α 上给定可测空间结构，其可测集族记为 $\mathcal{M}$；a 为 α 中的点。<br>令 $\delta_a^{\mathrm{out}}$ 为 α 上的 Dirac 外测度：对 α 的任意子集 t，当 a ∈ t 时 $\delta_a^{\mathrm{out}}(t)$ = 1，当 a ∉ t 时 $\delta_a^{\mathrm{out}}(t)$ = 0。<br>Dirac 测度 $\delta_a$ 定义为 $\delta_a^{\mathrm{out}}$ 沿 $\mathcal{M}$ 的诱导测度；构造所需条件——$\mathcal{M}$ 中每个集合都满足 $\delta_a^{\mathrm{out}}$ 的卡拉泰奥多里判据——自动成立。<br>于是 $\delta_a$ 是 α 上关于 $\mathcal{M}$ 的测度，且对每个 $\mathcal{M}$-可测集 u 有 $\delta_a(u)$ = $\delta_a^{\mathrm{out}}(u)$。<br></p></div>
+<label>Formal anchor</label><pre>noncomputable def MeasureTheory.Measure.dirac {α : Type*} [inst : MeasurableSpace α] (a : α) : MeasureTheory.Measure α := (MeasureTheory.OuterMeasure.dirac a).toMeasure (by simp)</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U001::proof"><p>这是定义，无须证明。<br>构造的合法性来自卡拉泰奥多里判据：任取 α 的子集 t 与 α 的任意子集 u。<br>若 a ∈ t，则 t ∩ u 与 t ∖ u 中恰有一个含 a，故 $\delta_a^{\mathrm{out}}(t ∩ u)$ + $\delta_a^{\mathrm{out}}(t ∖ u)$ = 1 = $\delta_a^{\mathrm{out}}(t)$；若 a ∉ t，则 t ∩ u 与 t ∖ u 都不含 a，故两者外测度都是 0，和仍为 0 = $\delta_a^{\mathrm{out}}(t)$。<br>所以 $\delta_a^{\mathrm{out}}(t)$ = $\delta_a^{\mathrm{out}}(t ∩ u)$ + $\delta_a^{\mathrm{out}}(t ∖ u)$ 对一切 t 成立，每个集合 u 都满足判据；特别地 $\mathcal{M}$ 中每个集合都满足判据，诱导测度可以构造。<br>对 $\mathcal{M}$-可测集 u，诱导测度取原外测度的值，故 $\delta_a(u)$ = $\delta_a^{\mathrm{out}}(u)$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[wikidata Q1227387]
+def dirac (a : α) : Measure α :=
+  (OuterMeasure.dirac a).toMeasure (by simp)</pre></details>
+</div>
+<div class="card" id="U002" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U002">
+<h4>U002 · PUnit 上的规范测度空间实例<span class="badge">math_support</span></h4>
+<div class="meta">source: instMeasureSpacePUnit · L32 · local: BetaDirac.instMeasureSpacePUnit</div>
+<label>Context</label><ul class="ctx">
+<li>PUnit 是单元素类型，其唯一元素为 PUnit.unit</li>
+<li>PUnit 上已给定可测空间结构</li>
+<li>δ_{PUnit.unit} 是前一定义中以 PUnit.unit 为中心的 Dirac 测度</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U002::statement"><p>在单元素类型 PUnit 上，沿用其已有的可测空间结构，并以 Dirac 测度 $\delta_{\mathrm{PUnit.unit}}$ 作为测度，得到 PUnit 上的测度空间结构；这是 PUnit 的规范测度空间实例。<br></p></div>
+<label>Formal anchor</label><pre>instance MeasureTheory.Measure.instMeasureSpacePUnit : MeasureTheory.MeasureSpace PUnit := ⟨MeasureTheory.Measure.dirac PUnit.unit⟩</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U002::proof"><p>测度空间结构由可测空间结构与一个测度组成。<br>这里可测空间结构沿用 PUnit 上已有的结构，测度部分填入 $\delta_{\mathrm{PUnit.unit}}$；$\delta_{\mathrm{PUnit.unit}}$ 已在前一单元中构造为 PUnit 上关于该可测空间结构的测度。<br>因此填入后所得结构满足测度空间的定义，给出 PUnit 的规范实例。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>instance instMeasureSpacePUnit : MeasureSpace PUnit :=
+  ⟨dirac PUnit.unit⟩</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U003" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U003">
+<h4>U003 · 指示函数不超过 Dirac 测度<span class="badge">math_support</span></h4>
+<div class="meta">source: le_dirac_apply · L35 · local: BetaDirac.le_dirac_apply</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的任意子集</li>
+<li>δ_a^out 为以 a 为中心的外测度，δ_a 为它沿 𝓜 的诱导测度</li>
+<li>𝟙_s(a) 为 s 的指示函数在 a 处的值：a ∈ s 时等于 1，否则等于 0</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U003::statement"><p>设 s 为 α 的子集，a 为 α 中的点。<br>记 $\mathbf{1}_s$ 为 s 的指示函数：在 s 上取 1，在 s 外取 0。<br>则 $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.le_dirac_apply {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : s.indicator 1 a ≤ (MeasureTheory.Measure.dirac a) s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U003::proof"><p>由外测度的 Dirac 公式，$\delta_a^{\mathrm{out}}(s)$ = $\mathbf{1}_s$(a)。<br>另一方面，$\delta_a$ 是 $\delta_a^{\mathrm{out}}$ 沿 $\mathcal{M}$ 作诱导测度所得；对任意子集 t，原外测度在 t 上的值不超过诱导测度在 t 上的值，即 $\delta_a^{\mathrm{out}}(t)$ ≤ $\delta_a(t)$。<br>取 t = s，并把 $\delta_a^{\mathrm{out}}(s)$ 换写为 $\mathbf{1}_s$(a)，即得 $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem le_dirac_apply {a : α} : s.indicator 1 a ≤ dirac a s :=
+  OuterMeasure.dirac_apply a s ▸ le_toMeasure_apply _ _ _</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U004" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U004">
+<h4>U004 · 可测集上的 Dirac 测度取值<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_apply&#x27; · L39 · local: BetaDirac.dirac_apply&#x27;</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 𝓜-可测集</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+<li>𝟙_s(a) 为 s 的指示函数在 a 处的值：a ∈ s 时等于 1，否则等于 0</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U004::statement"><p>设 s 为 α 中 $\mathcal{M}$-可测的集合，a 为 α 中的点。<br>则 $\delta_a(s)$ = $\mathbf{1}_s$(a)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply&#x27; {α : Type*} [inst : MeasurableSpace α] {s : Set α} (a : α) (hs : MeasurableSet s) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U004::proof"><p>因为 s 可测，由诱导测度在可测集上取原外测度之值，得 $\delta_a(s)$ = $\delta_a^{\mathrm{out}}(s)$。<br>再由外测度的 Dirac 公式，$\delta_a^{\mathrm{out}}(s)$ = $\mathbf{1}_s$(a)。<br>两步合起来，$\delta_a(s)$ = $\mathbf{1}_s$(a)。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_apply&#x27; (a : α) (hs : MeasurableSet s) : dirac a s = s.indicator 1 a :=
+  toMeasure_apply _ _ hs</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U005" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U005">
+<h4>U005 · Dirac 测度在任意集合上只取 0 或 1<span class="badge">math_support</span></h4>
+<div class="meta">source: dirac_apply_eq_zero_or_one · L42 · local: BetaDirac.dirac_apply_eq_zero_or_one</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的任意子集，不要求可测</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U005::statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ = 0 或 $\delta_a(s)$ = 1；这里不要求 s 可测。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply_eq_zero_or_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s = 0 ∨ (MeasureTheory.Measure.dirac a) s = 1</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U005::proof"><p>取 s 关于 $\delta_a$ 的一个可测包 t：t 为 $\mathcal{M}$-可测集，且 $\delta_a(s)$ = $\delta_a(t)$。<br>因为 t 可测，由 U004 得 $\delta_a(t)$ = $\mathbf{1}_t$(a)；指示函数在一点处的值只能是 0 或 1，故 $\delta_a(t)$ = 0 或 $\delta_a(t)$ = 1。<br>由 $\delta_a(s)$ = $\delta_a(t)$，$\delta_a(s)$ 也只能取 0 或 1。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem dirac_apply_eq_zero_or_one :
+    dirac a s = 0 ∨ dirac a s = 1 := by
+  rw [← measure_toMeasurable s, dirac_apply&#x27; a (measurableSet_toMeasurable ..), indicator]
+  simp only [Pi.one_apply, ite_eq_right_iff, one_ne_zero, imp_false, ite_eq_left_iff, zero_ne_one,
+    not_not]
+  tauto</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U004">U004</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U006" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U006">
+<h4>U006 · Dirac 测度非零当且仅当取值等于 1<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_apply_ne_zero_iff_eq_one · L50 · local: BetaDirac.dirac_apply_ne_zero_iff_eq_one</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的任意子集，不要求可测</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+<li>0 与 1 是扩展非负实数中的两个数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U006::statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ ≠ 0 当且仅当 $\delta_a(s)$ = 1。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 0 ↔ (MeasureTheory.Measure.dirac a) s = 1</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U006::proof"><p>由 U005，$\delta_a(s)$ 只能是 0 或 1。<br>若 $\delta_a(s)$ ≠ 0，则在二分中只能取 $\delta_a(s)$ = 1；反之，若 $\delta_a(s)$ = 1，则因 0 ≠ 1，有 $\delta_a(s)$ ≠ 0。<br>两个方向合起来得到等价。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_apply_ne_zero_iff_eq_one :
+    dirac a s ≠ 0 ↔ dirac a s = 1 where
+  mp := dirac_apply_eq_zero_or_one.resolve_left
+  mpr := ne_zero_of_eq_one</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U005">U005</a></p>
+</div>
+<div class="card" id="U007" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U007">
+<h4>U007 · Dirac 测度不等于 1 当且仅当取值等于 0<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_apply_ne_one_iff_eq_zero · L56 · local: BetaDirac.dirac_apply_ne_one_iff_eq_zero</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的任意子集，不要求可测</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+<li>0 与 1 是扩展非负实数中的两个数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U007::statement"><p>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ ≠ 1 当且仅当 $\delta_a(s)$ = 0。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} : (MeasureTheory.Measure.dirac a) s ≠ 1 ↔ (MeasureTheory.Measure.dirac a) s = 0</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U007::proof"><p>由 U005，$\delta_a(s)$ 只能是 0 或 1。<br>若 $\delta_a(s)$ ≠ 1，则在二分中只能取 $\delta_a(s)$ = 0；反之，若 $\delta_a(s)$ = 0，则因 0 ≠ 1，有 $\delta_a(s)$ ≠ 1。<br>两个方向合起来得到等价。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_apply_ne_one_iff_eq_zero :
+    dirac a s ≠ 1 ↔ dirac a s = 0 where
+  mp := dirac_apply_eq_zero_or_one.resolve_right
+  mpr h := h ▸ zero_ne_one</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U005">U005</a></p>
+</div>
+<div class="card" id="U008" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U008">
+<h4>U008 · 含量点 a 的集合的 Dirac 测度等于 1<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_apply_of_mem · L62 · local: BetaDirac.dirac_apply_of_mem</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的子集</li>
+<li>假设 a ∈ s</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U008::statement"><p>设 s 为 α 的子集，a 为 α 中的点。<br>若 a ∈ s，则 $\delta_a(s)$ = 1。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a) s = 1</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U008::proof"><p>分两个方向证 $\delta_a(s)$ = 1。<br>下界：因 a ∈ s，指示函数 $\mathbf{1}_s$(a) = 1；由 U003 得 1 = $\mathbf{1}_s$(a) ≤ $\delta_a(s)$。<br>上界：整集 α 可测，由 U004 得 $\delta_a(α)$ = $\mathbf{1}_\alpha$(a) = 1；又 s ⊆ α，测度的单调性给出 $\delta_a(s)$ ≤ $\delta_a(α)$ = 1。<br>两方向合起来，$\delta_a(s)$ = 1。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_apply_of_mem {a : α} (h : a ∈ s) : dirac a s = 1 := by
+  have : ∀ t : Set α, a ∈ t → t.indicator (1 : α → ℝ≥0∞) a = 1 := fun t ht =&gt; indicator_of_mem ht 1
+  refine le_antisymm (this univ trivial ▸ ?_) (this s h ▸ le_dirac_apply)
+  rw [← dirac_apply&#x27; a MeasurableSet.univ]
+  exact measure_mono (subset_univ s)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U003">U003</a>, <a href="#U004">U004</a>, <a href="#U010">U010</a></p>
+</div>
+<div class="card" id="U009" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U009">
+<h4>U009 · 含量点 a 的集合的实值 Dirac 测度等于 1<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_real_apply_of_mem · L69 · local: BetaDirac.dirac_real_apply_of_mem</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点，s 为 α 的子集，且 a ∈ s</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度，δ_a^ℝ 为其实值版本</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U009::statement"><p>设 s 为 α 的子集，a 为 α 中的点，$\delta_a^{\mathbb{R}}$ 表示 $\delta_a$ 的实值版本。<br>若 a ∈ s，则 $\delta_a^{\mathbb{R}}$(s) = 1。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_real_apply_of_mem {α : Type*} [inst : MeasurableSpace α] {s : Set α} {a : α} (h : a ∈ s) : (MeasureTheory.Measure.dirac a).real s = 1</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U009::proof"><p>由 U008，$\delta_a(s)$ = 1。<br>实值版本在 s 上的取值等于 $\delta_a(s)$ 的实数值化；把 $\delta_a(s)$ = 1 代入，得到 $\delta_a^{\mathbb{R}}$(s) = 1。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_real_apply_of_mem {a : α} (h : a ∈ s) : (dirac a).real s = 1 := by
+  simp [measureReal_def, h]</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U010" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U010">
+<h4>U010 · 单点可测时 Dirac 测度等于指示函数<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_apply · L73 · local: BetaDirac.dirac_apply</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>假设 α 的每个单点集都是 𝓜-可测集</li>
+<li>a 为 α 中的点，s 为 α 的任意子集</li>
+<li>𝟙_s(a) 为 s 的指示函数在 a 处的值：a ∈ s 时等于 1，否则等于 0</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U010::statement"><p>设 α 上每个单点集都是 $\mathcal{M}$-可测集。<br>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a(s)$ = $\mathbf{1}_s$(a)：s 含 a 时取值为 1，不含 a 时取值为 0。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a) s = s.indicator 1 a</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U010::proof"><p>分两种情况。<br>若 a ∈ s，由 U008 得 $\delta_a(s)$ = 1，而 $\mathbf{1}_s$(a) = 1，等式成立。<br>若 a ∉ s，则单点集 {a} 可测，{a} 的补集也可测；由 U004，$\delta_a({a} 的补集)$ = 0，因为 a ∉ {a} 的补集。<br>又因 a ∉ s，s 包含于 {a} 的补集，测度的单调性给出 $\delta_a(s)$ ≤ $\delta_a({a} 的补集)$ = 0，故 $\delta_a(s)$ = 0；而 $\mathbf{1}_s$(a) = 0。<br>等式成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+    dirac a s = s.indicator 1 a := by
+  by_cases h : a ∈ s
+  · rw [dirac_apply_of_mem h, indicator_of_mem h, Pi.one_apply]
+  rw [indicator_of_notMem h, ← nonpos_iff_eq_zero]
+  calc
+    dirac a s ≤ dirac a {a}ᶜ := measure_mono (subset_compl_comm.1 &lt;| singleton_subset_iff.2 h)
+    _ = 0 := by simp [dirac_apply&#x27; _ (measurableSet_singleton _).compl]</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U004">U004</a>, <a href="#U008">U008</a></p>
+</div>
+<div class="card" id="U011" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U011">
+<h4>U011 · 单点可测时实值 Dirac 测度等于指示函数<span class="badge">math_api</span></h4>
+<div class="meta">source: dirac_real_apply · L82 · local: BetaDirac.dirac_real_apply</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>假设 α 的每个单点集都是 𝓜-可测集</li>
+<li>a 为 α 中的点，s 为 α 的任意子集</li>
+<li>δ_a^ℝ 为 δ_a 的实值版本；𝟙_s(a) 为 s 的指示函数在 a 处的值</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U011::statement"><p>设 α 上每个单点集都是 $\mathcal{M}$-可测集，$\delta_a^{\mathbb{R}}$ 表示 $\delta_a$ 的实值版本。<br>设 s 为 α 的任意子集，a 为 α 中的点。<br>则 $\delta_a^{\mathbb{R}}$(s) = $\mathbf{1}_s$(a)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.Measure.dirac_real_apply {α : Type*} [inst : MeasurableSpace α] [MeasurableSingletonClass α] (a : α) (s : Set α) : (MeasureTheory.Measure.dirac a).real s = s.indicator 1 a</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U011::proof"><p>由 U010，$\delta_a(s)$ = $\mathbf{1}_s$(a)，右边取值是 0 或 1。<br>实值版本保存这个取值：$\delta_a(s)$ 既然等于 0 或 1，其实值化仍为 0 或 1，并且与 $\delta_a(s)$ 相等。<br>于是 $\delta_a^{\mathbb{R}}$(s) = $\mathbf{1}_s$(a)。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+theorem dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
+    (dirac a).real s = s.indicator 1 a := by
+  simp [measureReal_def, Set.indicator]
+  split_ifs &lt;;&gt; simp</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U012" data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U012">
+<h4>U012 · Dirac 测度非零<span class="badge">math_support</span></h4>
+<div class="meta">source: dirac_ne_zero · L87 · local: BetaDirac.dirac_ne_zero</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，α 上给定 σ-代数，其可测集族记为 𝓜</li>
+<li>a 为 α 中的点</li>
+<li>δ_a 为以 a 为中心的 Dirac 测度</li>
+<li>0 表示 α 上恒取 0 的零测度</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U012::statement"><p>设 a 为 α 中的点。<br>则 $\delta_a$ 不是零测度，即 $\delta_a$ ≠ 0；这里 0 表示 α 上恒取 0 的零测度。<br></p></div>
+<label>Formal anchor</label><pre>lemma MeasureTheory.Measure.dirac_ne_zero {α : Type*} [inst : MeasurableSpace α] {a : α} : MeasureTheory.Measure.dirac a ≠ 0</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.Dirac.Def::U012::proof"><p>反设 $\delta_a$ = 0。<br>取整集 α：因 a ∈ α，由 U008 得 $\delta_a(α)$ = 1；但零测度在 α 上取值 0，于是 1 = 0，矛盾。<br>故 $\delta_a$ ≠ 0。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>@[simp]
+lemma dirac_ne_zero : dirac a ≠ 0 :=
+  fun h ↦ by simpa [h] using dirac_apply_of_mem (mem_univ a)</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U008">U008</a></p>
+</div>
+<div id="selection-bar">anchor: <code id="selection-anchor"></code></div>
+<script>
+function updateSelectionAnchor() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+  const node = sel.anchorNode;
+  const el = node && node.nodeType === 1 ? node : node && node.parentElement;
+  const anchor = el && el.closest ? el.closest('[data-anchor]') : null;
+  document.getElementById('selection-anchor').textContent = anchor ? anchor.dataset.anchor : 'unknown';
+  document.getElementById('selection-bar').style.display = 'block';
+}
+document.addEventListener('mouseup', updateSelectionAnchor);
+</script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+    {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
+  ignoredTags: ['script','noscript','style','textarea','pre','code'],
+  throwOnError: false
+});
+</script></div></body></html>

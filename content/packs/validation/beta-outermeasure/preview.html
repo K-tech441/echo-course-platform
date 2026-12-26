@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.MeasureTheory.Measure.OuterMeasure · beta reader</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+body{margin:0;background:#f7f8fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 90px}h1{font-size:26px;margin:0 0 4px}h2{margin:30px 0 12px;font-size:20px;border-bottom:2px solid #e5e7eb;padding-bottom:5px}h3{font-size:17px;margin:22px 0 8px}
+.sub{color:#64748b;margin:0 0 18px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 3px;font-size:16px}.meta{color:#64748b;font-size:12px;margin:2px 0 10px}.badge{display:inline-block;background:#eff6ff;color:#2563eb;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:6px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 3px;color:#334155}pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ctx{margin:4px 0 8px 16px;padding:0}.ctx li{margin:2px 0;font-size:13px}details{border:1px dashed #e5e7eb;border-radius:9px;padding:8px 12px;margin-top:8px}summary{cursor:pointer;color:#2563eb;font-size:13px}
+.toc a{color:#2563eb;text-decoration:none}.toc a:hover{text-decoration:underline}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 14px;color:#7c2d12;font-size:13px}
+.back{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;color:#2563eb;cursor:pointer;font-size:13px;margin-bottom:10px}
+#selection-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#111827;color:#f9fafb;padding:6px 10px;border-radius:8px;font-size:12px;display:none;max-width:90vw;z-index:999}
+#selection-bar code{color:#93c5fd}
+</style></head><body><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<h1>Mathlib.MeasureTheory.Measure.OuterMeasure</h1><p class="sub">beta reader · 8 units · MNL / KaTeX</p>
+<div class="note">框选任意正文，底部会显示可用的稳定 anchor；当前只记录 anchor，不发送请求。</div>
+<div class="card" id="U001" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U001">
+<h4>U001 · 由满足卡拉泰奥多里条件的外测度构造测度<span class="badge">math_core</span></h4>
+<div class="meta">source: OuterMeasure.toMeasure · L32 · local: BetaOuterMeasure.toMeasure</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>m 为 α 上的外测度：取值于非负扩展实数的集函数，送空集到 0、单调，且在两两不交可数族上可数次可加</li>
+<li>假设 h：𝓜 的每个可测集 u 都是 m 的卡拉泰奥多里可测集，即对任意 α 的子集 t 有 m(t) = m(t ∩ u) + m(t \ u)</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U001::statement"><p>设 α 上给定可测空间结构 $\mathcal{M}$，m 为 α 上的外测度，且假设 h 成立：每个 $\mathcal{M}$-可测集 u 都满足 m 的卡拉泰奥多里判据，即对任意 α 的子集 t 有 m(t) = m(t ∩ u) + m(t \ u)。<br>则可在 (α, $\mathcal{M}$) 上构造一个测度 ν，使得对每个 $\mathcal{M}$-可测集 u 有 ν(u) = m(u)；该构造在可测集上的可数可加性由 m 在卡拉泰奥多里可测集上的可数可加性给出。<br>测度 ν 的底层外测度，是把 m 在 $\mathcal{M}$ 上修正（在可测集上取 m 的值、在任意集合上取可测上覆盖的下确界）后所得的外测度；ν 由 m 与 h 决定。<br></p></div>
+<label>Formal anchor</label><pre>noncomputable def MeasureTheory.OuterMeasure.toMeasure {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) : Measure α</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U001::proof"><p>构造分三步。<br>第一步，取定义在可测集上的函数：对 $\mathcal{M}$-可测集 u，令 g(u) = m(u)。<br>由 m(∅) = 0 知 g(∅) = 0。<br>第二步，验证可数可加性条件：设 ($u_i$)_{i∈ℕ} 是两两不交的 $\mathcal{M}$-可测集族。<br>由假设 h，每个 $u_i$ 都是 m 的卡拉泰奥多里可测集，于是 m 的卡拉泰奥多里可加性给出 m(⋃_i $u_i$) = ∑&#x27;_i m($u_i$)，即 g(⋃_i $u_i$) = ∑&#x27;_i $g(u_i)$。<br>第三步，把 g、空集条件与上述可数可加性一并代入在可测集上由可数可加函数构造测度的标准构造，得到 (α, $\mathcal{M}$) 上的测度 ν。<br>由该构造在可测集上的取值公式，ν(u) = g(u) = m(u) 对每个 $\mathcal{M}$-可测集 u 成立。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>noncomputable def toMeasure (m : OuterMeasure α) (h : ms ≤ m.caratheodory) : Measure α :=
+  Measure.ofMeasurable (fun s _ =&gt; m s) m.empty fun _f hf hd =&gt;
+    m.iUnion_eq_of_caratheodory (fun i =&gt; h _ (hf i)) hd</pre></details>
+</div>
+<div class="card" id="U002" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U002">
+<h4>U002 · 测度诱导的外测度之卡拉泰奥多里可测集包含原可测集<span class="badge">math_support</span></h4>
+<div class="meta">source: le_toOuterMeasure_caratheodory · L37 · local: BetaOuterMeasure.le_toOuterMeasure_caratheodory</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>μ 为 (α, 𝓜) 上的测度，μ^★ 为 μ 诱导的外测度（即 μ 的底层外测度）</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U002::statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，记 $\mu^\star$ 为 μ 诱导的外测度。<br>则每个 $\mathcal{M}$-可测集 u 都是 $\mu^\star$ 的卡拉泰奥多里可测集，即对任意 α 的子集 t 有 $\mu^\star$(t) = $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u)。<br>等价地，$\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.le_toOuterMeasure_caratheodory {α : Type*} [ms : MeasurableSpace α] (μ : Measure α) : ms ≤ μ.toOuterMeasure.caratheodory</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U002::proof"><p>按可测空间结构的序关系，要证 $\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数，只需对每个 $\mathcal{M}$-可测集 u 验证卡拉泰奥多里判据。<br>任取这样的 u 与任意 α 的子集 t。<br>由于 u 关于测度 μ 可测，测度在可测集上的交差分解律给出 μ(t ∩ u) + μ(t \ u) = μ(t)。<br>又测度与它诱导的外测度在任意集合上取值相同：μ(t) = $\mu^\star$(t)、μ(t ∩ u) = $\mu^\star$(t ∩ u)、μ(t \ u) = $\mu^\star$(t \ u)。<br>代入得 $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u) = $\mu^\star$(t)，反向书写即 $\mu^\star$(t) = $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u)。<br>因此 u 是 $\mu^\star$ 的卡拉泰奥多里可测集；由 u 任意，得到 $\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem le_toOuterMeasure_caratheodory (μ : Measure α) : ms ≤ μ.toOuterMeasure.caratheodory :=
+  fun _s hs _t =&gt; (measure_inter_add_sdiff _ hs).symm</pre></details>
+</div>
+<div class="card" id="U003" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U003">
+<h4>U003 · 构造测度的底层外测度等于被修正的外测度<span class="badge">math_api</span></h4>
+<div class="meta">source: toMeasure_toOuterMeasure · L41 · local: BetaOuterMeasure.toMeasure_toOuterMeasure</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>m 为 α 上的外测度</li>
+<li>假设 h：𝓜 的每个可测集都是 m 的卡拉泰奥多里可测集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U003::statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，记 ν 为由 m 与 h 构造的测度。<br>则 ν 诱导的外测度等于 m 的 $\mathcal{M}$-修正，即对任意 α 的子集 t 有 $\nu^\star$(t) = inf { m(v) : t ⊆ v，v 为 $\mathcal{M}$-可测集 }；特别地，对 $\mathcal{M}$-可测集 u 有 $\nu^\star$(u) = m(u)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.toMeasure_toOuterMeasure {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) : (m.toMeasure h).toOuterMeasure = m.trim</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U003::proof"><p>由构造，ν 的底层外测度取自诱导外测度的定义：把函数 g(u) = m(u)（u 为 $\mathcal{M}$-可测集）沿可测集族 $\mathcal{M}$ 作诱导外测度，得到 $\nu^\star$。<br>另一方面，m 的 $\mathcal{M}$-修正的定义正是同一个诱导外测度：把 m 限制在 $\mathcal{M}$ 的可测集上，再沿 $\mathcal{M}$ 作诱导外测度。<br>两者是同一个表达式，故等式按定义直接成立，不需要额外推导。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem toMeasure_toOuterMeasure (m : OuterMeasure α) (h : ms ≤ m.caratheodory) :
+    (toMeasure m h).toOuterMeasure = m.trim :=
+  rfl</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U004" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U004">
+<h4>U004 · 构造测度在可测集上取原外测度值<span class="badge">math_api</span></h4>
+<div class="meta">source: toMeasure_apply · L46 · local: BetaOuterMeasure.toMeasure_apply</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>m 为 α 上的外测度</li>
+<li>假设 h：𝓜 的每个可测集都是 m 的卡拉泰奥多里可测集</li>
+<li>u 为 𝓜-可测集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U004::statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，u 为 $\mathcal{M}$-可测集。<br>记 ν 为由 m 与 h 构造的测度，则 ν(u) = m(u)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.toMeasure_apply {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α} (hs : MeasurableSet s) : m.toMeasure h s = m s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U004::proof"><p>先由定义展开 ν(u)：ν 的底层外测度是 m 的 $\mathcal{M}$-修正，故 ν(u) 等于修正外测度在 u 上的值。<br>修正外测度在可测集上不改变原值：若 u 为 $\mathcal{M}$-可测集，则所有包含 u 的 $\mathcal{M}$-可测集 v 都满足 m(u) ≤ m(v)（单调性），而 v = u 本身可取，故可测上覆盖的下确界在 u 处取到 m(u)；于是修正外测度在 u 上等于 m(u)。<br>两步合起来得 ν(u) = m(u)。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem toMeasure_apply (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α}
+    (hs : MeasurableSet s) : toMeasure m h s = m s :=
+  m.trim_eq hs</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U005" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U005">
+<h4>U005 · 原外测度不超过构造测度的取值<span class="badge">math_api</span></h4>
+<div class="meta">source: le_toMeasure_apply · L50 · local: BetaOuterMeasure.le_toMeasure_apply</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>m 为 α 上的外测度</li>
+<li>假设 h：𝓜 的每个可测集都是 m 的卡拉泰奥多里可测集</li>
+<li>t 为任意 α 的子集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U005::statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，t 为任意 α 的子集。<br>记 ν 为由 m 与 h 构造的测度，则 m(t) ≤ ν(t)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.le_toMeasure_apply {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) (s : Set α) : m s ≤ m.toMeasure h s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U005::proof"><p>由构造，ν 的底层外测度是 m 的 $\mathcal{M}$-修正。<br>修正外测度不小于原外测度：对任意 α 的子集 t，修正外测度在 t 上取所有包含 t 的 $\mathcal{M}$-可测集 v 的 m(v) 的下确界；由单调性，每个这样的 v 都满足 m(t) ≤ m(v)，故下确界仍不小于 m(t)。<br>因此 m(t) ≤ $\nu^\star$(t) = ν(t)。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem le_toMeasure_apply (m : OuterMeasure α) (h : ms ≤ m.caratheodory) (s : Set α) :
+    m s ≤ toMeasure m h s :=
+  m.le_trim s</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a></p>
+</div>
+<div class="card" id="U006" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U006">
+<h4>U006 · 关于构造测度零可测的集合与原外测度取值一致<span class="badge">math_api</span></h4>
+<div class="meta">source: toMeasure_apply₀ · L54 · local: BetaOuterMeasure.toMeasure_apply₀</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>m 为 α 上的外测度</li>
+<li>假设 h：𝓜 的每个可测集都是 m 的卡拉泰奥多里可测集</li>
+<li>s 为 α 的子集，且 s 关于构造测度 ν 零可测：存在 𝓜-可测集 u 使 u ⊆ s 且 u 与 s 只相差一个 ν-零测集</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U006::statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，s 为 α 的子集。<br>若 s 关于由 m 与 h 构造的测度 ν 是零可测集（即存在 $\mathcal{M}$-可测集 u 使 u ⊆ s 且 u 与 s 只相差一个 ν-零测集），则 ν(s) = m(s)。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.toMeasure_apply₀ {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α} (hs : NullMeasurableSet s (m.toMeasure h)) : m.toMeasure h s = m s</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U006::proof"><p>记 ν 为由 m 与 h 构造的测度。<br>由零可测集的结构定理，存在 $\mathcal{M}$-可测集 u 使 u ⊆ s 且 u 与 s 只相差一个 ν-零测集。<br>由测度在零测集上的不变性得 ν(s) = ν(u)。<br>又 u 可测，由构造测度在可测集上取原外测度值得 ν(u) = m(u)。<br>再由 m 的单调性，u ⊆ s 给出 m(u) ≤ m(s)。<br>于是 ν(s) ≤ m(s)。<br>另一方面，由原外测度不超过构造测度的取值有 m(s) ≤ ν(s)。<br>两方向合起来，由反对称性得 ν(s) = m(s)。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem toMeasure_apply₀ (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α}
+    (hs : NullMeasurableSet s (toMeasure m h)) : toMeasure m h s = m s := by
+  refine le_antisymm ?_ (le_toMeasure_apply _ _ _)
+  rcases hs.exists_measurable_subset_ae_eq with ⟨t, hts, htm, heq⟩
+  calc
+    toMeasure m h s = toMeasure m h t := measure_congr heq.symm
+    _ = m t := toMeasure_apply m h htm
+    _ ≤ m s := m.mono hts</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U004">U004</a>, <a href="#U005">U005</a></p>
+</div>
+<div class="card" id="U007" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U007">
+<h4>U007 · 由测度诱导的外测度重构测度得到自身<span class="badge">math_api</span></h4>
+<div class="meta">source: toOuterMeasure_toMeasure · L64 · local: BetaOuterMeasure.toOuterMeasure_toMeasure</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>μ 为 (α, 𝓜) 上的测度，m 为 μ 诱导的外测度</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U007::statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，m 为 μ 诱导的外测度。<br>则 $\mathcal{M}$ 包含于 m 的卡拉泰奥多里 σ-代数，故可用 m 与这一包含关系在 $\mathcal{M}$ 上构造测度 ν；该测度恰好等于 μ，即 ν = μ。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.toOuterMeasure_toMeasure {α : Type*} [ms : MeasurableSpace α] {μ : Measure α} : (μ.toOuterMeasure).toMeasure (le_toOuterMeasure_caratheodory μ) = μ</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U007::proof"><p>要证 (α, $\mathcal{M}$) 上的两个测度 ν 与 μ 相等，只需证它们在每个 $\mathcal{M}$-可测集 u 上取值相同。<br>任取 $\mathcal{M}$-可测集 u。<br>构造测度 ν 的底层外测度是 m 的 $\mathcal{M}$-修正，故 ν(u) = $m^\#$(u)，其中 $m^\#$ 记 m 的修正。<br>由于 u 可测，修正外测度在 u 上取原值：$m^\#$(u) = m(u)。<br>而 m 是 μ 诱导的外测度，故 m(u) = μ(u)。<br>合起来 ν(u) = μ(u)。<br>由 u 任意，两测度在一切可测集上取值相同，故 ν = μ。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem toOuterMeasure_toMeasure {μ : Measure α} :
+    toMeasure μ.toOuterMeasure (le_toOuterMeasure_caratheodory μ) = μ :=
+  Measure.ext fun _s =&gt; μ.toOuterMeasure.trim_eq</pre></details>
+<label>Related units</label><p><a href="#U001">U001</a>, <a href="#U002">U002</a></p>
+</div>
+<div class="card" id="U008" data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U008">
+<h4>U008 · 被测度界住的最大外测度等于测度诱导的外测度<span class="badge">math_support</span></h4>
+<div class="meta">source: boundedBy_measure · L69 · local: BetaOuterMeasure.boundedBy_measure</div>
+<label>Context</label><ul class="ctx">
+<li>α 为类型，宇宙层级任意</li>
+<li>α 上给定可测空间结构，其可测集族记为 𝓜</li>
+<li>μ 为 (α, 𝓜) 上的测度，其集函数 t ↦ μ(t) 正是 μ 诱导的外测度的取值函数</li>
+</ul>
+<label>Statement (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U008::statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，把 μ 看作集函数 t ↦ μ(t)。<br>在满足 η(t) ≤ μ(t)（对一切 α 的子集 t）的所有外测度 η 中，存在唯一的最大者，记作 B(μ)。<br>则 B(μ) 恰好等于 μ 诱导的外测度 $\mu^\star$。<br></p></div>
+<label>Formal anchor</label><pre>theorem MeasureTheory.boundedBy_measure {α : Type*} [ms : MeasurableSpace α] (μ : Measure α) : OuterMeasure.boundedBy μ = μ.toOuterMeasure</pre>
+<label>Proof (中文)</label><div data-anchor="Mathlib.MeasureTheory.Measure.OuterMeasure::U008::proof"><p>记 m = $\mu^\star$ 为 μ 诱导的外测度，则 μ 的集函数 t ↦ μ(t) 正是 m 的取值函数 t ↦ m(t)。<br>对任意外测度 m，由任意集函数构造出的最大外测度在输入函数本身已满足外测度的三条性质（送空集到 0、单调、可数次可加）时，等于 m 本身：这是因为该最大外测度是满足 η ≤ m 的最大外测度，而 m 本身就是这样的外测度，且满足 η ≤ m 的外测度不可能严格大于 m。<br>取 m = $\mu^\star$，得到 $B(\mu^\star)$ = $\mu^\star$。<br>由于输入函数相同，左边就是 B(μ)，故 B(μ) = $\mu^\star$。<br></p></div>
+<details><summary>Lean proof excerpt</summary><pre>theorem boundedBy_measure (μ : Measure α) : OuterMeasure.boundedBy μ = μ.toOuterMeasure :=
+  μ.toOuterMeasure.boundedBy_eq_self</pre></details>
+</div>
+<div id="selection-bar">anchor: <code id="selection-anchor"></code></div>
+<script>
+function updateSelectionAnchor() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+  const node = sel.anchorNode;
+  const el = node && node.nodeType === 1 ? node : node && node.parentElement;
+  const anchor = el && el.closest ? el.closest('[data-anchor]') : null;
+  document.getElementById('selection-anchor').textContent = anchor ? anchor.dataset.anchor : 'unknown';
+  document.getElementById('selection-bar').style.display = 'block';
+}
+document.addEventListener('mouseup', updateSelectionAnchor);
+</script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+    {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
+  ignoredTags: ['script','noscript','style','textarea','pre','code'],
+  throwOnError: false
+});
+</script></div></body></html>

@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.MeasureTheory.Measure.Trim</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#fff; --ink:#202124; --muted:#6b7280;
+  --line:#e5e1d8; --accent:#8b5e34; --accent2:#2563eb;
+  --def:#2563eb; --thm:#059669; --lem:#7c3aed; --proof:#6b7280;
+  --warn:#dc2626; --why:#2563eb; --ex:#9333ea; --aside:#6b7280;
+  --ex-bg:#faf5ff; --warn-bg:#fef2f2; --why-bg:#eff6ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  line-height:1.85;font-size:17px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+header.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+header.top h1{font-size:1.7rem;margin:0;line-height:1.3}
+.back{border:1px solid var(--line);background:var(--paper);color:var(--accent2);border-radius:8px;
+  padding:5px 10px;cursor:pointer;font:inherit;font-size:.84rem}
+header.top .meta{color:var(--muted);font-size:.86rem;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px}
+nav.toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);
+  overflow:auto;border-left:1px solid var(--line);padding-left:16px;font-size:.86rem}
+nav.toc h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav.toc ul{list-style:none;padding:0;margin:0}
+nav.toc li{margin:.28rem 0}
+nav.toc .sub{padding-left:12px;color:var(--muted)}
+main{min-width:0}
+section.chapter{margin:48px 0 16px;border-top:1px solid var(--line);padding-top:18px}
+section.chapter>h2{font-size:1.25rem;margin:0 0 14px;color:var(--accent)}
+section.sub{margin:26px 0 8px}
+section.sub>h3{font-size:1.05rem;margin:0 0 10px;color:#374151}
+article.block{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:18px 20px;margin:16px 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+article.block>header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.badge{font-size:.75rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:999px;
+  background:#f3f4f6;color:#374151}
+.block-definition .badge{background:#eff6ff;color:var(--def)}
+.block-theorem .badge{background:#ecfdf5;color:var(--thm)}
+.block-lemma .badge{background:#f5f3ff;color:var(--lem)}
+.block-proposition .badge{background:#ecfdf5;color:var(--thm)}
+.block-corollary .badge{background:#ecfdf5;color:var(--thm)}
+.block-example .badge{background:var(--ex-bg);color:var(--ex)}
+.block-counterexample .badge{background:var(--warn-bg);color:var(--warn)}
+.block-note .badge{background:#f9fafb;color:var(--muted)}
+.block h4{margin:0;font-size:1.02rem;line-height:1.45}
+.block .anchor{margin-left:auto;color:#9ca3af;font-size:.8rem}
+.setup,.declarations{font-size:.92rem;color:#374151;background:#faf9f6;border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;margin:10px 0}
+.setup b,.declarations b{color:var(--accent)}
+.statement{margin:10px 0}
+.formal{border-left:4px solid #d1d5db;background:#fcfcfb;padding:8px 14px;margin:12px 0;font-size:.93rem}
+.formal .label{font-weight:700;color:#4b5563;margin-bottom:4px}
+.formal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+.formal dt{font-weight:600;color:#4b5563}
+.formal dd{margin:0}
+.formal ol.quant{margin:0;padding-left:1.2em}
+.body{margin:10px 0}
+.steps{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.step{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:6px;align-items:baseline;
+  border-bottom:1px dotted #e5e7eb;padding:5px 2px;font-size:.94rem}
+.step:last-child{border-bottom:none}
+.step-no{color:#9ca3af;font-size:.74rem;text-align:right;font-variant-numeric:tabular-nums}
+.step-kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#6b7280}
+.step-body{min-width:0}
+.step-declare .step-body,.step-define .step-body{font-family:"Latin Modern Math","Cambria Math",serif}
+.step-assume{background:#fafafa}
+.step-assume .hlabel{display:inline-block;font-weight:700;color:#374151;margin-right:6px}
+.step-infer{background:#f8fafc;border-left:3px solid #94a3b8;padding-left:8px}
+.step-infer .premises{display:inline-flex;gap:5px;flex-wrap:wrap;margin-right:6px}
+.premise{background:#e2e8f0;border-radius:999px;padding:0 7px;font-size:.76rem;color:#334155}
+.turnstile{color:#475569;margin-right:6px}
+.step-infer .rule{float:right;color:#64748b;font-size:.76rem;margin-left:8px}
+.step-compute{background:#fcfcfb}
+.step-compute .just{color:#64748b;font-size:.78rem;margin-left:8px}
+.step .sep{color:#6b7280;margin:0 6px}
+.step .role{color:#6b7280;font-size:.76rem;margin-left:6px}
+.step .math{font-family:"Latin Modern Math","Cambria Math",serif}
+details.proof{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0;background:#fcfcfb}
+details.proof summary{cursor:pointer;font-weight:600;color:var(--proof)}
+.prov{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.proof-body{margin-top:8px}
+.steps{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.steps th,.steps td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}
+.steps th{color:var(--muted);font-weight:600}
+aside.commentary{border-left:3px solid var(--why);background:var(--why-bg);padding:8px 12px;
+  margin:10px 0;font-size:.9rem;border-radius:0 8px 8px 0}
+aside.commentary.kind-warning{border-color:var(--warn);background:var(--warn-bg)}
+aside.commentary.kind-example{border-color:var(--ex);background:var(--ex-bg)}
+aside.commentary.kind-aside{border-color:var(--aside);background:#f9fafb}
+aside.commentary .tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:2px}
+table.notation,table.dropped{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+table.notation th,table.notation td,table.dropped th,table.dropped td{
+  border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.module-note{border:1px solid #fde68a;background:#fffbeb;padding:10px 14px;border-radius:8px;margin:14px 0}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){
+  .layout{display:block}
+  nav.toc{position:static;max-height:none;border-left:none;border-top:1px solid var(--line);
+    padding:12px 0 0;margin-top:24px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  nav.toc,header.top .meta{display:none}
+  .layout{display:block}
+  article.block{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  details.proof{break-inside:avoid}
+  aside.commentary{break-inside:avoid;background:#fff;border-left:2px solid #999}
+  a{color:inherit}
+}
+</style></head><body data-pack="beta-trim"><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<header class="top"><div><h1>Mathlib.MeasureTheory.Measure.Trim</h1><div class="meta">由 base.json + teach.json 生成的语义讲义；数学由 KaTeX 渲染。</div></div></header>
+<div class="layout"><main>
+<aside class="commentary kind-why" id="T1"><span class="tag">why · T1</span><p>由 beta facts pack 转换；MNL 与证明脚本的对应关系保留在结构化证据中。<br></p></aside>
+<section class="chapter" id="sec:S1"><h2>MeasureTheory</h2>
+<article class="block block-definition" id="U001" data-source="Measure.trim L36">
+<header><span class="badge">定义 1.1</span><h4>测度到子 σ-代数的限制</h4><a class="anchor" href="#U001">#U001</a></header>
+<div class="statement"><p>设 α 为集合，$\mathcal{M}$⊆$\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\mathcal{M}_0$) 上的测度。<br>μ 到 $\mathcal{M}$ 的限制测度 $\mu\upharpoonright\mathcal{M}$ 定义为：把 μ 的外测度 $\mu^{\mathrm{out}}$ 限制到 $\mathcal{M}$ 后，按 Carathéodory 方式构造出的测度。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>设 α 为集合，$\mathcal{M}$⊆$\mathcal{M}_0$ 为 α 上的两个 σ-代数，μ 为 (α,$\mathcal{M}_0$) 上的测度。<br>记 $\mu^{\mathrm{out}}$ 为 μ 诱导的外测度。<br>由于 $\mathcal{M}$⊆$\mathcal{M}_0$，而 $\mathcal{M}_0$ 包含于 $\mu^{\mathrm{out}}$ 的 Carathéodory σ-代数，故 $\mu^{\mathrm{out}}$ 在 $\mathcal{M}$ 上满足 Carathéodory 可测性条件。<br>于是把 $\mu^{\mathrm{out}}$ 限制到 $\mathcal{M}$ 后可构造一个测度，记为 $\mu\upharpoonright\mathcal{M}$；这就是本单元定义的 μ 到 $\mathcal{M}$ 的限制测度。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>{α : Type*} → {m m0 : MeasurableSpace α} → @Measure α m0 → m ≤ m0 → @Measure α m</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U002" data-source="trim_eq_self L40">
+<header><span class="badge">定理 1.2</span><h4>限制到原 σ-代数等于自身</h4><a class="anchor" href="#U002">#U002</a></header>
+<div class="statement"><p>设 α 为集合，$\mathcal{M}_0$ 为 α 上的 σ-代数，μ 为 (α,$\mathcal{M}_0$) 上的测度。<br>则 μ 到 $\mathcal{M}_0$ 的限制测度就是 μ 本身：$\mu\upharpoonright\mathcal{M}_0$=μ。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由其在可测集上的取值决定，故只需对 $\mathcal{M}_0$-可测集 s 验证 $\mu\upharpoonright\mathcal{M}_0$ 与 μ 的取值相等。<br>由定义，$\mu\upharpoonright\mathcal{M}_0$ 是外测度 $\mu^{\mathrm{out}}$ 在 $\mathcal{M}_0$ 上构造的测度；由可测集上的取值公式，s 可测时 ($\mu\upharpoonright\mathcal{M}_0$)(s)=$\mu^{\mathrm{out}}$(s)。<br>而 μ(s)=$\mu^{\mathrm{out}}$(s)。<br>因此 $\mu\upharpoonright\mathcal{M}_0$=μ。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} [MeasurableSpace α] {μ : Measure α}, μ.trim le_rfl = μ</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U003" data-source="toOuterMeasure_trim_eq_trim_toOuterMeasure L45">
+<header><span class="badge">定理 1.3</span><h4>限制测度的外测度等于外测度的限制</h4><a class="anchor" href="#U003">#U003</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$。<br>$\mu\upharpoonright\mathcal{M}$ 所对应的外测度等于 μ 的外测度限制到 $\mathcal{M}$： $(\mu\upharpoonright\mathcal{M})^{\mathrm{out}}$=$(\mu^{\mathrm{out}})\upharpoonright\mathcal{M}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>展开 $\mu\upharpoonright\mathcal{M}$ 的定义：它是由外测度 $\mu^{\mathrm{out}}$ 在 $\mathcal{M}$ 上构造的测度。<br>按构造，该测度所对应的外测度等于原外测度限制到 $\mathcal{M}$，即 $(\mu\upharpoonright\mathcal{M})^{\mathrm{out}}$=$(\mu^{\mathrm{out}})\upharpoonright\mathcal{M}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0), @Measure.toOuterMeasure α m (μ.trim hm) = @OuterMeasure.trim α m μ.toOuterMeasure</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U004" data-source="zero_trim L50">
+<header><span class="badge">定理 1.4</span><h4>零测度的限制</h4><a class="anchor" href="#U004">#U004</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$。<br>零测度限制到 $\mathcal{M}$ 仍为零测度：0↾$\mathcal{M}$=0。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>展开 $\mu\upharpoonright\mathcal{M}$ 的定义。<br>零测度的外测度是零外测度；零外测度在任意 σ-代数上构造出的测度仍为零测度。<br>因此 0↾$\mathcal{M}$=0。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0), (0 : @Measure α m0).trim hm = (0 : @Measure α m)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U005" data-source="trim_measurableSet_eq L53">
+<header><span class="badge">定理 1.5</span><h4>限制测度在可测集上的取值</h4><a class="anchor" href="#U005">#U005</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，s 是 $\mathcal{M}$-可测集。<br>则 ($\mu\upharpoonright\mathcal{M}$)(s)=μ(s)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>设 s 是 $\mathcal{M}$-可测集。<br>展开 $\mu\upharpoonright\mathcal{M}$ 的定义，并用可测集上的取值公式，得 ($\mu\upharpoonright\mathcal{M}$)(s)=$\mu^{\mathrm{out}}$(s)。<br>又由 $\mathcal{M}$⊆$\mathcal{M}_0$，s 也是 $\mathcal{M}_0$-可测集，故 $\mu^{\mathrm{out}}$(s)=μ(s)。<br>因此 ($\mu\upharpoonright\mathcal{M}$)(s)=μ(s)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), @MeasurableSet α m s → μ.trim hm s = μ s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U006" data-source="le_trim L56">
+<header><span class="badge">定理 1.6</span><h4>原测度不超过限制测度</h4><a class="anchor" href="#U006">#U006</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，s⊆α 任意。<br>则 μ(s)≤($\mu\upharpoonright\mathcal{M}$)(s)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>展开 $\mu\upharpoonright\mathcal{M}$ 的定义。<br>对任意外测度 m 与任意子集 s，由外测度构造测度时，可测集上取原值，其余集合取可测超集的下确界；每个可测超集 t⊇s 都满足 m(t)≥m(s)（单调性），故 m(s) 不超过该下确界。<br>取 m=$\mu^{\mathrm{out}}$，得 μ(s)≤($\mu\upharpoonright\mathcal{M}$)(s)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ s ≤ μ.trim hm s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U007" data-source="trim_eq_map L60">
+<header><span class="badge">定理 1.7</span><h4>限制测度是恒等映射的推前</h4><a class="anchor" href="#U007">#U007</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$。<br>$\mu\upharpoonright\mathcal{M}$ 等于把 μ 沿恒等映射 id:(α,$\mathcal{M}_0$)→(α,$\mathcal{M}$) 推前所得的测度：$\mu\upharpoonright\mathcal{M}$=$\mathrm{id}_*\mu$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由可测集上的取值决定，故只需对 $\mathcal{M}$-可测集 s 验证。<br>由 U005，左边 ($\mu\upharpoonright\mathcal{M}$)(s)=μ(s)。<br>另一方面，恒等映射 id:(α,$\mathcal{M}_0$)→(α,$\mathcal{M}$) 可测；由推前公式，右边 $\mathrm{id}_*\mu$ 在 s 上取值 μ($\mathrm{id}^{-1}$s)=μ(s)。<br>两边相等。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0), μ.trim hm = @Measure.map α α m0 m id μ</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U008" data-source="map_trim_comap L64">
+<header><span class="badge">引理 1.8</span><h4>推前与拉回 σ-代数上的限制可交换</h4><a class="anchor" href="#U008">#U008</a></header>
+<div class="statement"><p>设 f:(α,$\mathcal{M}_0$)→(β,$\mathcal{N}$) 可测，记 $f^{-1}\mathcal{N}$ 为 f 的拉回 σ-代数。<br>则 $f_*(\mu\upharpoonright(f^{-1}\mathcal{N}))$=$f_*$μ。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由可测集上的取值决定，故只需对 $\mathcal{N}$-可测集 s 验证。<br>记 $f^{-1}\mathcal{N}$ 为 f 的拉回 σ-代数。<br>由拉回的定义，$f^{-1}s$∈$f^{-1}\mathcal{N}$；又 f 关于 $\mathcal{M}_0$ 可测，故 f 也是从 (α,$f^{-1}\mathcal{N}$) 到 (β,$\mathcal{N}$) 的可测映射。<br>由推前公式，左边 $f_*(\mu\upharpoonright(f^{-1}\mathcal{N}))$ 在 s 上取值 ($\mu\upharpoonright(f^{-1}\mathcal{N})$)($f^{-1}s$)；由 U005，该值等于 μ($f^{-1}s$)。<br>右边 ($f_*$μ)(s) 同样由推前公式等于 μ($f^{-1}s$)。<br>故两边相等。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β}, Measurable[m0, mβ] f → @Measure.map α β (mβ.comap f) mβ f (μ.trim hf.comap_le) = @Measure.map α β m0 mβ f μ</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U009" data-source="trim_comap_apply L71">
+<header><span class="badge">引理 1.9</span><h4>拉回集上的限制测度等于推前测度</h4><a class="anchor" href="#U009">#U009</a></header>
+<div class="statement"><p>设 f:(α,$\mathcal{M}_0$)→(β,$\mathcal{N}$) 可测，s∈$\mathcal{N}$。<br>则 ($\mu\upharpoonright(f^{-1}\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U008，$f_*(\mu\upharpoonright(f^{-1}\mathcal{N}))$=$f_*$μ。<br>对 $\mathcal{N}$-可测集 s 取两边在 s 上的值，并用推前公式 $f_*$ν(s)=ν($f^{-1}s$)，得 ($\mu\upharpoonright(f^{-1}\mathcal{N})$)($f^{-1}s$)=($f_*$μ)(s)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {s : Set β}, @MeasurableSet β mβ s → μ.trim hf.comap_le (f ⁻¹' s) = @Measure.map α β m0 mβ f μ s</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U010" data-source="ae_map_iff_ae_trim L75">
+<header><span class="badge">引理 1.10</span><h4>推前测度与限制测度的几乎处处等价</h4><a class="anchor" href="#U010">#U010</a></header>
+<div class="statement"><p>设 f:(α,$\mathcal{M}_0$)→(β,$\mathcal{N}$) 可测，p 为 β 上的性质且 {y:p(y)}∈$\mathcal{N}$。<br>则 p 关于 $f_*$μ 几乎处处成立，当且仅当 p∘f 关于 $\mu\upharpoonright(f^{-1}\mathcal{N})$ 几乎处处成立。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U008，$f_*(\mu\upharpoonright(f^{-1}\mathcal{N}))$=$f_*$μ。<br>因此 p 关于 $f_*$μ 几乎处处成立，当且仅当 p 关于 $f_*(\mu\upharpoonright(f^{-1}\mathcal{N}))$ 几乎处处成立。<br>由推前的几乎处处公式（需要 {y:p(y)} 可测），后者等价于 p∘f 关于 $\mu\upharpoonright(f^{-1}\mathcal{N})$ 几乎处处成立。<br>故得等价。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α β : Type*} {m0 : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : @Measure α m0} {f : α → β} (hf : Measurable[m0, mβ] f) {p : β → Prop}, @MeasurableSet β mβ {x | p x} → ((∀ᵐ y ∂(@Measure.map α β m0 mβ f μ), p y) ↔ ∀ᵐ x ∂(μ.trim hf.comap_le), p (f x))</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U011" data-source="trim_add L80">
+<header><span class="badge">引理 1.11</span><h4>限制与测度加法可交换</h4><a class="anchor" href="#U011">#U011</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，μ,ν 为 (α,$\mathcal{M}_0$) 上的测度。<br>则 (μ+ν)↾$\mathcal{M}$=$\mu\upharpoonright\mathcal{M}$+ν↾$\mathcal{M}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由可测集上的取值决定，故只需对 $\mathcal{M}$-可测集 s 验证。<br>由 U005（或限制测度在可测集上的取值公式），((μ+ν)↾$\mathcal{M}$)(s)=(μ+ν)(s)=μ(s)+ν(s)。<br>右边 ($\mu\upharpoonright\mathcal{M}$+ν↾$\mathcal{M}$)(s)=($\mu\upharpoonright\mathcal{M}$)(s)+(ν↾$\mathcal{M}$)(s)=μ(s)+ν(s)，再次用 U005。<br>故两边相等。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0} (hm : m ≤ m0), (μ + ν).trim hm = μ.trim hm + ν.trim hm</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U012" data-source="measure_eq_zero_of_trim_eq_zero L83">
+<header><span class="badge">定理 1.12</span><h4>限制测度为零蕴含原测度为零</h4><a class="anchor" href="#U012">#U012</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，s⊆α 任意。<br>若 ($\mu\upharpoonright\mathcal{M}$)(s)=0，则 μ(s)=0。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U006，μ(s)≤($\mu\upharpoonright\mathcal{M}$)(s)。<br>若 ($\mu\upharpoonright\mathcal{M}$)(s)=0，则 μ(s)≤0。<br>测度取值非负，故 μ(s)=0。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} (hm : m ≤ m0), μ.trim hm s = 0 → μ s = 0</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U013" data-source="measure_trim_toMeasurable_eq_zero L86">
+<header><span class="badge">定理 1.13</span><h4>零测集的可测包仍为零测集</h4><a class="anchor" href="#U013">#U013</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，s⊆α 且 ($\mu\upharpoonright\mathcal{M}$)(s)=0。<br>记 T(s) 为 s 关于 $\mu\upharpoonright\mathcal{M}$ 的可测包，则 μ(T(s))=0。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 T(s) 为 s 关于 $\mu\upharpoonright\mathcal{M}$ 的可测包。<br>按可测包的性质，T(s) 是 $\mathcal{M}$-可测集且 ($\mu\upharpoonright\mathcal{M}$)(T(s))=($\mu\upharpoonright\mathcal{M}$)(s)。<br>由假设 ($\mu\upharpoonright\mathcal{M}$)(s)=0，得 ($\mu\upharpoonright\mathcal{M}$)(T(s))=0。<br>对 s=T(s) 应用 U012，得 μ(T(s))=0。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {s : Set α} {hm : m ≤ m0}, μ.trim hm s = 0 → μ (@toMeasurable α m (μ.trim hm) s) = 0</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U014" data-source="ae_of_ae_trim L90">
+<header><span class="badge">定理 1.14</span><h4>限制测度上的几乎处处性质可提升到原测度</h4><a class="anchor" href="#U014">#U014</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，P 为 α 上的性质。<br>若 P 关于 $\mu\upharpoonright\mathcal{M}$ 几乎处处成立，则 P 关于 μ 几乎处处成立。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按几乎处处的定义，假设表示集合 {x:¬P(x)} 关于 $\mu\upharpoonright\mathcal{M}$ 为零测集，即 ($\mu\upharpoonright\mathcal{M}$)({x:¬P(x)})=0。<br>由 U012，该集合关于 μ 也为零测集，即 P 关于 μ 几乎处处成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : @Measure α m0} {P : α → Prop}, (∀ᵐ x ∂(μ.trim hm), P x) → ∀ᵐ x ∂μ, P x</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U015" data-source="ae_eq_of_ae_eq_trim L94">
+<header><span class="badge">定理 1.15</span><h4>限制测度上的几乎处处相等可提升到原测度</h4><a class="anchor" href="#U015">#U015</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，E 为任意集合，f₁,f₂:α→E。<br>若 f₁=f₂ 关于 $\mu\upharpoonright\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按几乎处处的定义，假设表示集合 {x:f₁(x)≠f₂(x)} 关于 $\mu\upharpoonright\mathcal{M}$ 为零测集。<br>由 U012，该集合关于 μ 也为零测集，即 f₁=f₂ 关于 μ 几乎处处成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ =ᵐ[μ.trim hm] f₂ → f₁ =ᵐ[μ] f₂</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U016" data-source="ae_le_of_ae_le_trim L98">
+<header><span class="badge">定理 1.16</span><h4>限制测度上的几乎处处不等式可提升到原测度</h4><a class="anchor" href="#U016">#U016</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，E 赋有偏序 ≤，f₁,f₂:α→E。<br>若 f₁≤f₂ 关于 $\mu\upharpoonright\mathcal{M}$ 几乎处处成立，则关于 μ 几乎处处成立。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按几乎处处的定义，假设表示集合 {x:¬f₁(x)≤f₂(x)} 关于 $\mu\upharpoonright\mathcal{M}$ 为零测集。<br>由 U012，该集合关于 μ 也为零测集，即 f₁≤f₂ 关于 μ 几乎处处成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} {E : Type*} [LE E] {hm : m ≤ m0} {f₁ f₂ : α → E}, f₁ ≤ᵐ[μ.trim hm] f₂ → f₁ ≤ᵐ[μ] f₂</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U017" data-source="trim_trim L102">
+<header><span class="badge">定理 1.17</span><h4>三重限制的传递性</h4><a class="anchor" href="#U017">#U017</a></header>
+<div class="statement"><p>设 $\mathcal{M}_1$⊆$\mathcal{M}_2$⊆$\mathcal{M}_0$。<br>则 ($\mu\upharpoonright\mathcal{M}_2$)↾$\mathcal{M}_1$=$\mu\upharpoonright\mathcal{M}$₁。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由可测集上的取值决定，故只需对 $\mathcal{M}_1$-可测集 t 验证。<br>由 U005，左边 (($\mu\upharpoonright\mathcal{M}_2$)↾$\mathcal{M}_1$)(t)=($\mu\upharpoonright\mathcal{M}_2$)(t)。<br>因 $\mathcal{M}_1$⊆$\mathcal{M}_2$，t 也是 $\mathcal{M}_2$-可测集，故再由 U005，($\mu\upharpoonright\mathcal{M}_2$)(t)=μ(t)。<br>右边 ($\mu\upharpoonright\mathcal{M}$₁)(t) 也由 U005 等于 μ(t)。<br>故两边相等。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0} {m₁ m₂ : MeasurableSpace α} {hm₁₂ : m₁ ≤ m₂} {hm₂ : m₂ ≤ m0}, (μ.trim hm₂).trim hm₁₂ = μ.trim (hm₁₂.trans hm₂)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U018" data-source="restrict_trim L108">
+<header><span class="badge">定理 1.18</span><h4>限制测度与集合限制可交换</h4><a class="anchor" href="#U018">#U018</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，s 是 $\mathcal{M}$-可测集。<br>则 ($\mu\upharpoonright\mathcal{M}$)|_s=($\mu|_s$)↾$\mathcal{M}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>测度由可测集上的取值决定，故只需对 $\mathcal{M}$-可测集 t 验证。<br>由限制测度的取值公式，左边 ($\mu\upharpoonright\mathcal{M}$)|_s(t)=($\mu\upharpoonright\mathcal{M}$)(t∩s)；t∩s 是 $\mathcal{M}$-可测集，故由 U005 等于 μ(t∩s)。<br>右边 ($\mu|_s$)↾$\mathcal{M}$(t)=($\mu|_s$)(t)（t 是 $\mathcal{M}$-可测集）；再由限制测度取值公式 ($\mu|_s$)(t)=μ(t∩s)。<br>故两边相等。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {s : Set α} (hm : m ≤ m0) (μ : @Measure α m0), @MeasurableSet α m s → @Measure.restrict α m (μ.trim hm) s = (μ.restrict s).trim hm</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U019" data-source="measure_spanningSets_trim_lt_top L115">
+<header><span class="badge">定理 1.19</span><h4>σ-有限覆盖列在原测度下有限</h4><a class="anchor" href="#U019">#U019</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，$\mu\upharpoonright\mathcal{M}$ 是 σ-有限的。<br>记 $A_n$ 为 $\mu\upharpoonright\mathcal{M}$ 的标准 σ-有限覆盖列。<br>则对每个 n，μ($A_n$)&lt;∞。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 $A_n$ 为 $\mu\upharpoonright\mathcal{M}$ 的标准 σ-有限覆盖列。<br>由 U006，μ($A_n$)≤($\mu\upharpoonright\mathcal{M}$)($A_n$)。<br>由 $\mu\upharpoonright\mathcal{M}$ 是 σ-有限的，$A_n$ 关于 $\mu\upharpoonright\mathcal{M}$ 有限，即 ($\mu\upharpoonright\mathcal{M}$)($A_n$)&lt;∞。<br>因此 μ($A_n$)&lt;∞。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), μ (spanningSets (μ.trim hm) n) &lt; ⊤</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U020" data-source="anonymous instance: IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n)) L120">
+<header><span class="badge">定理 1.20</span><h4>覆盖列上原测度的限制为有限测度</h4><a class="anchor" href="#U020">#U020</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，$\mu\upharpoonright\mathcal{M}$ 是 σ-有限的，$A_n$ 为其标准覆盖列。<br>则对每个 n，$\mu|_{A_n}$ 是有限测度。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U019，μ($A_n$)&lt;∞。<br>对限制测度 $\mu|_{A_n}$，其在全集 α 上的取值等于 μ(α∩$A_n$)=μ($A_n$)&lt;∞。<br>因此 $\mu|_{A_n}$ 是有限测度。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : @Measure α m0) [SigmaFinite (μ.trim hm)] (n : ℕ), IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n))</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U021" data-source="isFiniteMeasure_trim L124">
+<header><span class="badge">定理 1.21</span><h4>有限测度的限制仍有限</h4><a class="anchor" href="#U021">#U021</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$。<br>若 μ 是有限测度，则 $\mu\upharpoonright\mathcal{M}$ 是有限测度。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U005（取 s=α，α 是 $\mathcal{M}$-可测集），($\mu\upharpoonright\mathcal{M}$)(α)=μ(α)。<br>由 μ 有限，μ(α)&lt;∞，故 ($\mu\upharpoonright\mathcal{M}$)(α)&lt;∞，即 $\mu\upharpoonright\mathcal{M}$ 是有限测度。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [IsFiniteMeasure μ], IsFiniteMeasure (μ.trim hm)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U022" data-source="sigmaFiniteTrim_mono L129">
+<header><span class="badge">定理 1.22</span><h4>σ-有限性沿限制映射的单调性</h4><a class="anchor" href="#U022">#U022</a></header>
+<div class="statement"><p>设 $\mathcal{M}_2$⊆$\mathcal{M}$⊆$\mathcal{M}_0$。<br>若 $\mu\upharpoonright\mathcal{M}_2$ 是 σ-有限的，则 $\mu\upharpoonright\mathcal{M}$ 是 σ-有限的。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 $\mathcal{M}_2$⊆$\mathcal{M}$⊆$\mathcal{M}_0$。<br>由假设 $\mu\upharpoonright\mathcal{M}_2$ 是 σ-有限的；由 U017，($\mu\upharpoonright\mathcal{M}$)↾$\mathcal{M}_2$=$\mu\upharpoonright\mathcal{M}_2$，故 ($\mu\upharpoonright\mathcal{M}$)↾$\mathcal{M}_2$ 也是 σ-有限的。<br>取其 σ-有限覆盖列 $A_n$（关于 ($\mu\upharpoonright\mathcal{M}$)↾$\mathcal{M}_2$）。<br>把 U019 应用于测度 $\mu\upharpoonright\mathcal{M}$ 与子 σ-代数 $\mathcal{M}_2$⊆$\mathcal{M}$，得 ($\mu\upharpoonright\mathcal{M}$)($A_n$)&lt;∞。<br>又 ⋃_n $A_n$=α，故 $A_n$ 是 $\mu\upharpoonright\mathcal{M}$ 的有限覆盖列，从而 $\mu\upharpoonright\mathcal{M}$ 是 σ-有限的。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m₂ m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))], SigmaFinite (μ.trim hm)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U023" data-source="SigmaFinite.of_trim L138">
+<header><span class="badge">定理 1.23</span><h4>限制测度 σ-有限蕴含原测度 σ-有限</h4><a class="anchor" href="#U023">#U023</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$。<br>若 $\mu\upharpoonright\mathcal{M}$ 是 σ-有限的，则 μ 是 σ-有限的。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U002，取 $\mathcal{M}$=$\mathcal{M}_0$ 得 μ=$\mu\upharpoonright\mathcal{M}_0$。<br>若 $\mu\upharpoonright\mathcal{M}$ 是 σ-有限的，则由 U022（外层 σ-代数取 $\mathcal{M}_0$，中间 σ-代数取 $\mathcal{M}_0$，内层取 $\mathcal{M}$）得 $\mu\upharpoonright\mathcal{M}_0$ 是 σ-有限的；再由 $\mu\upharpoonright\mathcal{M}_0$=μ，得 μ 是 σ-有限的。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} (hm : m ≤ m0) [SigmaFinite (μ.trim hm)], SigmaFinite μ</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U024" data-source="sigmaFinite_trim_bot_iff L143">
+<header><span class="badge">定理 1.24</span><h4>限制到平凡 σ-代数的 σ-有限性等价于有限性</h4><a class="anchor" href="#U024">#U024</a></header>
+<div class="statement"><p>设 μ 为 α 上相对于 $\mathcal{M}_0$ 的测度，⊥ 为 α 上的平凡 σ-代数。<br>则 μ↾⊥ 是 σ-有限的，当且仅当 μ 是有限测度。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>在平凡 σ-代数 ⊥ 上，可测集只有 ∅ 与 α，故 μ↾⊥ 是 σ-有限的当且仅当它是有限测度。<br>由 U005（α 是 ⊥-可测集），(μ↾⊥)(α)=μ(α)。<br>因此 (μ↾⊥)(α)&lt;∞ 当且仅当 μ(α)&lt;∞，即 μ↾⊥ 有限当且仅当 μ 有限。<br>结合第一步，μ↾⊥ σ-有限当且仅当 μ 有限。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m0 : MeasurableSpace α} {μ : @Measure α m0}, SigmaFinite (μ.trim bot_le) ↔ IsFiniteMeasure μ</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U025" data-source="Measure.AbsolutelyContinuous.trim L149">
+<header><span class="badge">引理 1.25</span><h4>绝对连续性在限制下保持</h4><a class="anchor" href="#U025">#U025</a></header>
+<div class="statement"><p>设 $\mathcal{M}$⊆$\mathcal{M}_0$，μ,ν 为 (α,$\mathcal{M}_0$) 上的测度。<br>若 μ≪ν，则 $\mu\upharpoonright\mathcal{M}$≪ν↾$\mathcal{M}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按绝对连续的定义，设 s 是 $\mathcal{M}$-可测集且 (ν↾$\mathcal{M}$)(s)=0。<br>由 U005，ν(s)=(ν↾$\mathcal{M}$)(s)=0。<br>由 μ≪ν，得 μ(s)=0。<br>再由 U005，μ(s)=($\mu\upharpoonright\mathcal{M}$)(s)，故 ($\mu\upharpoonright\mathcal{M}$)(s)=0。<br>由于 s 是任意 $\mathcal{M}$-可测集，得 $\mu\upharpoonright\mathcal{M}$≪ν↾$\mathcal{M}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α : Type*} {m m0 : MeasurableSpace α} {μ ν : @Measure α m0}, μ ≪ ν → (hm : m ≤ m0) → μ.trim hm ≪ ν.trim hm</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U026" data-source="_root_.ae_eq_trim_of_measurable L155">
+<header><span class="badge">定理 1.26</span><h4>可测函数在限制测度下几乎处处相等</h4><a class="anchor" href="#U026">#U026</a></header>
+<div class="statement"><p>设 (β,$\mathcal{N}$) 为可测空间且对角线 $\Delta_\beta$ 可测，$\mathcal{M}$⊆$\mathcal{M}_0$，f,g:(α,$\mathcal{M}$)→(β,$\mathcal{N}$) 可测。<br>若 f=g 关于 μ 几乎处处成立，则 f=g 关于 $\mu\upharpoonright\mathcal{M}$ 几乎处处成立。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 E={x:f(x)≠g(x)}。<br>由于 f,g 关于 $\mathcal{M}$ 可测，等值集 {x:f(x)=g(x)} 关于 $\mathcal{M}$ 可测（这里用到 (β,$\mathcal{N}$) 的对角线可测），故 E 关于 $\mathcal{M}$ 可测。<br>由假设 f=g 关于 μ 几乎处处成立，即 μ(E)=0。<br>由 U005，E 关于 $\mathcal{M}$ 可测时 ($\mu\upharpoonright\mathcal{M}$)(E)=μ(E)=0。<br>因此 f=g 关于 $\mu\upharpoonright\mathcal{M}$ 几乎处处成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>∀ {α β : Type*} {m m0 : MeasurableSpace α} {μ : @Measure α m0} [MeasurableSpace β] [MeasurableEq β] (hm : m ≤ m0) {f g : α → β}, Measurable[m] f → Measurable[m] g → f =ᵐ[μ] g → f =ᵐ[μ.trim hm] g</code></pre></div></details>
+</article>
+</section>
+</main><nav class="toc"><h2>目录</h2><ul>
+<li><a href="#sec:S1">MeasureTheory</a></li>
+</ul></nav></div>
+<footer>Generated from IR. Micro-typography: semantic HTML + KaTeX; Markdown remains a fallback view.</footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+<script src="/plugins/echo/selection-ask.js"></script>
+</div></body></html>

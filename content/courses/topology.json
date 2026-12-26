@@ -1,0 +1,14 @@
+{
+  "schema": "echo-course/v1",
+  "id": "topology",
+  "title": "拓扑学",
+  "subtitle": "占位",
+  "description": "占位课程：等待通过“想学点什么？”完成 intake 立项。",
+  "level": "intro",
+  "status": "proposed",
+  "agent_role": "course-lead",
+  "session_id": "",
+  "notes": "框架占位；不应当被当作已立项课程内容。",
+  "completed_modules": [],
+  "modules": []
+}

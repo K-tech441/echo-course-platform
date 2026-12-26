@@ -1,0 +1,14 @@
+{
+  "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Ultrafilter\\Basic.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.Order.Filter.Ultrafilter.Basic",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json",
+  "status": "planned",
+  "description": "超滤子的基本性质"
+}

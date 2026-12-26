@@ -1,0 +1,41 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Dirac 测度的定义与 PUnit 实例",
+      "units": [
+        "U001",
+        "U002"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "可测集上的取值与 0–1 律",
+      "units": [
+        "U003",
+        "U004",
+        "U005",
+        "U006",
+        "U007"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "成员集合、实数取值与全局刻画",
+      "units": [
+        "U008",
+        "U009",
+        "U010",
+        "U011"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "非零性",
+      "units": [
+        "U012"
+      ]
+    }
+  ]
+}

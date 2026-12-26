@@ -1,0 +1,143 @@
+{
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\Trim.lean",
+  "module": "Mathlib.MeasureTheory.Measure.Trim",
+  "source_declaration_groups": 26,
+  "unit_count": 26,
+  "backend": "lean_environment",
+  "lean_probe": "D:\\AI4math teaching\\packs\\validation\\beta-trim\\reports\\coverage_probe.lean",
+  "source_groups": [
+    {
+      "name": "MeasureTheory.Measure.AbsolutelyContinuous.trim",
+      "unit_id": "U025",
+      "line": 149
+    },
+    {
+      "name": "MeasureTheory.Measure.trim",
+      "unit_id": "U001",
+      "line": 36
+    },
+    {
+      "name": "MeasureTheory.SigmaFinite.of_trim",
+      "unit_id": "U023",
+      "line": 138
+    },
+    {
+      "name": "MeasureTheory.ae_eq_of_ae_eq_trim",
+      "unit_id": "U015",
+      "line": 94
+    },
+    {
+      "name": "MeasureTheory.ae_le_of_ae_le_trim",
+      "unit_id": "U016",
+      "line": 98
+    },
+    {
+      "name": "MeasureTheory.ae_map_iff_ae_trim",
+      "unit_id": "U010",
+      "line": 75
+    },
+    {
+      "name": "MeasureTheory.ae_of_ae_trim",
+      "unit_id": "U014",
+      "line": 90
+    },
+    {
+      "name": "MeasureTheory.instIsFiniteMeasureRestrictSpanningSetsTrim",
+      "unit_id": "U020",
+      "line": 120
+    },
+    {
+      "name": "MeasureTheory.isFiniteMeasure_trim",
+      "unit_id": "U021",
+      "line": 124
+    },
+    {
+      "name": "MeasureTheory.le_trim",
+      "unit_id": "U006",
+      "line": 56
+    },
+    {
+      "name": "MeasureTheory.map_trim_comap",
+      "unit_id": "U008",
+      "line": 64
+    },
+    {
+      "name": "MeasureTheory.measure_eq_zero_of_trim_eq_zero",
+      "unit_id": "U012",
+      "line": 83
+    },
+    {
+      "name": "MeasureTheory.measure_spanningSets_trim_lt_top",
+      "unit_id": "U019",
+      "line": 115
+    },
+    {
+      "name": "MeasureTheory.measure_trim_toMeasurable_eq_zero",
+      "unit_id": "U013",
+      "line": 86
+    },
+    {
+      "name": "MeasureTheory.restrict_trim",
+      "unit_id": "U018",
+      "line": 108
+    },
+    {
+      "name": "MeasureTheory.sigmaFiniteTrim_mono",
+      "unit_id": "U022",
+      "line": 129
+    },
+    {
+      "name": "MeasureTheory.sigmaFinite_trim_bot_iff",
+      "unit_id": "U024",
+      "line": 143
+    },
+    {
+      "name": "MeasureTheory.toOuterMeasure_trim_eq_trim_toOuterMeasure",
+      "unit_id": "U003",
+      "line": 45
+    },
+    {
+      "name": "MeasureTheory.trim_add",
+      "unit_id": "U011",
+      "line": 80
+    },
+    {
+      "name": "MeasureTheory.trim_comap_apply",
+      "unit_id": "U009",
+      "line": 71
+    },
+    {
+      "name": "MeasureTheory.trim_eq_map",
+      "unit_id": "U007",
+      "line": 60
+    },
+    {
+      "name": "MeasureTheory.trim_eq_self",
+      "unit_id": "U002",
+      "line": 40
+    },
+    {
+      "name": "MeasureTheory.trim_measurableSet_eq",
+      "unit_id": "U005",
+      "line": 53
+    },
+    {
+      "name": "MeasureTheory.trim_trim",
+      "unit_id": "U017",
+      "line": 102
+    },
+    {
+      "name": "MeasureTheory.zero_trim",
+      "unit_id": "U004",
+      "line": 50
+    },
+    {
+      "name": "ae_eq_trim_of_measurable",
+      "unit_id": "U026",
+      "line": 155
+    }
+  ],
+  "source_names_missing_from_units": [],
+  "unit_names_not_in_source": [],
+  "coverage_ok": true
+}

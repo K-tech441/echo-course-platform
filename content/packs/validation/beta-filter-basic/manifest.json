@@ -1,0 +1,20 @@
+{
+  "module": "Mathlib.Order.Filter.Basic",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\Basic.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.Order.Filter.Basic",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean",
+    "proof_loop/lean/Part1.lean",
+    "proof_loop/lean/Part2.lean",
+    "proof_loop/lean/Part3.lean",
+    "proof_loop/lean/Part4.lean",
+    "proof_loop/lean/Part5.lean",
+    "proof_loop/lean/Part6.lean"
+  ],
+  "units": "units.json",
+  "status": "ready",
+  "description": "Filter 基本性质与 API"
+}

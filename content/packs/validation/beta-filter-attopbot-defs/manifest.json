@@ -1,0 +1,14 @@
+{
+  "module": "Mathlib.Order.Filter.AtTopBot.Defs",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\Order\\Filter\\AtTopBot\\Defs.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.Order.Filter.AtTopBot.Defs",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json",
+  "status": "planned",
+  "description": "atTop / atBot 的定义"
+}

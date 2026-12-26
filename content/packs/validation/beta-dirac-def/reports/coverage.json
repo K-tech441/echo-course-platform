@@ -1,0 +1,75 @@
+{
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\Dirac\\Def.lean",
+  "module": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+  "source_declaration_groups": 12,
+  "unit_count": 12,
+  "backend": "lean_environment",
+  "lean_probe": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\coverage_probe.lean",
+  "source_groups": [
+    {
+      "name": "MeasureTheory.Measure.dirac",
+      "unit_id": "U001",
+      "line": 30
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply",
+      "unit_id": "U010",
+      "line": 73
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply'",
+      "unit_id": "U004",
+      "line": 39
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply_eq_zero_or_one",
+      "unit_id": "U005",
+      "line": 42
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero",
+      "unit_id": "U007",
+      "line": 56
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one",
+      "unit_id": "U006",
+      "line": 50
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_apply_of_mem",
+      "unit_id": "U008",
+      "line": 62
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_ne_zero",
+      "unit_id": "U012",
+      "line": 87
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_real_apply",
+      "unit_id": "U011",
+      "line": 82
+    },
+    {
+      "name": "MeasureTheory.Measure.dirac_real_apply_of_mem",
+      "unit_id": "U009",
+      "line": 69
+    },
+    {
+      "name": "MeasureTheory.Measure.instMeasureSpacePUnit",
+      "unit_id": "U002",
+      "line": 32
+    },
+    {
+      "name": "MeasureTheory.Measure.le_dirac_apply",
+      "unit_id": "U003",
+      "line": 35
+    }
+  ],
+  "generated_count": 0,
+  "source_names_missing_from_units": [],
+  "unit_names_not_in_source": [],
+  "generated_names_not_in_source": [],
+  "coverage_ok": true
+}

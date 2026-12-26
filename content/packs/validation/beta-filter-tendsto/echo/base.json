@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.Tendsto",
+  "pack": "beta-filter-tendsto",
+  "sections": [],
+  "blocks": []
+}

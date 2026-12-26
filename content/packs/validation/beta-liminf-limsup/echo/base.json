@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.LiminfLimsup",
+  "pack": "beta-liminf-limsup",
+  "sections": [],
+  "blocks": []
+}

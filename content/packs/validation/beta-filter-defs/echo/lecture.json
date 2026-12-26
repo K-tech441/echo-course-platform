@@ -1,0 +1,274 @@
+{
+  "schema": "echo-lecture/v1",
+  "module": "Mathlib.Order.Filter.Defs",
+  "items": [
+    {
+      "kind": "commentary",
+      "ref": "T1"
+    },
+    {
+      "kind": "base",
+      "ref": "U001"
+    },
+    {
+      "kind": "base",
+      "ref": "U002"
+    },
+    {
+      "kind": "base",
+      "ref": "U003"
+    },
+    {
+      "kind": "base",
+      "ref": "U004"
+    },
+    {
+      "kind": "base",
+      "ref": "U005"
+    },
+    {
+      "kind": "base",
+      "ref": "U006"
+    },
+    {
+      "kind": "base",
+      "ref": "U007"
+    },
+    {
+      "kind": "base",
+      "ref": "U008"
+    },
+    {
+      "kind": "base",
+      "ref": "U009"
+    },
+    {
+      "kind": "base",
+      "ref": "U010"
+    },
+    {
+      "kind": "base",
+      "ref": "U011"
+    },
+    {
+      "kind": "base",
+      "ref": "U012"
+    },
+    {
+      "kind": "base",
+      "ref": "U013"
+    },
+    {
+      "kind": "base",
+      "ref": "U014"
+    },
+    {
+      "kind": "base",
+      "ref": "U015"
+    },
+    {
+      "kind": "base",
+      "ref": "U016"
+    },
+    {
+      "kind": "base",
+      "ref": "U017"
+    },
+    {
+      "kind": "base",
+      "ref": "U018"
+    },
+    {
+      "kind": "base",
+      "ref": "U019"
+    },
+    {
+      "kind": "base",
+      "ref": "U020"
+    },
+    {
+      "kind": "base",
+      "ref": "U021"
+    },
+    {
+      "kind": "base",
+      "ref": "U022"
+    },
+    {
+      "kind": "base",
+      "ref": "U023"
+    },
+    {
+      "kind": "base",
+      "ref": "U024"
+    },
+    {
+      "kind": "base",
+      "ref": "U025"
+    },
+    {
+      "kind": "base",
+      "ref": "U026"
+    },
+    {
+      "kind": "base",
+      "ref": "U027"
+    },
+    {
+      "kind": "base",
+      "ref": "U028"
+    },
+    {
+      "kind": "base",
+      "ref": "U029"
+    },
+    {
+      "kind": "base",
+      "ref": "U030"
+    },
+    {
+      "kind": "base",
+      "ref": "U031"
+    },
+    {
+      "kind": "base",
+      "ref": "U032"
+    },
+    {
+      "kind": "base",
+      "ref": "U033"
+    },
+    {
+      "kind": "base",
+      "ref": "U034"
+    },
+    {
+      "kind": "base",
+      "ref": "U035"
+    },
+    {
+      "kind": "base",
+      "ref": "U036"
+    },
+    {
+      "kind": "base",
+      "ref": "U037"
+    },
+    {
+      "kind": "base",
+      "ref": "U038"
+    },
+    {
+      "kind": "base",
+      "ref": "U039"
+    },
+    {
+      "kind": "base",
+      "ref": "U040"
+    },
+    {
+      "kind": "base",
+      "ref": "U041"
+    },
+    {
+      "kind": "base",
+      "ref": "U042"
+    },
+    {
+      "kind": "base",
+      "ref": "U043"
+    },
+    {
+      "kind": "base",
+      "ref": "U044"
+    },
+    {
+      "kind": "base",
+      "ref": "U045"
+    },
+    {
+      "kind": "base",
+      "ref": "U046"
+    },
+    {
+      "kind": "base",
+      "ref": "U047"
+    },
+    {
+      "kind": "base",
+      "ref": "U048"
+    },
+    {
+      "kind": "base",
+      "ref": "U049"
+    },
+    {
+      "kind": "base",
+      "ref": "U050"
+    },
+    {
+      "kind": "base",
+      "ref": "U051"
+    },
+    {
+      "kind": "base",
+      "ref": "U052"
+    },
+    {
+      "kind": "base",
+      "ref": "U053"
+    },
+    {
+      "kind": "base",
+      "ref": "U054"
+    },
+    {
+      "kind": "base",
+      "ref": "U055"
+    },
+    {
+      "kind": "base",
+      "ref": "U056"
+    },
+    {
+      "kind": "base",
+      "ref": "U057"
+    },
+    {
+      "kind": "base",
+      "ref": "U058"
+    },
+    {
+      "kind": "base",
+      "ref": "U059"
+    },
+    {
+      "kind": "base",
+      "ref": "U060"
+    },
+    {
+      "kind": "base",
+      "ref": "U061"
+    },
+    {
+      "kind": "base",
+      "ref": "U062"
+    },
+    {
+      "kind": "base",
+      "ref": "U063"
+    },
+    {
+      "kind": "base",
+      "ref": "U064"
+    },
+    {
+      "kind": "base",
+      "ref": "U065"
+    },
+    {
+      "kind": "base",
+      "ref": "U066"
+    }
+  ]
+}

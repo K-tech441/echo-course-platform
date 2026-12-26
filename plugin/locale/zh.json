@@ -1,0 +1,14 @@
+{
+  "title": "Echo 反向教学",
+  "description": "把 mathlib 的学习序做成 DSH 工具：area/模块/frontier，计划、下一讲、门禁、讲义渲染。",
+  "tools": {
+    "echo_status": "分支现状",
+    "echo_plan": "学习计划",
+    "echo_next": "下一讲",
+    "echo_gate": "判据门禁",
+    "echo_frontier": "基础前沿候选",
+    "echo_coverage": "参考覆盖",
+    "echo_render": "渲染讲义",
+    "echo_gen": "生成草稿"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.Bases.Basic",
+  "pack": "beta-filter-bases-basic",
+  "sections": [],
+  "blocks": []
+}

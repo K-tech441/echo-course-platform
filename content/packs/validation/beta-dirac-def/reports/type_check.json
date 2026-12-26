@@ -1,0 +1,78 @@
+{
+  "pairs": [
+    {
+      "id": "U001",
+      "source": "MeasureTheory.Measure.dirac",
+      "local": "BetaDirac.dirac"
+    },
+    {
+      "id": "U002",
+      "source": "MeasureTheory.Measure.instMeasureSpacePUnit",
+      "local": "BetaDirac.instMeasureSpacePUnit"
+    },
+    {
+      "id": "U003",
+      "source": "MeasureTheory.Measure.le_dirac_apply",
+      "local": "BetaDirac.le_dirac_apply"
+    },
+    {
+      "id": "U004",
+      "source": "MeasureTheory.Measure.dirac_apply'",
+      "local": "BetaDirac.dirac_apply'"
+    },
+    {
+      "id": "U005",
+      "source": "MeasureTheory.Measure.dirac_apply_eq_zero_or_one",
+      "local": "BetaDirac.dirac_apply_eq_zero_or_one"
+    },
+    {
+      "id": "U006",
+      "source": "MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one",
+      "local": "BetaDirac.dirac_apply_ne_zero_iff_eq_one"
+    },
+    {
+      "id": "U007",
+      "source": "MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero",
+      "local": "BetaDirac.dirac_apply_ne_one_iff_eq_zero"
+    },
+    {
+      "id": "U008",
+      "source": "MeasureTheory.Measure.dirac_apply_of_mem",
+      "local": "BetaDirac.dirac_apply_of_mem"
+    },
+    {
+      "id": "U009",
+      "source": "MeasureTheory.Measure.dirac_real_apply_of_mem",
+      "local": "BetaDirac.dirac_real_apply_of_mem"
+    },
+    {
+      "id": "U010",
+      "source": "MeasureTheory.Measure.dirac_apply",
+      "local": "BetaDirac.dirac_apply"
+    },
+    {
+      "id": "U011",
+      "source": "MeasureTheory.Measure.dirac_real_apply",
+      "local": "BetaDirac.dirac_real_apply"
+    },
+    {
+      "id": "U012",
+      "source": "MeasureTheory.Measure.dirac_ne_zero",
+      "local": "BetaDirac.dirac_ne_zero"
+    }
+  ],
+  "skipped": [],
+  "file": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check\\Check.lean",
+  "lake_project": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+  "runs": [
+    {
+      "file": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check\\Check.lean",
+      "command": "D:\\lean\\elan\\bin\\lake.exe build Check.lean",
+      "cwd": "D:\\AI4math teaching\\packs\\validation\\beta-dirac-def\\reports\\lake_check",
+      "exit_code": 0,
+      "stdout": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nNo files to download\nAlready decompressed 9031 file(s)\n⚠ [1743/1743] Replayed Check\nwarning: Check.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Def` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac vs BetaDirac.dirac\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.instMeasureSpacePUnit vs BetaDirac.instMeasureSpacePUnit\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.le_dirac_apply vs BetaDirac.le_dirac_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply' vs BetaDirac.dirac_apply'\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply_eq_zero_or_one vs BetaDirac.dirac_apply_eq_zero_or_one\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply_ne_zero_iff_eq_one vs BetaDirac.dirac_apply_ne_zero_iff_eq_one\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply_ne_one_iff_eq_zero vs BetaDirac.dirac_apply_ne_one_iff_eq_zero\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply_of_mem vs BetaDirac.dirac_apply_of_mem\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_real_apply_of_mem vs BetaDirac.dirac_real_apply_of_mem\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_apply vs BetaDirac.dirac_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_real_apply vs BetaDirac.dirac_real_apply\ninfo: Check.lean:7:0: TYPE_OK: MeasureTheory.Measure.dirac_ne_zero vs BetaDirac.dirac_ne_zero\ninfo: Check.lean:7:0: TYPE_CHECK_OK: 12 pairs, skipped=0\nBuild completed successfully (1743 jobs).\n",
+      "stderr": "info: beta_check: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n"
+    }
+  ],
+  "all_exit_zero": true
+}

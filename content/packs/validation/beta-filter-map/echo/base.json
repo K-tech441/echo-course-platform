@@ -1,0 +1,7 @@
+{
+  "schema": "echo-base/v3",
+  "module": "Mathlib.Order.Filter.Map",
+  "pack": "beta-filter-map",
+  "sections": [],
+  "blocks": []
+}

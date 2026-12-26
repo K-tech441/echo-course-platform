@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.MeasureTheory.Measure.OuterMeasure</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#fff; --ink:#202124; --muted:#6b7280;
+  --line:#e5e1d8; --accent:#8b5e34; --accent2:#2563eb;
+  --def:#2563eb; --thm:#059669; --lem:#7c3aed; --proof:#6b7280;
+  --warn:#dc2626; --why:#2563eb; --ex:#9333ea; --aside:#6b7280;
+  --ex-bg:#faf5ff; --warn-bg:#fef2f2; --why-bg:#eff6ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  line-height:1.85;font-size:17px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+header.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+header.top h1{font-size:1.7rem;margin:0;line-height:1.3}
+.back{border:1px solid var(--line);background:var(--paper);color:var(--accent2);border-radius:8px;
+  padding:5px 10px;cursor:pointer;font:inherit;font-size:.84rem}
+header.top .meta{color:var(--muted);font-size:.86rem;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px}
+nav.toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);
+  overflow:auto;border-left:1px solid var(--line);padding-left:16px;font-size:.86rem}
+nav.toc h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav.toc ul{list-style:none;padding:0;margin:0}
+nav.toc li{margin:.28rem 0}
+nav.toc .sub{padding-left:12px;color:var(--muted)}
+main{min-width:0}
+section.chapter{margin:48px 0 16px;border-top:1px solid var(--line);padding-top:18px}
+section.chapter>h2{font-size:1.25rem;margin:0 0 14px;color:var(--accent)}
+section.sub{margin:26px 0 8px}
+section.sub>h3{font-size:1.05rem;margin:0 0 10px;color:#374151}
+article.block{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:18px 20px;margin:16px 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+article.block>header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.badge{font-size:.75rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:999px;
+  background:#f3f4f6;color:#374151}
+.block-definition .badge{background:#eff6ff;color:var(--def)}
+.block-theorem .badge{background:#ecfdf5;color:var(--thm)}
+.block-lemma .badge{background:#f5f3ff;color:var(--lem)}
+.block-proposition .badge{background:#ecfdf5;color:var(--thm)}
+.block-corollary .badge{background:#ecfdf5;color:var(--thm)}
+.block-example .badge{background:var(--ex-bg);color:var(--ex)}
+.block-counterexample .badge{background:var(--warn-bg);color:var(--warn)}
+.block-note .badge{background:#f9fafb;color:var(--muted)}
+.block h4{margin:0;font-size:1.02rem;line-height:1.45}
+.block .anchor{margin-left:auto;color:#9ca3af;font-size:.8rem}
+.setup,.declarations{font-size:.92rem;color:#374151;background:#faf9f6;border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;margin:10px 0}
+.setup b,.declarations b{color:var(--accent)}
+.statement{margin:10px 0}
+.formal{border-left:4px solid #d1d5db;background:#fcfcfb;padding:8px 14px;margin:12px 0;font-size:.93rem}
+.formal .label{font-weight:700;color:#4b5563;margin-bottom:4px}
+.formal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+.formal dt{font-weight:600;color:#4b5563}
+.formal dd{margin:0}
+.formal ol.quant{margin:0;padding-left:1.2em}
+.body{margin:10px 0}
+.steps{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.step{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:6px;align-items:baseline;
+  border-bottom:1px dotted #e5e7eb;padding:5px 2px;font-size:.94rem}
+.step:last-child{border-bottom:none}
+.step-no{color:#9ca3af;font-size:.74rem;text-align:right;font-variant-numeric:tabular-nums}
+.step-kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#6b7280}
+.step-body{min-width:0}
+.step-declare .step-body,.step-define .step-body{font-family:"Latin Modern Math","Cambria Math",serif}
+.step-assume{background:#fafafa}
+.step-assume .hlabel{display:inline-block;font-weight:700;color:#374151;margin-right:6px}
+.step-infer{background:#f8fafc;border-left:3px solid #94a3b8;padding-left:8px}
+.step-infer .premises{display:inline-flex;gap:5px;flex-wrap:wrap;margin-right:6px}
+.premise{background:#e2e8f0;border-radius:999px;padding:0 7px;font-size:.76rem;color:#334155}
+.turnstile{color:#475569;margin-right:6px}
+.step-infer .rule{float:right;color:#64748b;font-size:.76rem;margin-left:8px}
+.step-compute{background:#fcfcfb}
+.step-compute .just{color:#64748b;font-size:.78rem;margin-left:8px}
+.step .sep{color:#6b7280;margin:0 6px}
+.step .role{color:#6b7280;font-size:.76rem;margin-left:6px}
+.step .math{font-family:"Latin Modern Math","Cambria Math",serif}
+details.proof{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0;background:#fcfcfb}
+details.proof summary{cursor:pointer;font-weight:600;color:var(--proof)}
+.prov{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.proof-body{margin-top:8px}
+.steps{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.steps th,.steps td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}
+.steps th{color:var(--muted);font-weight:600}
+aside.commentary{border-left:3px solid var(--why);background:var(--why-bg);padding:8px 12px;
+  margin:10px 0;font-size:.9rem;border-radius:0 8px 8px 0}
+aside.commentary.kind-warning{border-color:var(--warn);background:var(--warn-bg)}
+aside.commentary.kind-example{border-color:var(--ex);background:var(--ex-bg)}
+aside.commentary.kind-aside{border-color:var(--aside);background:#f9fafb}
+aside.commentary .tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:2px}
+table.notation,table.dropped{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+table.notation th,table.notation td,table.dropped th,table.dropped td{
+  border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.module-note{border:1px solid #fde68a;background:#fffbeb;padding:10px 14px;border-radius:8px;margin:14px 0}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){
+  .layout{display:block}
+  nav.toc{position:static;max-height:none;border-left:none;border-top:1px solid var(--line);
+    padding:12px 0 0;margin-top:24px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  nav.toc,header.top .meta{display:none}
+  .layout{display:block}
+  article.block{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  details.proof{break-inside:avoid}
+  aside.commentary{break-inside:avoid;background:#fff;border-left:2px solid #999}
+  a{color:inherit}
+}
+</style></head><body data-pack="beta-outermeasure"><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<header class="top"><div><h1>Mathlib.MeasureTheory.Measure.OuterMeasure</h1><div class="meta">由 base.json + teach.json 生成的语义讲义；数学由 KaTeX 渲染。</div></div></header>
+<div class="layout"><main>
+<aside class="commentary kind-why" id="T1"><span class="tag">why · T1</span><p>由 beta facts pack 转换；MNL 与证明脚本的对应关系保留在结构化证据中。<br></p></aside>
+<section class="chapter" id="sec:S1"><h2>Module content</h2>
+<article class="block block-definition" id="U001" data-source="OuterMeasure.toMeasure L32">
+<header><span class="badge">定义 1.1</span><h4>由满足卡拉泰奥多里条件的外测度构造测度</h4><a class="anchor" href="#U001">#U001</a></header>
+<div class="statement"><p>设 α 上给定可测空间结构 $\mathcal{M}$，m 为 α 上的外测度，且假设 h 成立：每个 $\mathcal{M}$-可测集 u 都满足 m 的卡拉泰奥多里判据，即对任意 α 的子集 t 有 m(t) = m(t ∩ u) + m(t \ u)。<br>则可在 (α, $\mathcal{M}$) 上构造一个测度 ν，使得对每个 $\mathcal{M}$-可测集 u 有 ν(u) = m(u)；该构造在可测集上的可数可加性由 m 在卡拉泰奥多里可测集上的可数可加性给出。<br>测度 ν 的底层外测度，是把 m 在 $\mathcal{M}$ 上修正（在可测集上取 m 的值、在任意集合上取可测上覆盖的下确界）后所得的外测度；ν 由 m 与 h 决定。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>构造分三步。<br>第一步，取定义在可测集上的函数：对 $\mathcal{M}$-可测集 u，令 g(u) = m(u)。<br>由 m(∅) = 0 知 g(∅) = 0。<br>第二步，验证可数可加性条件：设 ($u_i$)_{i∈ℕ} 是两两不交的 $\mathcal{M}$-可测集族。<br>由假设 h，每个 $u_i$ 都是 m 的卡拉泰奥多里可测集，于是 m 的卡拉泰奥多里可加性给出 m(⋃_i $u_i$) = ∑'_i m($u_i$)，即 g(⋃_i $u_i$) = ∑'_i $g(u_i)$。<br>第三步，把 g、空集条件与上述可数可加性一并代入在可测集上由可数可加函数构造测度的标准构造，得到 (α, $\mathcal{M}$) 上的测度 ν。<br>由该构造在可测集上的取值公式，ν(u) = g(u) = m(u) 对每个 $\mathcal{M}$-可测集 u 成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>noncomputable def MeasureTheory.OuterMeasure.toMeasure {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) : Measure α</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U002" data-source="le_toOuterMeasure_caratheodory L37">
+<header><span class="badge">定理 1.2</span><h4>测度诱导的外测度之卡拉泰奥多里可测集包含原可测集</h4><a class="anchor" href="#U002">#U002</a></header>
+<div class="statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，记 $\mu^\star$ 为 μ 诱导的外测度。<br>则每个 $\mathcal{M}$-可测集 u 都是 $\mu^\star$ 的卡拉泰奥多里可测集，即对任意 α 的子集 t 有 $\mu^\star$(t) = $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u)。<br>等价地，$\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按可测空间结构的序关系，要证 $\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数，只需对每个 $\mathcal{M}$-可测集 u 验证卡拉泰奥多里判据。<br>任取这样的 u 与任意 α 的子集 t。<br>由于 u 关于测度 μ 可测，测度在可测集上的交差分解律给出 μ(t ∩ u) + μ(t \ u) = μ(t)。<br>又测度与它诱导的外测度在任意集合上取值相同：μ(t) = $\mu^\star$(t)、μ(t ∩ u) = $\mu^\star$(t ∩ u)、μ(t \ u) = $\mu^\star$(t \ u)。<br>代入得 $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u) = $\mu^\star$(t)，反向书写即 $\mu^\star$(t) = $\mu^\star$(t ∩ u) + $\mu^\star$(t \ u)。<br>因此 u 是 $\mu^\star$ 的卡拉泰奥多里可测集；由 u 任意，得到 $\mathcal{M}$ 包含于 $\mu^\star$ 的卡拉泰奥多里 σ-代数。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.le_toOuterMeasure_caratheodory {α : Type*} [ms : MeasurableSpace α] (μ : Measure α) : ms ≤ μ.toOuterMeasure.caratheodory</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U003" data-source="toMeasure_toOuterMeasure L41">
+<header><span class="badge">定理 1.3</span><h4>构造测度的底层外测度等于被修正的外测度</h4><a class="anchor" href="#U003">#U003</a></header>
+<div class="statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，记 ν 为由 m 与 h 构造的测度。<br>则 ν 诱导的外测度等于 m 的 $\mathcal{M}$-修正，即对任意 α 的子集 t 有 $\nu^\star$(t) = inf { m(v) : t ⊆ v，v 为 $\mathcal{M}$-可测集 }；特别地，对 $\mathcal{M}$-可测集 u 有 $\nu^\star$(u) = m(u)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由构造，ν 的底层外测度取自诱导外测度的定义：把函数 g(u) = m(u)（u 为 $\mathcal{M}$-可测集）沿可测集族 $\mathcal{M}$ 作诱导外测度，得到 $\nu^\star$。<br>另一方面，m 的 $\mathcal{M}$-修正的定义正是同一个诱导外测度：把 m 限制在 $\mathcal{M}$ 的可测集上，再沿 $\mathcal{M}$ 作诱导外测度。<br>两者是同一个表达式，故等式按定义直接成立，不需要额外推导。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.toMeasure_toOuterMeasure {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) : (m.toMeasure h).toOuterMeasure = m.trim</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U004" data-source="toMeasure_apply L46">
+<header><span class="badge">定理 1.4</span><h4>构造测度在可测集上取原外测度值</h4><a class="anchor" href="#U004">#U004</a></header>
+<div class="statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，u 为 $\mathcal{M}$-可测集。<br>记 ν 为由 m 与 h 构造的测度，则 ν(u) = m(u)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>先由定义展开 ν(u)：ν 的底层外测度是 m 的 $\mathcal{M}$-修正，故 ν(u) 等于修正外测度在 u 上的值。<br>修正外测度在可测集上不改变原值：若 u 为 $\mathcal{M}$-可测集，则所有包含 u 的 $\mathcal{M}$-可测集 v 都满足 m(u) ≤ m(v)（单调性），而 v = u 本身可取，故可测上覆盖的下确界在 u 处取到 m(u)；于是修正外测度在 u 上等于 m(u)。<br>两步合起来得 ν(u) = m(u)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.toMeasure_apply {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α} (hs : MeasurableSet s) : m.toMeasure h s = m s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U005" data-source="le_toMeasure_apply L50">
+<header><span class="badge">定理 1.5</span><h4>原外测度不超过构造测度的取值</h4><a class="anchor" href="#U005">#U005</a></header>
+<div class="statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，t 为任意 α 的子集。<br>记 ν 为由 m 与 h 构造的测度，则 m(t) ≤ ν(t)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由构造，ν 的底层外测度是 m 的 $\mathcal{M}$-修正。<br>修正外测度不小于原外测度：对任意 α 的子集 t，修正外测度在 t 上取所有包含 t 的 $\mathcal{M}$-可测集 v 的 m(v) 的下确界；由单调性，每个这样的 v 都满足 m(t) ≤ m(v)，故下确界仍不小于 m(t)。<br>因此 m(t) ≤ $\nu^\star$(t) = ν(t)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.le_toMeasure_apply {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) (s : Set α) : m s ≤ m.toMeasure h s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U006" data-source="toMeasure_apply₀ L54">
+<header><span class="badge">定理 1.6</span><h4>关于构造测度零可测的集合与原外测度取值一致</h4><a class="anchor" href="#U006">#U006</a></header>
+<div class="statement"><p>设 m 为 α 上的外测度，h 保证每个 $\mathcal{M}$-可测集都是 m 的卡拉泰奥多里可测集，s 为 α 的子集。<br>若 s 关于由 m 与 h 构造的测度 ν 是零可测集（即存在 $\mathcal{M}$-可测集 u 使 u ⊆ s 且 u 与 s 只相差一个 ν-零测集），则 ν(s) = m(s)。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 ν 为由 m 与 h 构造的测度。<br>由零可测集的结构定理，存在 $\mathcal{M}$-可测集 u 使 u ⊆ s 且 u 与 s 只相差一个 ν-零测集。<br>由测度在零测集上的不变性得 ν(s) = ν(u)。<br>又 u 可测，由构造测度在可测集上取原外测度值得 ν(u) = m(u)。<br>再由 m 的单调性，u ⊆ s 给出 m(u) ≤ m(s)。<br>于是 ν(s) ≤ m(s)。<br>另一方面，由原外测度不超过构造测度的取值有 m(s) ≤ ν(s)。<br>两方向合起来，由反对称性得 ν(s) = m(s)。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.toMeasure_apply₀ {α : Type*} [ms : MeasurableSpace α] (m : OuterMeasure α) (h : ms ≤ m.caratheodory) {s : Set α} (hs : NullMeasurableSet s (m.toMeasure h)) : m.toMeasure h s = m s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U007" data-source="toOuterMeasure_toMeasure L64">
+<header><span class="badge">定理 1.7</span><h4>由测度诱导的外测度重构测度得到自身</h4><a class="anchor" href="#U007">#U007</a></header>
+<div class="statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，m 为 μ 诱导的外测度。<br>则 $\mathcal{M}$ 包含于 m 的卡拉泰奥多里 σ-代数，故可用 m 与这一包含关系在 $\mathcal{M}$ 上构造测度 ν；该测度恰好等于 μ，即 ν = μ。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>要证 (α, $\mathcal{M}$) 上的两个测度 ν 与 μ 相等，只需证它们在每个 $\mathcal{M}$-可测集 u 上取值相同。<br>任取 $\mathcal{M}$-可测集 u。<br>构造测度 ν 的底层外测度是 m 的 $\mathcal{M}$-修正，故 ν(u) = $m^\#$(u)，其中 $m^\#$ 记 m 的修正。<br>由于 u 可测，修正外测度在 u 上取原值：$m^\#$(u) = m(u)。<br>而 m 是 μ 诱导的外测度，故 m(u) = μ(u)。<br>合起来 ν(u) = μ(u)。<br>由 u 任意，两测度在一切可测集上取值相同，故 ν = μ。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.toOuterMeasure_toMeasure {α : Type*} [ms : MeasurableSpace α] {μ : Measure α} : (μ.toOuterMeasure).toMeasure (le_toOuterMeasure_caratheodory μ) = μ</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U008" data-source="boundedBy_measure L69">
+<header><span class="badge">定理 1.8</span><h4>被测度界住的最大外测度等于测度诱导的外测度</h4><a class="anchor" href="#U008">#U008</a></header>
+<div class="statement"><p>设 μ 为 (α, $\mathcal{M}$) 上的测度，把 μ 看作集函数 t ↦ μ(t)。<br>在满足 η(t) ≤ μ(t)（对一切 α 的子集 t）的所有外测度 η 中，存在唯一的最大者，记作 B(μ)。<br>则 B(μ) 恰好等于 μ 诱导的外测度 $\mu^\star$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 m = $\mu^\star$ 为 μ 诱导的外测度，则 μ 的集函数 t ↦ μ(t) 正是 m 的取值函数 t ↦ m(t)。<br>对任意外测度 m，由任意集函数构造出的最大外测度在输入函数本身已满足外测度的三条性质（送空集到 0、单调、可数次可加）时，等于 m 本身：这是因为该最大外测度是满足 η ≤ m 的最大外测度，而 m 本身就是这样的外测度，且满足 η ≤ m 的外测度不可能严格大于 m。<br>取 m = $\mu^\star$，得到 $B(\mu^\star)$ = $\mu^\star$。<br>由于输入函数相同，左边就是 B(μ)，故 B(μ) = $\mu^\star$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem MeasureTheory.boundedBy_measure {α : Type*} [ms : MeasurableSpace α] (μ : Measure α) : OuterMeasure.boundedBy μ = μ.toOuterMeasure</code></pre></div></details>
+</article>
+</section>
+</main><nav class="toc"><h2>目录</h2><ul>
+<li><a href="#sec:S1">Module content</a></li>
+</ul></nav></div>
+<footer>Generated from IR. Micro-typography: semantic HTML + KaTeX; Markdown remains a fallback view.</footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+<script src="/plugins/echo/selection-ask.js"></script>
+</div></body></html>

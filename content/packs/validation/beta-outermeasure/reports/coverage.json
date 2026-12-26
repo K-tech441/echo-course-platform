@@ -1,0 +1,55 @@
+{
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\OuterMeasure.lean",
+  "module": "Mathlib.MeasureTheory.Measure.OuterMeasure",
+  "source_declaration_groups": 8,
+  "unit_count": 8,
+  "backend": "lean_environment",
+  "lean_probe": "D:\\AI4math teaching\\packs\\validation\\beta-outermeasure\\reports\\coverage_probe.lean",
+  "source_groups": [
+    {
+      "name": "MeasureTheory.OuterMeasure.toMeasure",
+      "unit_id": "U001",
+      "line": 32
+    },
+    {
+      "name": "MeasureTheory.boundedBy_measure",
+      "unit_id": "U008",
+      "line": 69
+    },
+    {
+      "name": "MeasureTheory.le_toMeasure_apply",
+      "unit_id": "U005",
+      "line": 50
+    },
+    {
+      "name": "MeasureTheory.le_toOuterMeasure_caratheodory",
+      "unit_id": "U002",
+      "line": 37
+    },
+    {
+      "name": "MeasureTheory.toMeasure_apply",
+      "unit_id": "U004",
+      "line": 46
+    },
+    {
+      "name": "MeasureTheory.toMeasure_apply₀",
+      "unit_id": "U006",
+      "line": 54
+    },
+    {
+      "name": "MeasureTheory.toMeasure_toOuterMeasure",
+      "unit_id": "U003",
+      "line": 41
+    },
+    {
+      "name": "MeasureTheory.toOuterMeasure_toMeasure",
+      "unit_id": "U007",
+      "line": 64
+    }
+  ],
+  "generated_count": 0,
+  "source_names_missing_from_units": [],
+  "unit_names_not_in_source": [],
+  "generated_names_not_in_source": [],
+  "coverage_ok": true
+}

@@ -1,0 +1,554 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib.Order.Filter.Defs</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#fff; --ink:#202124; --muted:#6b7280;
+  --line:#e5e1d8; --accent:#8b5e34; --accent2:#2563eb;
+  --def:#2563eb; --thm:#059669; --lem:#7c3aed; --proof:#6b7280;
+  --warn:#dc2626; --why:#2563eb; --ex:#9333ea; --aside:#6b7280;
+  --ex-bg:#faf5ff; --warn-bg:#fef2f2; --why-bg:#eff6ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  line-height:1.85;font-size:17px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+header.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+header.top h1{font-size:1.7rem;margin:0;line-height:1.3}
+.back{border:1px solid var(--line);background:var(--paper);color:var(--accent2);border-radius:8px;
+  padding:5px 10px;cursor:pointer;font:inherit;font-size:.84rem}
+header.top .meta{color:var(--muted);font-size:.86rem;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px}
+nav.toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);
+  overflow:auto;border-left:1px solid var(--line);padding-left:16px;font-size:.86rem}
+nav.toc h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav.toc ul{list-style:none;padding:0;margin:0}
+nav.toc li{margin:.28rem 0}
+nav.toc .sub{padding-left:12px;color:var(--muted)}
+main{min-width:0}
+section.chapter{margin:48px 0 16px;border-top:1px solid var(--line);padding-top:18px}
+section.chapter>h2{font-size:1.25rem;margin:0 0 14px;color:var(--accent)}
+section.sub{margin:26px 0 8px}
+section.sub>h3{font-size:1.05rem;margin:0 0 10px;color:#374151}
+article.block{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:18px 20px;margin:16px 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+article.block>header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.badge{font-size:.75rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:999px;
+  background:#f3f4f6;color:#374151}
+.block-definition .badge{background:#eff6ff;color:var(--def)}
+.block-theorem .badge{background:#ecfdf5;color:var(--thm)}
+.block-lemma .badge{background:#f5f3ff;color:var(--lem)}
+.block-proposition .badge{background:#ecfdf5;color:var(--thm)}
+.block-corollary .badge{background:#ecfdf5;color:var(--thm)}
+.block-example .badge{background:var(--ex-bg);color:var(--ex)}
+.block-counterexample .badge{background:var(--warn-bg);color:var(--warn)}
+.block-note .badge{background:#f9fafb;color:var(--muted)}
+.block h4{margin:0;font-size:1.02rem;line-height:1.45}
+.block .anchor{margin-left:auto;color:#9ca3af;font-size:.8rem}
+.setup,.declarations{font-size:.92rem;color:#374151;background:#faf9f6;border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;margin:10px 0}
+.setup b,.declarations b{color:var(--accent)}
+.statement{margin:10px 0}
+.formal{border-left:4px solid #d1d5db;background:#fcfcfb;padding:8px 14px;margin:12px 0;font-size:.93rem}
+.formal .label{font-weight:700;color:#4b5563;margin-bottom:4px}
+.formal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+.formal dt{font-weight:600;color:#4b5563}
+.formal dd{margin:0}
+.formal ol.quant{margin:0;padding-left:1.2em}
+.body{margin:10px 0}
+.steps{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.step{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:6px;align-items:baseline;
+  border-bottom:1px dotted #e5e7eb;padding:5px 2px;font-size:.94rem}
+.step:last-child{border-bottom:none}
+.step-no{color:#9ca3af;font-size:.74rem;text-align:right;font-variant-numeric:tabular-nums}
+.step-kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#6b7280}
+.step-body{min-width:0}
+.step-declare .step-body,.step-define .step-body{font-family:"Latin Modern Math","Cambria Math",serif}
+.step-assume{background:#fafafa}
+.step-assume .hlabel{display:inline-block;font-weight:700;color:#374151;margin-right:6px}
+.step-infer{background:#f8fafc;border-left:3px solid #94a3b8;padding-left:8px}
+.step-infer .premises{display:inline-flex;gap:5px;flex-wrap:wrap;margin-right:6px}
+.premise{background:#e2e8f0;border-radius:999px;padding:0 7px;font-size:.76rem;color:#334155}
+.turnstile{color:#475569;margin-right:6px}
+.step-infer .rule{float:right;color:#64748b;font-size:.76rem;margin-left:8px}
+.step-compute{background:#fcfcfb}
+.step-compute .just{color:#64748b;font-size:.78rem;margin-left:8px}
+.step .sep{color:#6b7280;margin:0 6px}
+.step .role{color:#6b7280;font-size:.76rem;margin-left:6px}
+.step .math{font-family:"Latin Modern Math","Cambria Math",serif}
+details.proof{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0;background:#fcfcfb}
+details.proof summary{cursor:pointer;font-weight:600;color:var(--proof)}
+.prov{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.proof-body{margin-top:8px}
+.steps{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.steps th,.steps td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}
+.steps th{color:var(--muted);font-weight:600}
+aside.commentary{border-left:3px solid var(--why);background:var(--why-bg);padding:8px 12px;
+  margin:10px 0;font-size:.9rem;border-radius:0 8px 8px 0}
+aside.commentary.kind-warning{border-color:var(--warn);background:var(--warn-bg)}
+aside.commentary.kind-example{border-color:var(--ex);background:var(--ex-bg)}
+aside.commentary.kind-aside{border-color:var(--aside);background:#f9fafb}
+aside.commentary .tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:2px}
+table.notation,table.dropped{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+table.notation th,table.notation td,table.dropped th,table.dropped td{
+  border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.module-note{border:1px solid #fde68a;background:#fffbeb;padding:10px 14px;border-radius:8px;margin:14px 0}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){
+  .layout{display:block}
+  nav.toc{position:static;max-height:none;border-left:none;border-top:1px solid var(--line);
+    padding:12px 0 0;margin-top:24px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  nav.toc,header.top .meta{display:none}
+  .layout{display:block}
+  article.block{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  details.proof{break-inside:avoid}
+  aside.commentary{break-inside:avoid;background:#fff;border-left:2px solid #999}
+  a{color:inherit}
+}
+</style></head><body data-pack="beta-filter-defs"><div class="wrap">
+<button type="button" class="back" onclick="if (history.length > 1) history.back(); else location.href='/plugins/echo/beta.html'">← 返回上一页</button>
+<header class="top"><div><h1>Mathlib.Order.Filter.Defs</h1><div class="meta">由 base.json + teach.json 生成的语义讲义；数学由 KaTeX 渲染。</div></div></header>
+<div class="layout"><main>
+<aside class="commentary kind-why" id="T1"><span class="tag">why · T1</span><p>由 beta facts pack 转换；MNL 与证明脚本的对应关系保留在结构化证据中。<br></p></aside>
+<section class="chapter" id="sec:S1"><h2>A · 滤子结构与基本 API</h2>
+<article class="block block-definition" id="U001" data-source="Filter L74">
+<header><span class="badge">定义 1.1</span><h4>滤子：含全集、向上封闭、有限交封闭的集合族</h4><a class="anchor" href="#U001">#U001</a></header>
+<div class="statement"><p>设 $\alpha$ 为类型。<br>$\alpha$ 上的滤子 $\mathcal{F}$ 由一族 $\alpha$ 的子集给出，即一个集合族 $F \subseteq \mathcal{P}(\alpha)$，并满足三条公理：其一，全集 $\alpha$ 属于 $F$；其二，若 $x \in F$ 且 $x \subseteq y$，则 $y \in F$（向上封闭）；其三，若 $x \in F$ 且 $y \in F$，则 $x \cap y \in F$（二元交封闭）。<br>这里不排除 $F = \mathcal{P}(\alpha)$：允许全体子集构成一个滤子，因此不要求滤子非真。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是结构定义：一个滤子就是四元组（集合族、含全集的证明、向上封闭的证明、交封闭的证明）；除集合族外的三个字段都是命题的证明，因此滤子完全由集合族决定（见外延性一条）。<br>三条公理分别对应滤子作为“大集合族”的封闭性要求。<br>定义本身无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>structure Filter (α : Type*) where
+  sets : Set (Set α)
+  univ_sets : Set.univ ∈ sets
+  sets_of_superset {x y} : x ∈ sets → x ⊆ y → y ∈ sets
+  inter_sets {x y} : x ∈ sets → y ∈ sets → x ∩ y ∈ sets</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U002" data-source="filter_eq L88">
+<header><span class="badge">定理 1.2</span><h4>集合族相同的两个滤子相等</h4><a class="anchor" href="#U002">#U002</a></header>
+<div class="statement"><p>设 $\mathcal{F}, \mathcal{G}$ 是 $\alpha$ 上的滤子。<br>若它们的底层集合族相等，即 $\mathcal{F}.sets = \mathcal{G}.sets$，则 $\mathcal{F} = \mathcal{G}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>把两个滤子按结构展开为四元组：集合族、含全集的证明、向上封闭的证明、交封闭的证明。<br>假设说两集合族这个第一分量相等；其余三个分量都是命题的证明，由命题证明的无关性，它们不造成区别。<br>于是两个四元组相等，即 $\mathcal{F} = \mathcal{G}$。<br>形式化时对两个结构做模式匹配，在集合族相等处化为自反情形。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.filter_eq : ∀ {α : Type*} {f g : Filter α}, f.sets = g.sets → f = g</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U003" data-source="instMembership L92">
+<header><span class="badge">定理 1.3</span><h4>滤子的属于关系</h4><a class="anchor" href="#U003">#U003</a></header>
+<div class="statement"><p>对任意类型 $\alpha$，在 $\alpha$ 的子集与 $\alpha$ 上的滤子之间定义属于关系：对滤子 $\mathcal{F}$ 与子集 $s$，规定 $s \in \mathcal{F}$ 当且仅当 $s$ 属于 $\mathcal{F}$ 的底层集合族，即 $s \in \mathcal{F}.sets$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按定义，属于关系就是底层集合族的属于关系；无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instMembership {α : Type*} : Membership (Set α) (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U004" data-source="ext L95">
+<header><span class="badge">定理 1.4</span><h4>滤子的外延性</h4><a class="anchor" href="#U004">#U004</a></header>
+<div class="statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>若对每个子集 $s$，$s \in \mathcal{F}$ 与 $s \in \mathcal{G}$ 等价，则 $\mathcal{F} = \mathcal{G}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由假设，两滤子的集合族作为集合具有相同的元素，故由集合外延性得 $\mathcal{F}.sets = \mathcal{G}.sets$。<br>再由滤子由集合族决定（U002）得 $\mathcal{F} = \mathcal{G}$。<br>形式化中，集合族相等由集合外延性给出，随后应用上一条。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected theorem Filter.ext {α : Type*} {f g : Filter α} (h : ∀ s, s ∈ f ↔ s ∈ g) : f = g</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U005" data-source="mem_mk L98">
+<header><span class="badge">定理 1.5</span><h4>由数据构造的滤子之属于判据</h4><a class="anchor" href="#U005">#U005</a></header>
+<div class="statement"><p>设 $t$ 是 $\alpha$ 的子集族，且 $h_1, h_2, h_3$ 分别是使 $t$ 满足含全集、向上封闭、二元交封闭三条公理的证明。<br>则由这些数据构造出的滤子 $\mathrm{mk}(t, h_1, h_2, h_3)$ 满足：对每个子集 $s$，$s \in \mathrm{mk}(t, h_1, h_2, h_3)$ 当且仅当 $s \in t$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按定义展开：$\mathrm{mk}(t, h_1, h_2, h_3)$ 的集合族字段就是 $t$，而滤子的属于关系按定义为底层集合族的属于。<br>于是两边是同一个命题，按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected theorem Filter.mem_mk {α : Type*} {s : Set α} {t : Set (Set α)} {h₁ h₂ h₃} : s ∈ Filter.mk t h₁ h₂ h₃ ↔ s ∈ t</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U006" data-source="mem_sets L102">
+<header><span class="badge">定理 1.6</span><h4>属于滤子与属于其集合族等价</h4><a class="anchor" href="#U006">#U006</a></header>
+<div class="statement"><p>对任意滤子 $\mathcal{F}$ 与子集 $s$，$s$ 属于 $\mathcal{F}$ 的底层集合族当且仅当 $s$ 属于 $\mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按属于关系的定义，两边是同一个命题；无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected theorem Filter.mem_sets {α : Type*} {f : Filter α} {s : Set α} : s ∈ f.sets ↔ s ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U007" data-source="univ_mem L106">
+<header><span class="badge">定理 1.7</span><h4>全集属于每个滤子</h4><a class="anchor" href="#U007">#U007</a></header>
+<div class="statement"><p>对 $\alpha$ 上的任意滤子 $\mathcal{F}$，全集 $\alpha$ 属于 $\mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是滤子的第一条公理（含全集），即结构字段给出的证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.univ_mem {α : Type*} {f : Filter α} : univ ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U008" data-source="mem_of_superset L110">
+<header><span class="badge">定理 1.8</span><h4>滤子的向上封闭性</h4><a class="anchor" href="#U008">#U008</a></header>
+<div class="statement"><p>设 $x, y$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $x \in \mathcal{F}$ 且 $x \subseteq y$，则 $y \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是滤子的向上封闭公理（结构字段）：由 $x \in \mathcal{F}$ 与 $x \subseteq y$ 直接得 $y \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_of_superset {α : Type*} {f : Filter α} {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U009" data-source="univ_mem' L113">
+<header><span class="badge">定理 1.9</span><h4>含每个元素的集合属于滤子</h4><a class="anchor" href="#U009">#U009</a></header>
+<div class="statement"><p>设 $s$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若对每个 $a \in \alpha$ 都有 $a \in s$（即 $s$ 是全集），则 $s \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U007，全集 $\alpha \in \mathcal{F}$。<br>由假设，$s$ 含每个元素，故 $\alpha \subseteq s$。<br>由向上封闭（U008）得 $s \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.univ_mem' {α : Type*} {f : Filter α} {s : Set α} (h : ∀ a, a ∈ s) : s ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U010" data-source="inter_mem L116">
+<header><span class="badge">定理 1.10</span><h4>属于滤子的两集合之交属于滤子</h4><a class="anchor" href="#U010">#U010</a></header>
+<div class="statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $s \in \mathcal{F}$ 且 $t \in \mathcal{F}$，则 $s \cap t \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是滤子的二元交封闭公理（结构字段）：由 $s \in \mathcal{F}$ 与 $t \in \mathcal{F}$ 直接得 $s \cap t \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.inter_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (ht : t ∈ f) : s ∩ t ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U011" data-source="mp_mem L119">
+<header><span class="badge">定理 1.11</span><h4>由蕴含集属于滤子推出结论集属于滤子</h4><a class="anchor" href="#U011">#U011</a></header>
+<div class="statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>若 $s \in \mathcal{F}$ 且集合 $\{x \mid x \in s \to x \in t\}$ 属于 $\mathcal{F}$，则 $t \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>记 $u = \{x \mid x \in s \to x \in t\}$。<br>由 $s \in \mathcal{F}$、$u \in \mathcal{F}$ 与交封闭（U010）得 $s \cap u \in \mathcal{F}$。<br>而 $s \cap u \subseteq t$：若 $x \in s$ 且 $x \in u$，则 $x \in s$ 且由 $x \in s \to x \in t$ 得 $x \in t$。<br>再由向上封闭（U008）得 $t \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mp_mem {α : Type*} {f : Filter α} {s t : Set α} (hs : s ∈ f) (h : { x | x ∈ s → x ∈ t } ∈ f) : t ∈ f</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U012" data-source="copy L123">
+<header><span class="badge">定义 1.12</span><h4>改写滤子的集合族</h4><a class="anchor" href="#U012">#U012</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$S$ 为 $\alpha$ 的子集族，且对每个子集 $s$ 有 $s \in S \iff s \in \mathcal{F}$。<br>则由这些数据可构造 $\alpha$ 上的滤子 $\mathrm{copy}(\mathcal{F}, S)$，其底层集合族恰为 $S$：含全集、向上封闭、二元交封闭三条证明都由等价关系从 $\mathcal{F}$ 的相应公理搬运得到。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>集合族取 $S$。<br>含全集：由等价关系（取 $s = \alpha$）与 $\alpha \in \mathcal{F}$ 得 $\alpha \in S$。<br>向上封闭：设 $x \in S$ 且 $x \subseteq y$；由等价得 $x \in \mathcal{F}$，由 $\mathcal{F}$ 的向上封闭得 $y \in \mathcal{F}$，再由等价得 $y \in S$。<br>交封闭：设 $x, y \in S$；由等价得 $x, y \in \mathcal{F}$，故 $x \cap y \in \mathcal{F}$，再由等价得 $x \cap y \in S$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.copy {α : Type*} (f : Filter α) (S : Set (Set α)) (hmem : ∀ s, s ∈ S ↔ s ∈ f) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U013" data-source="mem_copy L129">
+<header><span class="badge">定理 1.13</span><h4>改写后滤子的属于判据</h4><a class="anchor" href="#U013">#U013</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为滤子，$S$ 为子集族，$h$ 是 $S$ 与 $\mathcal{F}$ 的集合族逐点等价的证明。<br>则对子集 $s$，$s \in \mathrm{copy}(\mathcal{F}, S, h)$ 当且仅当 $s \in S$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按改写滤子的定义，其集合族就是 $S$；故 $s \in \mathrm{copy}(\mathcal{F}, S, h) \iff s \in S$ 按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_copy {α : Type*} {f : Filter α} {s : Set α} {S : Set (Set α)} {hmem : ∀ s, s ∈ S ↔ s ∈ f} : s ∈ Filter.copy f S hmem ↔ s ∈ S</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U014" data-source="comk L134">
+<header><span class="badge">定义 1.14</span><h4>由并封闭性质构造滤子</h4><a class="anchor" href="#U014">#U014</a></header>
+<div class="statement"><p>设 $p$ 是 $\alpha$ 的子集上的性质，且满足：$p(\emptyset)$；向下封闭（若 $p(t)$ 且 $s \subseteq t$，则 $p(s)$）；二元并封闭（若 $p(s)$ 且 $p(t)$，则 $p(s \cup t)$）。<br>则存在 $\alpha$ 上的滤子 $\mathrm{comk}(p)$，其集合族为 $\{s \mid p(s^{\mathrm{c}})\}$：子集 $s$ 属于该滤子当且仅当 $s$ 的补集满足 $p$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>取集合族 $\{s \mid p(s^{\mathrm{c}})\}$。<br>含全集：全集的补是空集，由 $p(\emptyset)$ 成立。<br>向上封闭：若 $x^{\mathrm{c}}$ 满足 $p$ 且 $x \subseteq y$，则 $y^{\mathrm{c}} \subseteq x^{\mathrm{c}}$，由向下封闭得 $p(y^{\mathrm{c}})$。<br>交封闭：若 $x^{\mathrm{c}}, y^{\mathrm{c}}$ 满足 $p$，则 $(x \cap y)^{\mathrm{c}} = x^{\mathrm{c}} \cup y^{\mathrm{c}}$，由并封闭得 $p((x \cap y)^{\mathrm{c}})$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.comk {α : Type*} (p : Set α → Prop) (he : p ∅) (hmono : ∀ t, p t → ∀ s ⊆ t, p s) (hunion : ∀ s, p s → ∀ t, p t → p (s ∪ t)) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-lemma" id="U015" data-source="mem_comk L142">
+<header><span class="badge">引理 1.15</span><h4>comk 构造的属于判据</h4><a class="anchor" href="#U015">#U015</a></header>
+<div class="statement"><p>设 $p$ 与三条假设如滤子构造 comk 所要求。<br>则对任意子集 $s$，$s \in \mathrm{comk}(p)$ 当且仅当 $p(s^{\mathrm{c}})$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按 comk 的定义，其集合族是 $\{s \mid p(s^{\mathrm{c}})\}$，故属于关系按定义为 $p(s^{\mathrm{c}})$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>lemma Filter.mem_comk {α : Type*} {p : Set α → Prop} {he hmono hunion s} : s ∈ Filter.comk p he hmono hunion ↔ p sᶜ</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S2"><h2>B · 主滤子与纯滤子</h2>
+<article class="block block-definition" id="U016" data-source="principal L147">
+<header><span class="badge">定义 2.1</span><h4>主滤子：给定集合的所有超集</h4><a class="anchor" href="#U016">#U016</a></header>
+<div class="statement"><p>设 $s$ 为 $\alpha$ 的子集。<br>$s$ 的主滤子 $\mathrm{principal}(s)$（记作 $\mathcal{P}_s$）以 $s$ 的所有超集为集合族：子集 $t$ 属于 $\mathcal{P}_s$ 当且仅当 $s \subseteq t$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>取集合族 $\{t \mid s \subseteq t\}$。<br>含全集：$s \subseteq \alpha$。<br>向上封闭：$s \subseteq x$ 且 $x \subseteq y$ 给出 $s \subseteq y$。<br>交封闭：$s \subseteq x$ 与 $s \subseteq y$ 给出 $s \subseteq x \cap y$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.principal {α : Type*} (s : Set α) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U017" data-source="mem_principal L156">
+<header><span class="badge">定理 2.2</span><h4>主滤子的属于判据</h4><a class="anchor" href="#U017">#U017</a></header>
+<div class="statement"><p>设 $s, t$ 为 $\alpha$ 的子集。<br>则 $s \in \mathcal{P}_t$ 当且仅当 $t \subseteq s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按主滤子的定义，$\mathcal{P}_t$ 的集合族是 $\{s \mid t \subseteq s\}$，故 $s \in \mathcal{P}_t \iff t \subseteq s$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_principal {α : Type*} {s t : Set α} : s ∈ 𝓟 t ↔ t ⊆ s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U018" data-source="instPure L160">
+<header><span class="badge">定理 2.3</span><h4>纯滤子：含给定元素的所有集合</h4><a class="anchor" href="#U018">#U018</a></header>
+<div class="statement"><p>$\alpha$ 上的滤子族带有纯运算：对 $x \in \alpha$，$\mathrm{pure}(x)$ 是以所有含 $x$ 的子集为集合族的滤子，即对子集 $s$ 有 $s \in \mathrm{pure}(x) \iff x \in s$。<br>它由主滤子 $\mathcal{P}_{\{x\}}$ 的集合族等价改写成 $\{s \mid x \in s\}$ 得到。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>因为 $\{x\} \subseteq s \iff x \in s$，集合族 $\{s \mid x \in s\}$ 与主滤子 $\mathcal{P}_{\{x\}}$ 的集合族逐点等价；由改写滤子（U012）的构造，含全集、向上封闭、交封闭由主滤子的三条公理搬运。<br>按定义 $s \in \mathrm{pure}(x) \iff x \in s$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instPure {α : Type*} : Pure Filter</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U019" data-source="mem_pure L164">
+<header><span class="badge">定理 2.4</span><h4>纯滤子的属于判据</h4><a class="anchor" href="#U019">#U019</a></header>
+<div class="statement"><p>对 $a \in \alpha$ 与子集 $s$，$s \in \mathrm{pure}(a)$ 当且仅当 $a \in s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按纯运算的定义，$\mathrm{pure}(a)$ 的集合族是 $\{s \mid a \in s\}$，故 $s \in \mathrm{pure}(a) \iff a \in s$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_pure {α : Type*} {a : α} {s : Set α} : s ∈ (pure a : Filter α) ↔ a ∈ s</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S3"><h2>C · 核、并、序与格运算</h2>
+<article class="block block-definition" id="U020" data-source="ker L168">
+<header><span class="badge">定义 3.1</span><h4>滤子的核</h4><a class="anchor" href="#U020">#U020</a></header>
+<div class="statement"><p>滤子 $\mathcal{F}$ 的核定义为它所有集合的交：$\ker \mathcal{F} = \bigcap_{s \in \mathcal{F}} s$，即 $\bigcap \mathcal{F}.sets$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：取滤子所有集合的交集。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.ker {α : Type*} (f : Filter α) : Set α</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U021" data-source="join L171">
+<header><span class="badge">定义 3.2</span><h4>滤子的滤子的并</h4><a class="anchor" href="#U021">#U021</a></header>
+<div class="statement"><p>设 $\mathcal{J}$ 是 $\alpha$ 上滤子的滤子（即 $\mathcal{J}$ 是滤子空间 $\mathrm{Filter}(\alpha)$ 上的滤子）。<br>并 $\mathrm{join}(\mathcal{J})$ 是 $\alpha$ 上的滤子，其集合族为 $\{s \mid \{t \mid s \in t\} \in \mathcal{J}\}$：$s$ 属于并当且仅当“含 $s$ 的滤子全体”属于 $\mathcal{J}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：对每个滤子 $t$ 都有 $\alpha \in t$，故 $\{t \mid \alpha \in t\}$ 是滤子空间的全集，属于 $\mathcal{J}$。<br>向上封闭：若 $s \in \mathrm{join}(\mathcal{J})$ 且 $s \subseteq s'$，则 $A = \{t \mid s \in t\} \in \mathcal{J}$；对 $t \in A$ 有 $s \in t$，由 $t$ 的向上封闭得 $s' \in t$，故 $A \subseteq \{t \mid s' \in t\}$，再由 $\mathcal{J}$ 的向上封闭得 $\{t \mid s' \in t\} \in \mathcal{J}$。<br>交封闭：若 $\{t \mid s \in t\} \in \mathcal{J}$ 且 $\{t \mid s' \in t\} \in \mathcal{J}$，则它们的交 $\{t \mid s \in t \wedge s' \in t\}$ 属于 $\mathcal{J}$；而 $s, s' \in t$ 给出 $s \cap s' \in t$，故由 $\mathcal{J}$ 的向上封闭得 $\{t \mid s \cap s' \in t\} \in \mathcal{J}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.join {α : Type*} (f : Filter (Filter α)) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U022" data-source="mem_join L178">
+<header><span class="badge">定理 3.3</span><h4>并滤子的属于判据</h4><a class="anchor" href="#U022">#U022</a></header>
+<div class="statement"><p>设 $s$ 为 $\alpha$ 的子集，$\mathcal{J}$ 为滤子空间上的滤子。<br>则 $s \in \mathrm{join}(\mathcal{J})$ 当且仅当 $\{t \mid s \in t\} \in \mathcal{J}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按并滤子的定义，其集合族是 $\{s \mid \{t \mid s \in t\} \in \mathcal{J}\}$，故属于关系按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_join {α : Type*} {s : Set α} {f : Filter (Filter α)} : s ∈ Filter.join f ↔ { t | s ∈ t } ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U023" data-source="instPartialOrder L181">
+<header><span class="badge">定理 3.4</span><h4>滤子上的偏序：反包含</h4><a class="anchor" href="#U023">#U023</a></header>
+<div class="statement"><p>$\alpha$ 上的滤子族带有偏序 $\le$，定义为：$\mathcal{F} \le \mathcal{G}$ 当且仅当 $\mathcal{G}$ 的每个集合都属于 $\mathcal{F}$（即集合族方向的反包含 $\mathcal{G}.sets \subseteq \mathcal{F}.sets$）。<br>此关系自反、传递且反对称。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义 $\mathcal{F} \le \mathcal{G}$ 为 $\forall U \subseteq \alpha,\ U \in \mathcal{G} \to U \in \mathcal{F}$。<br>自反性：若 $U \in \mathcal{F}$ 则 $U \in \mathcal{F}$。<br>传递性：若 $\mathcal{F} \le \mathcal{G}$ 且 $\mathcal{G} \le \mathcal{H}$，则对 $U \in \mathcal{H}$ 有 $U \in \mathcal{G}$，进而 $U \in \mathcal{F}$。<br>反对称性：若 $\mathcal{F} \le \mathcal{G}$ 且 $\mathcal{G} \le \mathcal{F}$，则两集合族互相包含，由集合外延性两集合族相等，再由滤子由集合族决定（U002）得 $\mathcal{F} = \mathcal{G}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instPartialOrder {α : Type*} : PartialOrder (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U024" data-source="le_def L187">
+<header><span class="badge">定理 3.5</span><h4>偏序关系的展开</h4><a class="anchor" href="#U024">#U024</a></header>
+<div class="statement"><p>对滤子 $\mathcal{F}, \mathcal{G}$，$\mathcal{F} \le \mathcal{G}$ 当且仅当对每个子集 $x$，$x \in \mathcal{G}$ 蕴含 $x \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按滤子偏序实例的定义，$\mathcal{F} \le \mathcal{G}$ 就是 $\forall x,\ x \in \mathcal{G} \to x \in \mathcal{F}$，故按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.le_def {α : Type*} {f g : Filter α} : f ≤ g ↔ ∀ x ∈ g, x ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U025" data-source="instSupSet L190">
+<header><span class="badge">定理 3.6</span><h4>一族滤子的上确界</h4><a class="anchor" href="#U025">#U025</a></header>
+<div class="statement"><p>设 $S$ 为 $\alpha$ 上滤子的集合（滤子族）。<br>$S$ 的上确界 $\bigvee S$ 定义为 $\mathrm{join}(\mathcal{P}_S)$，其中 $\mathcal{P}_S$ 是以 $S$ 为主集合、在滤子空间上的主滤子。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：上确界运算取 $\bigvee S = \mathrm{join}(\mathcal{P}_S)$；其成员判据见下一条。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instSupSet {α : Type*} : SupSet (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U026" data-source="mem_sSup L193">
+<header><span class="badge">定理 3.7</span><h4>一族滤子的上确界之属于判据</h4><a class="anchor" href="#U026">#U026</a></header>
+<div class="statement"><p>设 $s$ 为子集，$S$ 为 $\alpha$ 上滤子的集合。<br>则 $s \in \bigvee S$ 当且仅当对每个 $\mathcal{F} \in S$ 有 $s \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>展开 $\bigvee S = \mathrm{join}(\mathcal{P}_S)$：$s \in \mathrm{join}(\mathcal{P}_S) \iff \{t \mid s \in t\} \in \mathcal{P}_S \iff S \subseteq \{t \mid s \in t\} \iff \forall t \in S,\ s \in t$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_sSup {α : Type*} {s : Set α} {S : Set (Filter α)} : s ∈ sSup S ↔ ∀ f ∈ S, s ∈ f</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U027" data-source="sInf L199">
+<header><span class="badge">定义 3.8</span><h4>一族滤子的下确界</h4><a class="anchor" href="#U027">#U027</a></header>
+<div class="statement"><p>设 $s$ 为 $\alpha$ 上滤子的集合。<br>其下确界 $\bigwedge s$ 定义为所有下界组成的滤子族的上确界：$\bigwedge s = \bigvee \{\mathcal{F} \mid \forall \mathcal{G} \in s,\ \mathcal{F} \le \mathcal{G}\}$。<br>该定义被标记为不可约，以免在类型合一过程中被展开。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：取 $s$ 的所有下界（即满足 $\mathcal{F} \le \mathcal{G}$ 对一切 $\mathcal{G} \in s$ 的滤子 $\mathcal{F}$）所成的集合，再取其上确界。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.sInf {α : Type*} (s : Set (Filter α)) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U028" data-source="instInfSet L201">
+<header><span class="badge">定理 3.9</span><h4>滤子族的任意交运算</h4><a class="anchor" href="#U028">#U028</a></header>
+<div class="statement"><p>$\alpha$ 上的滤子族带有任意交运算：对滤子族 $s$，$\bigwedge s$ 由上述下界构造定义（先取 $s$ 的所有下界，再取上确界）。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：把任意交运算的字段指定为上述下确界构造。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instInfSet {α : Type*} : InfSet (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U029" data-source="sSup_lowerBounds L204">
+<header><span class="badge">定理 3.10</span><h4>下界族的上确界等于下确界</h4><a class="anchor" href="#U029">#U029</a></header>
+<div class="statement"><p>设 $s$ 为 $\alpha$ 上滤子的集合，$\mathrm{lowerBounds}(s)$ 表示 $s$ 的所有下界之集。<br>则 $\bigvee \mathrm{lowerBounds}(s) = \bigwedge s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按 $\bigwedge s$ 的定义，$\bigwedge s$ 就是 $\bigvee \mathrm{lowerBounds}(s)$；故等式按定义成立。<br>形式化中展开下确界的定义即得两边相同。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected theorem Filter.sSup_lowerBounds {α : Type*} (s : Set (Filter α)) : sSup (lowerBounds s) = sInf s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U030" data-source="instTop L207">
+<header><span class="badge">定理 3.11</span><h4>滤子族的最大元（全子集滤子）</h4><a class="anchor" href="#U030">#U030</a></header>
+<div class="statement"><p>$\alpha$ 上的滤子族有最大元 $\top$：对子集 $s$，$s \in \top$ 当且仅当 $s$ 含每个元素（即 $s = \alpha$）。<br>构造上，$\top$ 是 $\bigvee \{\mathrm{pure}(x) \mid x \in \alpha\}$ 的集合族的等价改写：由任意并的成员判据，$s \in \bigvee\{\mathrm{pure}(x)\} \iff \forall x,\ x \in s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>考虑滤子空间中的族 $\{\mathrm{pure}(x) \mid x \in \alpha\}$，取其上确界。<br>由任意并的成员判据（U026），$s \in \bigvee\{\mathrm{pure}(x)\} \iff \forall x,\ s \in \mathrm{pure}(x) \iff \forall x,\ x \in s$。<br>把集合族改写为 $\{s \mid \forall x,\ x \in s\}$，等价性由上述判据验证；再用改写滤子（U012）的构造搬运三条公理，得到最大元 $\top$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instTop {α : Type*} : Top (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U031" data-source="mem_top_iff_forall L210">
+<header><span class="badge">定理 3.12</span><h4>最大元的属于判据（逐点形式）</h4><a class="anchor" href="#U031">#U031</a></header>
+<div class="statement"><p>对子集 $s$，$s \in \top$ 当且仅当对每个 $x \in \alpha$ 有 $x \in s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按最大元的构造，其集合族是 $\{s \mid \forall x,\ x \in s\}$，故按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_top_iff_forall {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ ∀ x, x ∈ s</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U032" data-source="mem_top L214">
+<header><span class="badge">定理 3.13</span><h4>最大元的属于判据（等于全集）</h4><a class="anchor" href="#U032">#U032</a></header>
+<div class="statement"><p>对子集 $s$，$s \in \top$ 当且仅当 $s = \alpha$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由 U031，$s \in \top \iff \forall x,\ x \in s$；由集合外延性，$\forall x,\ x \in s \iff s = \alpha$。<br>合起来得 $s \in \top \iff s = \alpha$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_top {α : Type*} {s : Set α} : s ∈ (⊤ : Filter α) ↔ s = univ</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U033" data-source="instBot L217">
+<header><span class="badge">定理 3.14</span><h4>滤子族的最小元（全子集滤子）</h4><a class="anchor" href="#U033">#U033</a></header>
+<div class="statement"><p>$\alpha$ 上的滤子族有最小元 $\bot$：每个子集都属于 $\bot$，即其集合族为全体子集。<br>构造上，$\bot$ 是空族的上确界 $\bigvee \emptyset$ 的集合族（它同样是全体子集）的等价改写。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>空族的上确界 $\bigvee \emptyset$：由任意并的成员判据（U026），$s \in \bigvee \emptyset \iff \forall \mathcal{F} \in \emptyset,\ s \in \mathcal{F}$，右边恒真，故集合族为全体子集；把它改写为全集作为集合族，等价性恒真，再搬运三条公理，得 $\bot$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instBot {α : Type*} : Bot (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U034" data-source="mem_bot L221">
+<header><span class="badge">定理 3.15</span><h4>最小元的属于判据</h4><a class="anchor" href="#U034">#U034</a></header>
+<div class="statement"><p>对每个子集 $s$，$s \in \bot$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按最小元的构造，其集合族是全集，故对每个子集 $s$ 有 $s \in \bot$，由真命题的构造直接给出证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_bot {α : Type*} {s : Set α} : s ∈ (⊥ : Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U035" data-source="instInf L226">
+<header><span class="badge">定理 3.16</span><h4>两滤子的交（由集合交生成）</h4><a class="anchor" href="#U035">#U035</a></header>
+<div class="statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>其交 $\mathcal{F} \sqcap \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid \exists a \in \mathcal{F},\ \exists b \in \mathcal{G},\ s = a \cap b\}$：$s$ 属于交滤子当且仅当 $s$ 是某个 $\mathcal{F}$-集合与某个 $\mathcal{G}$-集合的交。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：$\alpha = \alpha \cap \alpha$，且 $\alpha \in \mathcal{F}$、$\alpha \in \mathcal{G}$。<br>向上封闭：若 $x = a \cap b$（$a \in \mathcal{F}$，$b \in \mathcal{G}$）且 $x \subseteq y$，取 $a \cup y \in \mathcal{F}$ 与 $b \cup y \in \mathcal{G}$；由分配律 $(a \cup y) \cap (b \cup y) = (a \cap b) \cup y = y$（因 $a \cap b \subseteq y$），故 $y$ 属于集合族。<br>交封闭：若 $x = a \cap b$ 与 $y = c \cap d$，则 $x \cap y = (a \cap c) \cap (b \cap d)$，且 $a \cap c \in \mathcal{F}$、$b \cap d \in \mathcal{G}$，故 $x \cap y$ 属于集合族。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instInf {α : Type*} : Min (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U036" data-source="instSup L241">
+<header><span class="badge">定理 3.17</span><h4>两滤子的并（共同集合）</h4><a class="anchor" href="#U036">#U036</a></header>
+<div class="statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>其并 $\mathcal{F} \sqcup \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid s \in \mathcal{F} \wedge s \in \mathcal{G}\}$：$s$ 属于并滤子当且仅当 $s$ 同时属于 $\mathcal{F}$ 与 $\mathcal{G}$。<br>构造上它是 $\bigvee\{\mathcal{F}, \mathcal{G}\}$ 的集合族的等价改写。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>由上确界的成员判据（U026），$s \in \bigvee\{\mathcal{F}, \mathcal{G}\} \iff s \in \mathcal{F} \wedge s \in \mathcal{G}$。<br>以 $\{s \mid s \in \mathcal{F} \wedge s \in \mathcal{G}\}$ 为集合族改写，三条公理由 $\mathcal{F}$ 与 $\mathcal{G}$ 的公理分别验证并经等价搬运。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instSup {α : Type*} : Max (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U037" data-source="instSDiff L246">
+<header><span class="badge">定理 3.18</span><h4>两滤子的相对补</h4><a class="anchor" href="#U037">#U037</a></header>
+<div class="statement"><p>设 $\mathcal{F}, \mathcal{G}$ 为 $\alpha$ 上的滤子。<br>相对补 $\mathcal{F} \setminus \mathcal{G}$ 是 $\alpha$ 上的滤子，集合族为 $\{s \mid \forall t \in \mathcal{G},\ s \subseteq t \to t \in \mathcal{F}\}$：$s$ 属于 $\mathcal{F} \setminus \mathcal{G}$ 当且仅当对 $\mathcal{G}$ 的每个集合 $t$，只要 $s \subseteq t$ 就有 $t \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：对 $t \in \mathcal{G}$，若 $\alpha \subseteq t$ 则 $t = \alpha$，而 $\alpha \in \mathcal{F}$。<br>向上封闭：若 $s \in \mathcal{F} \setminus \mathcal{G}$ 且 $s \subseteq s'$，则对 $t \in \mathcal{G}$ 有 $s' \subseteq t \Rightarrow s \subseteq t \Rightarrow t \in \mathcal{F}$。<br>交封闭：设 $s, s' \in \mathcal{F} \setminus \mathcal{G}$，$t \in \mathcal{G}$ 且 $s \cap s' \subseteq t$；则 $t = (s \cap s') \cup t = (s \cup t) \cap (s' \cup t)$。<br>由 $t \subseteq s \cup t$ 与 $\mathcal{G}$ 的向上封闭得 $s \cup t \in \mathcal{G}$；再由 $s \subseteq s \cup t$ 与 $s \in \mathcal{F} \setminus \mathcal{G}$ 的定义得 $s \cup t \in \mathcal{F}$，同理 $s' \cup t \in \mathcal{F}$；由 $\mathcal{F}$ 的交封闭得 $(s \cup t) \cap (s' \cup t) = t \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instSDiff {α : Type*} : SDiff (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U038" data-source="instHNot L259">
+<header><span class="badge">定理 3.19</span><h4>滤子的 Heyting 否定</h4><a class="anchor" href="#U038">#U038</a></header>
+<div class="statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，其 Heyting 否定（余 Heyting 否定）定义为 $\neg \mathcal{F} = \mathcal{P}_{(\ker \mathcal{F})^{\mathrm{c}}}$：以核的补集为主集合的主滤子。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：取核 $\ker \mathcal{F}$，再取其余集的主滤子。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instHNot {α : Type*} : HNot (Filter α)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U039" data-source="mem_sdiff L262">
+<header><span class="badge">定理 3.20</span><h4>相对补的属于判据</h4><a class="anchor" href="#U039">#U039</a></header>
+<div class="statement"><p>对滤子 $\mathcal{F}, \mathcal{G}$ 与子集 $s$，$s \in \mathcal{F} \setminus \mathcal{G}$ 当且仅当对每个 $t \in \mathcal{G}$，若 $s \subseteq t$ 则 $t \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按相对补滤子的定义，其集合族是 $\{s \mid \forall t \in \mathcal{G},\ s \subseteq t \to t \in \mathcal{F}\}$，故属于关系按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.mem_sdiff {α : Type*} {f g : Filter α} {s : Set α} : s ∈ f \ g ↔ ∀ t ∈ g, s ⊆ t → t ∈ f</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U040" data-source="hnot_def L264">
+<header><span class="badge">定理 3.21</span><h4>否定的展开式</h4><a class="anchor" href="#U040">#U040</a></header>
+<div class="statement"><p>对滤子 $\mathcal{F}$，$\neg \mathcal{F} = \mathcal{P}_{(\ker \mathcal{F})^{\mathrm{c}}}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按 Heyting 否定的定义，$\neg \mathcal{F}$ 就是核的补集的主滤子；故等式按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected theorem Filter.hnot_def {α : Type*} {f : Filter α} : ￢f = 𝓟 f.kerᶜ</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S4"><h2>D · 非平凡性、最终与频繁</h2>
+<article class="block block-definition" id="U041" data-source="NeBot L270">
+<header><span class="badge">定义 4.1</span><h4>非平凡滤子类</h4><a class="anchor" href="#U041">#U041</a></header>
+<div class="statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，命题 $\mathrm{NeBot}(\mathcal{F})$ 说 $\mathcal{F}$ 是非平凡滤子，定义为 $\mathcal{F} \ne \bot$。<br>它是一个类，由一个字段组成：$\mathcal{F} \ne \bot$（等价地，空集不属于 $\mathcal{F}$）。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>这是类的定义：字段为 $\mathcal{F} \ne \bot$。<br>定义本身无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>class Filter.NeBot {α : Type*} (f : Filter α) : Prop where
+  ne' : f ≠ ⊥</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U042" data-source="neBot_iff L275">
+<header><span class="badge">定理 4.2</span><h4>非平凡性的等价刻画</h4><a class="anchor" href="#U042">#U042</a></header>
+<div class="statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$，$\mathrm{NeBot}(\mathcal{F})$ 当且仅当 $\mathcal{F} \ne \bot$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>若 $\mathrm{NeBot}(\mathcal{F})$，取其字段得 $\mathcal{F} \ne \bot$。<br>反之，若 $\mathcal{F} \ne \bot$，以该证明作为字段构造 $\mathrm{NeBot}(\mathcal{F})$。<br>两个方向合起来得等价。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.neBot_iff {α : Type*} {f : Filter α} : Filter.NeBot f ↔ f ≠ ⊥</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U043" data-source="Eventually L280">
+<header><span class="badge">定义 4.3</span><h4>最终成立（eventually）</h4><a class="anchor" href="#U043">#U043</a></header>
+<div class="statement"><p>设 $p$ 是 $\alpha$ 上的谓词，$\mathcal{F}$ 是 $\alpha$ 上的滤子。<br>命题“$p$ 沿 $\mathcal{F}$ 最终成立”，记作 $\forall^{\mathcal{F}} x,\ p(x)$，定义为集合 $\{x \mid p(x)\}$ 属于 $\mathcal{F}$：$\forall^{\mathcal{F}} x,\ p(x) \iff \{x \mid p(x)\} \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：最终成立就是把真值集 $\{x \mid p(x)\}$ 送进滤子 $\mathcal{F}$。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.Eventually {α : Type*} (p : α → Prop) (f : Filter α) : Prop</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U044" data-source="Frequently L288">
+<header><span class="badge">定义 4.4</span><h4>频繁成立（frequently）</h4><a class="anchor" href="#U044">#U044</a></header>
+<div class="statement"><p>设 $p$ 是 $\alpha$ 上的谓词，$\mathcal{F}$ 是 $\alpha$ 上的滤子。<br>命题“$p$ 沿 $\mathcal{F}$ 频繁成立”，记作 $\exists^{\mathcal{F}} x,\ p(x)$，定义为并非最终所有点都不满足 $p$：$\exists^{\mathcal{F}} x,\ p(x) \iff \neg\,\forall^{\mathcal{F}} x,\ \neg p(x)$；等价地，$\{x \mid \neg p(x)\} \notin \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：频繁成立是“最终不成立”的否定；按最终成立的定义，即 $\neg(\{x \mid \neg p(x)\} \in \mathcal{F})$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.Frequently {α : Type*} (p : α → Prop) (f : Filter α) : Prop</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U045" data-source="EventuallyEq L296">
+<header><span class="badge">定义 4.5</span><h4>最终相等（函数）</h4><a class="anchor" href="#U045">#U045</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$f, g : \alpha \to \beta$ 为函数。<br>称 $f$ 与 $g$ 沿 $\mathcal{F}$ 最终相等，记作 $f =^{\mathcal{F}} g$，定义为集合 $\{x \mid f(x) = g(x)\}$ 属于 $\mathcal{F}$，即 $\forall^{\mathcal{F}} x,\ f(x) = g(x)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：最终相等即谓词 $x \mapsto (f(x) = g(x))$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.EventuallyEq {α β : Type*} (l : Filter α) (f g : α → β) : Prop</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U046" data-source="EventuallyLE L301">
+<header><span class="badge">定义 4.6</span><h4>最终不超过（函数）</h4><a class="anchor" href="#U046">#U046</a></header>
+<div class="statement"><p>设 $\beta$ 带有二元关系 $\le$，$\mathcal{F}$ 为 $\alpha$ 上的滤子，$f, g : \alpha \to \beta$。<br>称 $f$ 沿 $\mathcal{F}$ 最终不超过 $g$，记作 $f \le^{\mathcal{F}} g$，定义为 $\{x \mid f(x) \le g(x)\} \in \mathcal{F}$，即 $\forall^{\mathcal{F}} x,\ f(x) \le g(x)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：最终不超过即谓词 $x \mapsto (f(x) \le g(x))$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>@[to_dual self (reorder := f g)] def Filter.EventuallyLE {α β : Type*} [LE β] (l : Filter α) (f g : α → β) : Prop</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U047" data-source="EventuallyEqSet L309">
+<header><span class="badge">定义 4.7</span><h4>最终相等（集合）</h4><a class="anchor" href="#U047">#U047</a></header>
+<div class="statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $s$ 与 $t$ 沿 $\mathcal{F}$ 最终相等，定义为集合 $\{x \mid (x \in s \leftrightarrow x \in t)\}$ 属于 $\mathcal{F}$；即把示性谓词 $x \mapsto x \in s$ 与 $x \mapsto x \in t$ 视为函数后的最终相等。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：最终相等是函数情形沿同一滤子应用于示性谓词 $x \mapsto x \in s$ 与 $x \mapsto x \in t$。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.EventuallyEqSet {α : Type*} (l : Filter α) (s t : Set α) : Prop</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U048" data-source="EventuallySubset L317">
+<header><span class="badge">定义 4.8</span><h4>最终包含（集合）</h4><a class="anchor" href="#U048">#U048</a></header>
+<div class="statement"><p>设 $s, t$ 为 $\alpha$ 的子集，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $s$ 沿 $\mathcal{F}$ 最终包含于 $t$，定义为集合 $\{x \mid x \in s \to x \in t\}$ 属于 $\mathcal{F}$；即示性谓词 $x \mapsto x \in s$ 沿 $\mathcal{F}$ 最终不超过 $x \mapsto x \in t$（命题之间的序取蕴含）。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：最终包含是最终不超过在示性谓词上的实例，命题之间的 $\le$ 就是蕴含。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.EventuallySubset {α : Type*} (l : Filter α) (s t : Set α) : Prop</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S5"><h2>E · 前推、收敛、拉回与积</h2>
+<article class="block block-definition" id="U049" data-source="map L412">
+<header><span class="badge">定义 5.1</span><h4>滤子的前推</h4><a class="anchor" href="#U049">#U049</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$m : \alpha \to \beta$。<br>$\mathcal{F}$ 沿 $m$ 的前推（像滤子）$m_*\mathcal{F}$ 是 $\beta$ 上的滤子，其集合族为 $\{s \mid m^{-1}(s) \in \mathcal{F}\}$：$\beta$ 的子集 $s$ 属于前推滤子当且仅当 $m^{-1}(s)$ 属于 $\mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：$m^{-1}(\beta) = \alpha \in \mathcal{F}$。<br>向上封闭：若 $m^{-1}(x) \in \mathcal{F}$ 且 $x \subseteq y$，则 $m^{-1}(x) \subseteq m^{-1}(y)$，故由 $\mathcal{F}$ 的向上封闭得 $m^{-1}(y) \in \mathcal{F}$。<br>交封闭：$m^{-1}(x \cap y) = m^{-1}(x) \cap m^{-1}(y)$，由 $m^{-1}(x), m^{-1}(y) \in \mathcal{F}$ 及 $\mathcal{F}$ 的交封闭得 $m^{-1}(x \cap y) \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.map {α β : Type*} (m : α → β) (f : Filter α) : Filter β</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U050" data-source="Tendsto L421">
+<header><span class="badge">定义 5.2</span><h4>沿滤子收敛（Tendsto）</h4><a class="anchor" href="#U050">#U050</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子，$f : \alpha \to \beta$。<br>命题 $\mathrm{Tendsto}(f, \mathcal{F}, \mathcal{G})$（$f$ 沿 $\mathcal{F}$ 收敛到 $\mathcal{G}$）定义为前推滤子满足 $f_*\mathcal{F} \le \mathcal{G}$；按偏序的展开，这等价于：对每个 $t \in \mathcal{G}$ 有 $f^{-1}(t) \in \mathcal{F}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：收敛是前推与目标滤子之间的序关系 $f_*\mathcal{F} \le \mathcal{G}$。<br>由滤子偏序的展开（U024），它等价于对每个 $t \in \mathcal{G}$ 有 $f^{-1}(t) \in \mathcal{F}$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.Tendsto {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U051" data-source="comap L432">
+<header><span class="badge">定义 5.3</span><h4>滤子的拉回</h4><a class="anchor" href="#U051">#U051</a></header>
+<div class="statement"><p>设 $m : \alpha \to \beta$，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>拉回 $m^*\mathcal{G}$ 是 $\alpha$ 上的滤子，其集合族为 $\{s \mid \exists t \in \mathcal{G},\ m^{-1}(t) \subseteq s\}$：$s$ 属于拉回滤子当且仅当存在 $\mathcal{G}$ 中的集合 $t$，使 $m^{-1}(t) \subseteq s$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：取 $t = \beta \in \mathcal{G}$，则 $m^{-1}(\beta) = \alpha \subseteq \alpha$。<br>向上封闭：若 $m^{-1}(t) \subseteq s$ 且 $s \subseteq s'$，则 $m^{-1}(t) \subseteq s'$，取同一 $t$。<br>交封闭：若 $m^{-1}(a) \subseteq s$ 与 $m^{-1}(b) \subseteq s'$ 分别由 $a, b \in \mathcal{G}$ 见证，则 $a \cap b \in \mathcal{G}$ 且 $m^{-1}(a \cap b) = m^{-1}(a) \cap m^{-1}(b) \subseteq s \cap s'$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.comap {α β : Type*} (m : α → β) (f : Filter β) : Filter α</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U052" data-source="coprod L440">
+<header><span class="badge">定义 5.4</span><h4>两滤子的余积</h4><a class="anchor" href="#U052">#U052</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>余积 $\mathcal{F} \oplus \mathcal{G}$ 是 $\alpha \times \beta$ 上的滤子，定义为两个坐标投影拉回的上确界：$\mathcal{F} \oplus \mathcal{G} = (\pi_1^*\mathcal{F}) \vee (\pi_2^*\mathcal{G})$，其中 $\pi_1 : \alpha \times \beta \to \alpha$ 与 $\pi_2 : \alpha \times \beta \to \beta$ 为坐标投影。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：取第一坐标投影的拉回与第二坐标投影的拉回，再取上确界。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.coprod {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U053" data-source="instSProd L445">
+<header><span class="badge">定理 5.5</span><h4>两滤子的积</h4><a class="anchor" href="#U053">#U053</a></header>
+<div class="statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$ 与 $\beta$ 上的滤子 $\mathcal{G}$，积滤子 $\mathcal{F} \times \mathcal{G}$ 是 $\alpha \times \beta$ 上的滤子，定义为两个坐标投影拉回的交：$\mathcal{F} \times \mathcal{G} = (\pi_1^*\mathcal{F}) \sqcap (\pi_2^*\mathcal{G})$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：取两个坐标投影的拉回，再取它们的交（下确界）。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instSProd {α β : Type*} : SProd (Filter α) (Filter β) (Filter (α × β))</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U054" data-source="prod_eq_inf L448">
+<header><span class="badge">定理 5.6</span><h4>积滤子等于坐标拉回之交</h4><a class="anchor" href="#U054">#U054</a></header>
+<div class="statement"><p>对 $\alpha$ 上的滤子 $\mathcal{F}$ 与 $\beta$ 上的滤子 $\mathcal{G}$，有 $\mathcal{F} \times \mathcal{G} = (\pi_1^*\mathcal{F}) \sqcap (\pi_2^*\mathcal{G})$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>按积滤子的定义，左边就是两个坐标投影拉回的交，与右边相同，故等式按定义成立。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>theorem Filter.prod_eq_inf {α β : Type*} (f : Filter α) (g : Filter β) : f ×ˢ g = f.comap Prod.fst ⊓ g.comap Prod.snd</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S6"><h2>F · 积滤子、绑定、序列与提升</h2>
+<article class="block block-definition" id="U055" data-source="pi L452">
+<header><span class="badge">定义 6.1</span><h4>一族滤子的积滤子</h4><a class="anchor" href="#U055">#U055</a></header>
+<div class="statement"><p>设 $\iota$ 为指标类型，$(\alpha_i)_{i \in \iota}$ 为一族类型，$(f_i)_{i \in \iota}$ 为每个 $i$ 上 $\alpha_i$ 的滤子。<br>积滤子 $\prod_i f_i$ 是 $\prod_i \alpha_i$ 上的滤子，定义为 $\bigwedge_i \pi_i^*(f_i)$，其中 $\pi_i : \prod_j \alpha_j \to \alpha_i$ 为第 $i$ 个坐标投影，$\pi_i^*(f_i)$ 为其拉回。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：对每个坐标求值映射取拉回，再对指标取下确界。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.pi {ι : Type*} {α : ι → Type*} (f : ∀ i, Filter (α i)) : Filter (∀ i, α i)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U056" data-source="bind L459">
+<header><span class="badge">定义 6.2</span><h4>滤子上的绑定（bind）</h4><a class="anchor" href="#U056">#U056</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$m : \alpha \to \mathrm{Filter}(\beta)$ 把每个 $a \in \alpha$ 送到 $\beta$ 上的滤子 $m(a)$。<br>绑定 $\mathcal{F} \gg m$ 定义为 $\mathrm{join}(m_*\mathcal{F})$：先沿 $m$ 把 $\mathcal{F}$ 前推为滤子的滤子，再取并。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：绑定是前推与并的复合，$\mathrm{join}(m_*\mathcal{F})$。<br>源注释指出这一绑定并不产生预期的应用函子结构，正确的应用序列运算见 U057。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.bind {α β : Type*} (f : Filter α) (m : α → Filter β) : Filter β</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U057" data-source="seq L463">
+<header><span class="badge">定义 6.3</span><h4>应用序列（seq）</h4><a class="anchor" href="#U057">#U057</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha \to \beta$ 型函数上的滤子，$\mathcal{G}$ 为 $\alpha$ 上的滤子。<br>应用序列 $\mathcal{F} \star \mathcal{G}$ 是 $\beta$ 上的滤子，其集合族为 $\{s \mid \exists u \in \mathcal{F},\ \exists t \in \mathcal{G},\ \forall m \in u,\ \forall x \in t,\ m(x) \in s\}$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>验证三条公理。<br>含全集：取 $u$ 为全体函数、$t = \alpha$，所有值都在全集中。<br>向上封闭：若 $s$ 由 $u, t$ 见证且 $s \subseteq s'$，则同一对 $u, t$ 见证 $s'$。<br>交封闭：若 $s$ 由 $u_0, t_0$ 见证、$s'$ 由 $u_1, t_1$ 见证，则 $u_0 \cap u_1 \in \mathcal{F}$、$t_0 \cap t_1 \in \mathcal{G}$，且对 $m \in u_0 \cap u_1$、$x \in t_0 \cap t_1$ 有 $m(x) \in s \cap s'$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.seq {α β : Type*} (f : Filter (α → β)) (g : Filter α) : Filter β</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U058" data-source="curry L476">
+<header><span class="badge">定义 6.4</span><h4>curry 滤子</h4><a class="anchor" href="#U058">#U058</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$\mathcal{G}$ 为 $\beta$ 上的滤子。<br>滤子 $\mathrm{curry}(\mathcal{F}, \mathcal{G})$ 定义在 $\alpha \times \beta$ 上：$\mathrm{curry}(\mathcal{F}, \mathcal{G}) = \mathrm{bind}(\mathcal{F},\ a \mapsto (b \mapsto (a, b))_*\mathcal{G})$，即对 $\mathcal{F}$ 作绑定，每个 $a$ 处把 $\mathcal{G}$ 沿 $b \mapsto (a, b)$ 前推。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：按 $a$ 绑定，绑定函数为 $a \mapsto$（沿 $b \mapsto (a,b)$ 前推的 $\mathcal{G}$）。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.curry {α β : Type*} (f : Filter α) (g : Filter β) : Filter (α × β)</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U059" data-source="instBind L479">
+<header><span class="badge">定理 6.5</span><h4>滤子的绑定实例</h4><a class="anchor" href="#U059">#U059</a></header>
+<div class="statement"><p>滤子族带有绑定实例：$\mathcal{F} \gg m$ 就是上述定义 $\mathrm{join}(m_*\mathcal{F})$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>把 U056 的绑定定义登记为绑定类型类的实例；无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instBind : Bind Filter</code></pre></div></details>
+</article>
+<article class="block block-theorem" id="U060" data-source="instFunctor L482">
+<header><span class="badge">定理 6.6</span><h4>滤子的函子实例</h4><a class="anchor" href="#U060">#U060</a></header>
+<div class="statement"><p>滤子族带有函子实例：函子映射由前推给出，即 $m \mapsto (\mathcal{F} \mapsto m_*\mathcal{F})$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>把 U049 的前推定义登记为函子类型类的映射；无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>instance Filter.instFunctor : Functor Filter</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U061" data-source="lift L486">
+<header><span class="badge">定义 6.7</span><h4>滤子的提升（lift）</h4><a class="anchor" href="#U061">#U061</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$g$ 把每个 $\alpha$ 的子集送到 $\beta$ 上的滤子。<br>提升 $\mathrm{lift}(\mathcal{F}, g)$ 是 $\beta$ 上的滤子，定义为 $\bigwedge_{s \in \mathcal{F}} g(s)$：对 $\mathcal{F}$ 中的集合 $s$ 取下确界。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：对所有属于 $\mathcal{F}$ 的集合 $s$ 取下确界 $\bigwedge_{s \in \mathcal{F}} g(s)$。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.lift {α β : Type*} (f : Filter α) (g : Set α → Filter β)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U062" data-source="lift' L491">
+<header><span class="badge">定义 6.8</span><h4>集合映射诱导的提升（lift'）</h4><a class="anchor" href="#U062">#U062</a></header>
+<div class="statement"><p>设 $\mathcal{F}$ 为 $\alpha$ 上的滤子，$h$ 把 $\alpha$ 的子集送到 $\beta$ 的子集。<br>提升 $\mathrm{lift}'(\mathcal{F}, h)$ 定义为 $\mathrm{lift}(\mathcal{F}, \mathcal{P} \circ h)$：对每个 $s \in \mathcal{F}$ 取主滤子 $\mathcal{P}_{h(s)}$，再对 $s \in \mathcal{F}$ 取下确界。<br>它可看作前推的推广。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：把 $g$ 取为主滤子映射 $s \mapsto \mathcal{P}_{h(s)}$，代入 U061 的提升定义。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>protected def Filter.lift' {α β : Type*} (f : Filter α) (h : Set α → Set β)</code></pre></div></details>
+</article>
+</section>
+<section class="chapter" id="sec:S7"><h2>G · 有界性谓词</h2>
+<article class="block block-definition" id="U063" data-source="IsBounded L497">
+<header><span class="badge">定义 7.1</span><h4>最终有界性</h4><a class="anchor" href="#U063">#U063</a></header>
+<div class="statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $\mathcal{F}$ 关于 $r$ 最终有界，记作 $\mathrm{IsBounded}(r, \mathcal{F})$，若存在 $b \in \alpha$ 使 $r(x, b)$ 对 $\mathcal{F}$-最终的所有 $x$ 成立：$\exists b,\ \forall^{\mathcal{F}} x,\ r(x, b)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：存在统一的界 $b$，使 $x \mapsto r(x, b)$ 沿 $\mathcal{F}$ 最终成立。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.IsBounded {α : Type*} (r : α → α → Prop) (f : Filter α)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U064" data-source="IsBoundedUnder L502">
+<header><span class="badge">定义 7.2</span><h4>沿映射的最终有界性</h4><a class="anchor" href="#U064">#U064</a></header>
+<div class="statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\beta$ 上的滤子，$u : \beta \to \alpha$。<br>称 $u$ 沿 $\mathcal{F}$ 关于 $r$ 最终有界，记作 $\mathrm{IsBoundedUnder}(r, \mathcal{F}, u)$，若 $u_*\mathcal{F}$ 关于 $r$ 最终有界；按定义展开即 $\exists b \in \alpha,\ \forall^{\mathcal{F}} x,\ r(u(x), b)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：$\mathrm{IsBoundedUnder}(r, \mathcal{F}, u)$ 就是 $\mathrm{IsBounded}(r, u_*\mathcal{F})$。<br>按前推的属于判据，$\forall^{u_*\mathcal{F}} y,\ r(y, b) \iff \forall^{\mathcal{F}} x,\ r(u(x), b)$，故定义展开为 $\exists b,\ \forall^{\mathcal{F}} x,\ r(u(x), b)$。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.IsBoundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U065" data-source="IsCobounded L515">
+<header><span class="badge">定义 7.3</span><h4>余有界性（频繁有界）</h4><a class="anchor" href="#U065">#U065</a></header>
+<div class="statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\alpha$ 上的滤子。<br>称 $\mathcal{F}$ 关于 $r$ 余有界（亦称频繁有界），记作 $\mathrm{IsCobounded}(r, \mathcal{F})$，若存在 $b \in \alpha$，使得对每个 $a \in \alpha$：若 $r(x, a)$ 对 $\mathcal{F}$-最终的所有 $x$ 成立，则 $r(b, a)$ 成立。<br>即 $\exists b,\ \forall a,\ (\forall^{\mathcal{F}} x,\ r(x, a)) \to r(b, a)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：存在 $b \in \alpha$，使得对每个 $a \in \alpha$，只要 $r(x, a)$ 沿 $\mathcal{F}$ 最终成立，就有 $r(b, a)$。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.IsCobounded {α : Type*} (r : α → α → Prop) (f : Filter α)</code></pre></div></details>
+</article>
+<article class="block block-definition" id="U066" data-source="IsCoboundedUnder L521">
+<header><span class="badge">定义 7.4</span><h4>沿映射的余有界性</h4><a class="anchor" href="#U066">#U066</a></header>
+<div class="statement"><p>设 $r$ 为 $\alpha$ 上的二元关系，$\mathcal{F}$ 为 $\beta$ 上的滤子，$u : \beta \to \alpha$。<br>称 $u$ 沿 $\mathcal{F}$ 关于 $r$ 余有界，记作 $\mathrm{IsCoboundedUnder}(r, \mathcal{F}, u)$，若 $u_*\mathcal{F}$ 关于 $r$ 余有界，即 $\exists b \in \alpha,\ \forall a,\ (\forall^{\mathcal{F}} x,\ r(u(x), a)) \to r(b, a)$。<br></p></div>
+<details class="proof" open><summary>证明<span class="prov">MNL from local Lean proof script</span></summary><div class="proof-body"><p>定义：$\mathrm{IsCoboundedUnder}(r, \mathcal{F}, u)$ 就是 $\mathrm{IsCobounded}(r, u_*\mathcal{F})$，再按前推的属于判据展开。<br>无需证明。<br></p></div></details>
+<details class="proof lean-evidence"><summary>Lean evidence (folded)</summary><div class="proof-body"><pre><code>def Filter.IsCoboundedUnder {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α)</code></pre></div></details>
+</article>
+</section>
+</main><nav class="toc"><h2>目录</h2><ul>
+<li><a href="#sec:S1">A · 滤子结构与基本 API</a></li>
+<li><a href="#sec:S2">B · 主滤子与纯滤子</a></li>
+<li><a href="#sec:S3">C · 核、并、序与格运算</a></li>
+<li><a href="#sec:S4">D · 非平凡性、最终与频繁</a></li>
+<li><a href="#sec:S5">E · 前推、收敛、拉回与积</a></li>
+<li><a href="#sec:S6">F · 积滤子、绑定、序列与提升</a></li>
+<li><a href="#sec:S7">G · 有界性谓词</a></li>
+</ul></nav></div>
+<footer>Generated from IR. Micro-typography: semantic HTML + KaTeX; Markdown remains a fallback view.</footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+<script src="/plugins/echo/selection-ask.js"></script>
+</div></body></html>

@@ -1,0 +1,44 @@
+{
+  "name": "@local/dsh-echo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Echo 反向教学：area → 模块 → 讲义。提供 echo_status / echo_plan / echo_next / echo_gate / echo_frontier / echo_coverage / echo_render / echo_gen 八个工具，并把教学流程契约注入系统提示。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/impl.cjs",
+    "lib/course-preset.cjs",
+    "viewer/lesson.html",
+    "viewer/beta.html",
+    "viewer/course.html",
+    "viewer/module.html",
+    "viewer/selection-ask.js",
+    "viewer/vendor/**/*",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "test/smoke.mjs",
+    "test/client-smoke.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "meta": {
+    "title": "Echo 反向教学",
+    "description": "把 mathlib 的学习序做成 DSH 工具：area/模块/frontier，计划、下一讲、门禁与讲义渲染。"
+  }
+}

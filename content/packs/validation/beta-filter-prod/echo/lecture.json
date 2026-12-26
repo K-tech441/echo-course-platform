@@ -1,0 +1,5 @@
+{
+  "schema": "echo-lecture/v1",
+  "module": "Mathlib.Order.Filter.Prod",
+  "items": []
+}

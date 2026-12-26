@@ -1,0 +1,14 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+  "source": "D:\\lean\\munkres_lean\\.lake\\packages\\mathlib\\Mathlib\\MeasureTheory\\Measure\\Dirac\\Def.lean",
+  "lean_project": "D:\\lean\\munkres_lean",
+  "lake": "D:\\lean\\elan\\bin\\lake.exe",
+  "source_import": "Mathlib.MeasureTheory.Measure.Dirac.Def",
+  "all_lean": "proof_loop/lean/All.lean",
+  "lean_files": [
+    "proof_loop/lean/DiracBasic.lean",
+    "proof_loop/lean/DiracAPI.lean",
+    "proof_loop/lean/All.lean"
+  ],
+  "units": "units.json"
+}

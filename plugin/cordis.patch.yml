@@ -1,0 +1,18 @@
+# dsh-echo 的 Loader 补丁层
+#
+# 本插件不声明 Config schema（安装包不解析 schemastery）；config 直接由这里给，
+# 缺省值在 lib/impl.cjs 的 DEFAULTS 里补齐。
+- insert:
+    - id: echo
+      name: '@local/dsh-echo'
+      config:
+        enabled: true
+        # Echo 仓库（含 echo/ Python 包与 packs/）
+        repo: D:/AI4math teaching/release/echo-course-platform/content
+        # 带 stdlib 的 Python（桥只依赖标准库）
+        python: C:/Users/Lenovo/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe
+        # 默认 pack
+        pack: beta-trim
+        injectContract: true
+        promptOrder: 860
+        timeoutMs: 600000
